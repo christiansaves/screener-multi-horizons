@@ -69,7 +69,7 @@ def score_series(df: pd.DataFrame, direction: str, htf: tuple[int, int]) -> pd.D
                              open=o, high=h, low=l, close=c))
 
 
-def run(region, assets, theme, style, direction="long", top_n=10, weights=None, min_liq=1e6, lev=False,
+def run(sel, assets, theme, style, direction="long", top_n=10, weights=None, min_liq=1e6, lev=False,
         years=2, progress=None, dl=None, fxf=None):
     if style not in BT:
         raise ValueError("Le backtest est disponible pour les styles Swing et Investissement.")
@@ -77,7 +77,7 @@ def run(region, assets, theme, style, direction="long", top_n=10, weights=None, 
     prog = progress or (lambda f, m: None)
     dl, fxf = dl or E.download, fxf or E.fx_rates
     weights = weights or p["w"]
-    uni = [u for u in E.universe(region, assets, theme, lev) if style != "invest" or u["kind"] in ("stock", "etf")]
+    uni = [u for u in E.universe(sel, assets, theme, lev) if style != "invest" or u["kind"] in ("stock", "etf")]
     if not uni:
         raise ValueError("Aucun instrument pour ces choix.")
     period = "10y" if style == "invest" else f"{years + 1}y"

@@ -14,7 +14,13 @@ from zoneinfo import ZoneInfo
 
 import engine as E
 
-COMBOS = [("swing", "usa"), ("swing", "europe"), ("invest", "world"), ("day", "usa")]  # le S&P 500 inclut Nasdaq-100 et Dow Jones
+_EU = [c for c, (n, z) in E.COUNTRIES.items() if z == "eu"]
+COMBOS = [  # (style, sélection de marchés)
+    ("swing", dict(countries=["us"], sizes=["large"])),             # S&P 500 (inclut Nasdaq-100 et Dow Jones)
+    ("swing", dict(countries=_EU, sizes=["large"])),                # grandes capitalisations européennes
+    ("invest", dict(countries=list(E.COUNTRIES), sizes=["large"])), # grandes capitalisations du monde
+    ("day", dict(countries=["us"], sizes=["large"])),
+]
 SEUIL = 75
 MAX_PAR_COMBO = 8
 APP_URL = "https://screener-multi-horizons-5bufaqqkgkznm75wjjjste.streamlit.app/"  # lien ajouté dans le courriel
@@ -29,12 +35,12 @@ def fmt(x, d=2):
 def main(moment: str = "matin"):
     now = datetime.now(ZoneInfo("America/Toronto"))
     sections, total, erreurs = [], 0, []
-    for style, region in COMBOS:
+    for style, region in COMBOS:  # region = sélection de marchés
         t0 = time.time()
         try:
             res, stats, _ = E.run(region, "both", "all", style, "long")
         except Exception as e:  # une combinaison en échec ne bloque pas les autres
-            erreurs.append(f"{E.STYLES[style]['nom']} · {E.REGIONS[region][0]} : {e}")
+            erreurs.append(f"{E.STYLES[style]['nom']} · {E.sel_label(region)} : {e}")
             continue
         forts = [r for r in res if r.glob >= SEUIL][:MAX_PAR_COMBO]
         total += len(forts)
@@ -50,7 +56,7 @@ def main(moment: str = "matin"):
     txt = [titre, ""]
     for s in sections:
         p = E.STYLES[s["style"]]
-        nom = f"{p['nom']} · {E.REGIONS[s['region']][0]}"
+        nom = f"{p['nom']} · {E.sel_label(s['region'])}"
         h.append(f"<h3 style='margin:18px 0 6px;font-size:16px'>{html.escape(nom)}</h3>")
         txt.append(f"== {nom}")
         if not s["forts"]:
@@ -85,7 +91,7 @@ def main(moment: str = "matin"):
     open("alert.html", "w", encoding="utf-8").write("\n".join(h))
     open("alert.txt", "w", encoding="utf-8").write("\n".join(txt))
     print(json.dumps(dict(subject=titre, signals=total, errors=erreurs,
-                          combos=[dict(combo=f"{s['style']}/{s['region']}", strong=len(s["forts"]), secs=s["secs"])
+                          combos=[dict(combo=f"{s['style']} · {E.sel_label(s['region'])}", strong=len(s["forts"]), secs=s["secs"])
                                   for s in sections]), ensure_ascii=False))
 
 

@@ -1,5 +1,6 @@
 """Interface du screener (Streamlit). Lancement : streamlit run app.py"""
 import html
+import json
 import math
 import time
 
@@ -26,6 +27,8 @@ div[data-baseweb="tab-highlight"]{{background-color:{ACC}!important}}
 
 st.markdown("""
 <style>
+[data-testid="stButtonGroup"] > div, [data-testid="stButtonGroup"] [role="group"] {flex-wrap: wrap !important; overflow: visible !important;}
+
 .block-container{padding-top:1.6rem;max-width:1300px}
 h1{font-weight:800!important;letter-spacing:-.5px}
 .card-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
@@ -124,55 +127,100 @@ def search(q):
 
 
 # ---------------------------------------------------------------- Réglages recommandés
-# Trois profils de marché, mesurés sur les volumes réels (décembre 2026) :
-# - grandes capitalisations : la plupart des titres échangent plus de 20 M$ par jour ;
-# - petites et moyennes capitalisations US : liquides (médiane 50 M$/jour) mais peu suivies par la presse ;
-# - marchés étroits (FTSE 250, Belgique) : médiane de 3 à 11 M$/jour, le filtre standard en élimine la plupart.
+# Deux profils, mesurés sur les volumes réels (décembre 2026) ; la liquidité recommandée s'ajuste ensuite
+# à la sélection : si le seuil du style exclut plus de 30 % des actions choisies, il est abaissé.
 PROFILS = {
-    "large": dict(nom="grandes capitalisations",
-                  liq=dict(scalping=20e6, day=10e6, swing=1e6, invest=1e6), w=None),
-    "small": dict(nom="petites et moyennes capitalisations",
+    "large": dict(nom="grandes capitalisations", liq=dict(scalping=20e6, day=10e6, swing=1e6, invest=1e6), w=None),
+    "small": dict(nom="moyennes et petites capitalisations",
                   liq=dict(scalping=10e6, day=5e6, swing=1e6, invest=5e5),
                   w=dict(scalping=dict(tech=55, flow=35, sent=10, fund=0, rel=0),
                          day=dict(tech=55, flow=35, sent=10, fund=0, rel=0),
                          swing=dict(tech=40, flow=15, sent=10, fund=25, rel=10),
                          invest=dict(fund=45, tech=20, rel=25, sent=5, flow=5))),
-    "thin": dict(nom="marché peu échangé",
-                 liq=dict(scalping=2e6, day=1e6, swing=2.5e5, invest=2.5e5), w=None),
 }
-MARCHE_PROFIL = {"usa_small": "small", "uk_mid": "thin", "belgium": "thin"}
 POURQUOI = {
-    "large": "Grandes sociétés très échangées : les réglages standard du style conviennent.",
-    "small": ("Petites et moyennes sociétés : peu de presse, donc le sentiment pèse moins (10 %) ; leurs hausses "
-              "durent souvent plus longtemps, donc la force relative compte davantage ; leurs fondamentaux sont "
-              "plus irréguliers, donc leur poids baisse un peu. Liquidité abaissée pour ne pas exclure les plus petites."),
-    "thin": ("Marché où les titres s'échangent peu (souvent 1 à 10 M$ par jour) : la liquidité minimale est fortement "
-             "abaissée, sinon presque aucun titre ne passe. Attention aux écarts entre prix d'achat et de vente : "
-             "préférez des ordres à cours limité."),
+    "large": "Grandes sociétés très échangées et très suivies : les poids standard du style conviennent.",
+    "small": ("Moyennes et petites sociétés : peu de presse et d'analystes, donc le sentiment pèse moins (10 %) ; "
+              "leurs hausses durent souvent plus longtemps, donc la force relative compte davantage ; leurs "
+              "fondamentaux sont plus irréguliers, donc leur poids baisse un peu."),
 }
 LIQ_OPTS = [1e5, 2.5e5, 5e5, 1e6, 2e6, 5e6, 1e7, 2e7, 5e7, 1e8]
+SOURCES = {"news": "News", "analysts": "Analystes", "social": "Reddit"}
+NA = [c for c, (n, z) in E.COUNTRIES.items() if z == "na"]
+EU = [c for c, (n, z) in E.COUNTRIES.items() if z == "eu"]
+AS = [c for c, (n, z) in E.COUNTRIES.items() if z == "as"]
+ALL_SIZES = list(E.SIZES)
+PRESETS = {
+    "Tout le Canada": dict(na=["ca"], eu=[], as_=[], sizes=ALL_SIZES),
+    "États-Unis toutes tailles": dict(na=["us"], eu=[], as_=[], sizes=ALL_SIZES),
+    "Amérique du Nord": dict(na=NA, eu=[], as_=[], sizes=ALL_SIZES),
+    "Europe grandes": dict(na=[], eu=EU, as_=[], sizes=["large"]),
+    "Europe toutes tailles": dict(na=[], eu=EU, as_=[], sizes=ALL_SIZES),
+    "Monde grandes": dict(na=NA, eu=EU, as_=AS, sizes=["large"]),
+}
 
 
-def recommande(style, region):
-    prof = MARCHE_PROFIL.get(region, "large")
+def fmt_liq(v):
+    return (fr(v / 1e6, 2 if v < 1e6 else 0) + " M$") if v >= 1e6 else f"{v / 1e3:.0f} k$"
+
+
+def current_sel():
+    if S.get("m_mode") == "Indices précis":
+        return dict(indices=list(S.get("m_idx") or []))
+    return dict(countries=list(S.get("m_na") or []) + list(S.get("m_eu") or []) + list(S.get("m_as") or []),
+                sizes=list(S.get("m_sizes") or []))
+
+
+@st.cache_data(show_spinner=False, max_entries=200)
+def stats_of(sel_json, assets, theme):
+    return E.universe_stats(json.loads(sel_json), assets, theme)
+
+
+def profil_of(sel):
+    if sel.get("indices"):
+        return "small" if set(sel["indices"]) <= {"sp400", "sp600", "ftse250"} else "large"
+    return "large" if "large" in sel.get("sizes", []) else "small"
+
+
+def recommande(style, sel):
+    prof = profil_of(sel)
     P = PROFILS[prof]
     w = (P["w"] or {}).get(style) or dict(E.STYLES[style]["w"])
-    return prof, dict(liq=P["liq"][style], w=w, lev=style in ("scalping", "day"), minG=0, trend=False, topn=24,
-                      dir="long")
+    stt = stats_of(json.dumps(sel, sort_keys=True), "stock", "all")
+    liq, kept, advs = P["liq"][style], None, stt["advs"]
+    if advs:
+        p30 = advs[int(len(advs) * .3)]
+        if p30 < liq:  # le seuil du style exclurait plus de 30 % de la sélection : on l'abaisse
+            liq = max([o for o in LIQ_OPTS if o <= p30] or [LIQ_OPTS[0]])
+        kept = sum(a >= liq for a in advs) / len(advs)
+    return prof, dict(liq=liq, w=w, lev=style in ("scalping", "day"), minG=0, trend=False, topn=24, dir="long",
+                      src=list(SOURCES), kept=kept, n=len(advs))
 
 
 def appliquer():
-    """Applique les réglages recommandés pour le style et le marché choisis."""
-    prof, r = recommande(S.style, S.region)
+    """Applique les réglages recommandés pour le style et la sélection de marchés."""
+    prof, r = recommande(S.style, current_sel())
     S.k_liq, S.k_lev, S.k_minG, S.k_trend, S.k_topn, S.k_dir = r["liq"], r["lev"], r["minG"], r["trend"], r["topn"], r["dir"]
+    S.k_src = r["src"]
     for k, _ in E.PILLARS:
         S[f"w_{k}"] = r["w"].get(k, 0)
-    S.applied = (S.style, S.region)
+    S.applied = True
+
+
+def preset(name):
+    p = PRESETS[name]
+    S.m_mode, S.m_na, S.m_eu, S.m_as, S.m_sizes = "Pays et tailles", list(p["na"]), list(p["eu"]), list(p["as_"]), list(p["sizes"])
+    appliquer()
 
 
 S = st.session_state
 S.setdefault("style", "swing")
-S.setdefault("region", "europe")
+S.setdefault("m_mode", "Pays et tailles")
+S.setdefault("m_na", [])
+S.setdefault("m_eu", list(EU))
+S.setdefault("m_as", [])
+S.setdefault("m_sizes", ["large"])
+S.setdefault("m_idx", [])
 if "applied" not in S:
     appliquer()
 if "watch" not in S:  # la liste de suivi vit dans l'adresse de la page (?suivi=AAPL,MC.PA)
@@ -187,30 +235,67 @@ def save_watch():
 
 
 st.title("Screener multi-horizons")
-st.caption("Actions et ETF de 20 marchés, classés par score sur 100 selon votre style. "
+st.caption("Actions et ETF de 21 pays, classés par score sur 100 selon votre style. "
            "Données gratuites Yahoo Finance (différé d'environ 15 minutes selon les bourses).")
 
-c1, c2, c3 = st.columns([1.35, 1, 1], gap="large")
+c1, c3 = st.columns([1.35, 2], gap="large")
 with c1:
     st.radio("**1. Votre style**", list(E.STYLES), key="style", on_change=appliquer,
              format_func=lambda k: f"{E.STYLES[k]['nom']} · {E.STYLES[k]['desc'].lower()}")
-with c2:
-    region = st.selectbox("**2. Le marché**", list(E.REGIONS), key="region", on_change=appliquer,
-                          format_func=lambda k: E.REGIONS[k][0])
 with c3:
-    assets = st.radio("**3. Les actifs**", ["stock", "etf", "both"], index=2, horizontal=True,
+    assets = st.radio("**2. Les actifs**", ["stock", "etf", "both"], index=2, horizontal=True,
                       format_func={"stock": "Actions", "etf": "ETF", "both": "Les deux"}.get)
     theme = st.selectbox("Secteur ou thème", list(E.THEMES), format_func=E.THEMES.get)
 
-_prof, _rec = recommande(S.style, S.region)
+with st.container(border=True):
+    st.markdown("**3. Les marchés** · cochez autant de pays et de tailles que vous voulez")
+    st.radio("Choisir par", ["Pays et tailles", "Indices précis"], key="m_mode", horizontal=True,
+             on_change=appliquer, label_visibility="collapsed")
+    cn = lambda c: E.COUNTRIES[c][0]
+    if S.m_mode == "Pays et tailles":
+        z1, z2 = st.columns([1, 2.4], gap="medium")
+        with z1:
+            st.pills("Amérique du Nord", NA, selection_mode="multi", key="m_na", format_func=cn, on_change=appliquer)
+            st.pills("Asie-Pacifique", AS, selection_mode="multi", key="m_as", format_func=cn, on_change=appliquer)
+        with z2:
+            st.pills("Europe", EU, selection_mode="multi", key="m_eu", format_func=cn, on_change=appliquer)
+            st.pills("Taille des sociétés (capitalisation boursière)", ALL_SIZES, selection_mode="multi", key="m_sizes",
+                     format_func=E.SIZES.get, on_change=appliquer)
+    else:
+        st.pills("Indices", list(E.INDICES), selection_mode="multi", key="m_idx", format_func=E.INDICES.get,
+                 on_change=appliquer)
+        st.caption("Un indice regroupe des sociétés précises : par exemple le Nasdaq-100 (les 100 plus grandes "
+                   "valeurs non financières du Nasdaq) ou le Dow Jones (30 grandes valeurs américaines).")
+    st.caption("Raccourcis :")
+    pc = st.columns(len(PRESETS))
+    for col, name in zip(pc, PRESETS):
+        col.button(name, on_click=preset, args=(name,), width="stretch")
+    SEL = current_sel()
+    _st = stats_of(json.dumps(SEL, sort_keys=True), assets, theme)
+    _n_etf = _st["n"] - _st["n_stock"]
+    _n_scan = min(_st["n_stock"], 2000) + _n_etf
+    _sec = 12 + .12 * _n_scan + (35 if E.STYLES[S.style]["tf"] in ("5m", "15m", "1h") else 0)
+    if _st["n"] == 0:
+        st.warning("Aucun instrument : cochez au moins un pays et une taille, ou un indice.")
+    else:
+        st.markdown(f"Sélection : **{E.sel_label(SEL)}** · {_st['n_stock']:,} actions".replace(",", " ")
+                    + (f" + {_n_etf} ETF" if _n_etf else "")
+                    + f" · premier scan estimé à **{'environ ' + str(round(_sec / 60)) + ' min' if _sec >= 90 else str(int(_sec // 10 * 10 + 10)) + ' s'}**")
+        if _st["n_stock"] > 2000:
+            st.caption(f"Sélection très large : le scan garde les 2 000 actions les plus échangées sur {_st['n_stock']:,}.".replace(",", " "))
+
+_prof, _rec = recommande(S.style, SEL)
 _modifie = (S.k_liq != _rec["liq"] or S.k_lev != _rec["lev"] or S.k_minG != _rec["minG"] or S.k_trend != _rec["trend"]
-            or S.k_dir != _rec["dir"] or any(S[f"w_{k}"] != _rec["w"].get(k, 0) for k, _ in E.PILLARS))
+            or S.k_dir != _rec["dir"] or sorted(S.get("k_src") or []) != sorted(_rec["src"])
+            or any(S[f"w_{k}"] != _rec["w"].get(k, 0) for k, _ in E.PILLARS))
 _label = ("Réglages avancés · personnalisés" if _modifie else
           f"Réglages avancés · recommandés pour {E.STYLES[S.style]['nom']}, {PROFILS[_prof]['nom']}")
 
 with st.expander(_label):
-    st.info(f"**Réglages recommandés pour {E.STYLES[S.style]['nom']} · {E.REGIONS[S.region][0]}.** "
-            f"{POURQUOI[_prof]} Ils s'appliquent automatiquement quand vous changez de style ou de marché.")
+    _kept = (f" Avec {fmt_liq(_rec['liq'])} de liquidité minimale, environ {_rec['kept'] * 100:.0f} % des "
+             f"{_rec['n']} actions sélectionnées restent analysables.") if _rec.get("kept") is not None else ""
+    st.info(f"**Réglages recommandés pour {E.STYLES[S.style]['nom']} · {E.sel_label(SEL)}.** {POURQUOI[_prof]}{_kept} "
+            "Ils s'appliquent automatiquement quand vous changez de style ou de marchés.")
     if _modifie:
         st.button("Revenir aux réglages recommandés", on_click=appliquer)
     a1, a2, a3 = st.columns(3, gap="large")
@@ -221,9 +306,9 @@ with st.expander(_label):
                    "vendre à découvert ou acheter un ETF inversé. Intérêt de changer : en marché baissier, le mode "
                    "Short trouve des opportunités quand les achats n'en ont plus.")
         min_liq = st.select_slider("Liquidité minimale (échanges moyens par jour)", LIQ_OPTS, key="k_liq",
-                                   format_func=lambda v: (fr(v / 1e6, 2 if v < 1e6 else 0) + " M$") if v >= 1e6 else f"{v / 1e3:.0f} k$")
+                                   format_func=fmt_liq)
         st.caption(f"Écarte les titres trop peu échangés : prix d'achat et de vente éloignés, ordres difficiles à "
-                   f"passer, mouvements erratiques. Recommandé ici : **{fr(_rec['liq'] / 1e6, 2) if _rec['liq'] < 1e6 else fr(_rec['liq'] / 1e6, 0)} M$**. "
+                   f"passer, mouvements erratiques. Recommandé ici : **{fmt_liq(_rec['liq'])}**. "
                    "Plus haut = titres plus sûrs à trader mais moins de résultats ; plus bas = plus de petites "
                    "sociétés, plus de risque. En scalping et day trading, gardez-la haute : vous entrez et sortez vite.")
     with a2:
@@ -254,6 +339,11 @@ with st.expander(_label):
             st.caption(AIDE[k])
         st.caption("Les poids sont ramenés à 100 automatiquement. Un pilier sans données (par exemple pas de news) "
                    "est ignoré et la « confiance » de la fiche baisse d'autant.")
+        st.pills("Sources du sentiment", list(SOURCES), selection_mode="multi", key="k_src", format_func=SOURCES.get)
+        st.caption("Choisissez ce qui compte dans le pilier Sentiment : le ton des **news**, l'avis des **analystes** "
+                   "(achat fort à vente forte, prix cible) et l'humeur de **Reddit** (wallstreetbets, stocks, investing…). "
+                   "Retirez Reddit si vous trouvez ses emballements trop bruyants. X (Twitter) et StockTwits ne sont pas "
+                   "proposés : accès payant ou interdit aux programmes automatiques.")
     st.markdown("**Apparence**")
     ap1, ap2 = st.columns([1, 2])
     with ap1:
@@ -270,11 +360,11 @@ def run_scan(custom=None):
     bar = st.progress(0.0, text="Préparation…")
     t0 = time.time()
     try:
-        res, stats, charts = E.run(region, assets, theme, S.style, direction, w, min_liq, lev,
+        res, stats, charts = E.run(SEL, assets, theme, S.style, direction, w, min_liq, lev,
                                    progress=lambda f, m: bar.progress(min(1.0, f), text=m),
                                    dl=cached_dl, fxf=cached_fx, infof=cached_info, newsf=cached_news, custom=custom,
-                                   anaf=cached_analysts, socf=cached_social)
-        out = dict(res=res, stats=stats, charts=charts, style=S.style, region=region, direction=direction,
+                                   anaf=cached_analysts, socf=cached_social, sources=list(S.get("k_src") or []))
+        out = dict(res=res, stats=stats, charts=charts, style=S.style, sel=SEL, direction=direction,
                    at=pd.Timestamp.now(), secs=time.time() - t0, w=dict(w))
     except Exception as e:  # message lisible plutôt qu'une trace technique
         out = None
@@ -420,6 +510,30 @@ def detail(r: E.Result, sc: dict):
         f"Données Yahoo Finance du {sc['at'].strftime('%d/%m/%Y %H:%M')}"]), language=None)
 
 
+def extra(r):
+    """Ligne analystes et Reddit affichée sur chaque carte."""
+    out = []
+    a_ = r.analysts or {}
+    n_ = sum(a_.values())
+    if n_:
+        t_ = (r.targets or {}).get("mean")
+        cible = f" · cible {'+' if t_ >= r.px else ''}{fr((t_ / r.px - 1) * 100, 0)} %" if t_ and r.px else ""
+        out.append(f"<b>Analystes ({n_})</b> : <span style='color:#22a06b'>{a_['strongBuy']} achat fort · {a_['buy']} achat</span>"
+                   f" · {a_['hold']} neutre · <span style='color:#e5484d'>{a_['sell']} vente · {a_['strongSell']} vente forte</span>{cible}")
+    so = r.social or {}
+    if so.get("mentions") or "wsb_score" in so:
+        bits = []
+        if so.get("mentions"):
+            ch = so.get("mentions_24h")
+            bits.append(f"{so['mentions']} mentions en 24 h" + (f" (veille : {ch})" if ch is not None else ""))
+        if "wsb_score" in so:
+            bits.append("wallstreetbets " + ("haussier" if so["wsb_score"] > 0 else "baissier"))
+        out.append("<b>Reddit</b> : " + " · ".join(bits))
+    if not out:
+        return ""
+    return "<div style='font-size:.8rem;line-height:1.45;margin:2px 0 4px'>" + "<br>".join(out) + "</div>"
+
+
 def cards(res, sc, prefix):
     cols = st.columns(3, gap="medium")
     for i, r in enumerate(res):
@@ -430,7 +544,7 @@ def cards(res, sc, prefix):
 <div class='card-h'><div><div class='tk'>{i + 1}. {html.escape(r.sym)}</div><div class='nm'>{html.escape(r.name)}<br>{KIND[r.kind]} · {html.escape(r.sector)} · {E.exchange_of(r.sym)}</div></div>
 <div class='sc'>{r.glob}<small>/ 100</small></div></div>
 <div class='vd {vc}'>{vt}<span class='risk r-{r.risk}'>risque {r.risk.lower()}</span></div>
-<ul class='sg'>{''.join(f'<li>{html.escape(s)}</li>' for s in r.signals[:3])}</ul>
+<ul class='sg'>{''.join(f'<li>{html.escape(s)}</li>' for s in r.signals[:3])}</ul>{extra(r)}
 <div class='lv'><div>Cours<b>{fr(r.px, d)}</b></div><div class='st'>Stop<b>{fr(r.stop, d)}</b></div>
 <div class='tg'>Objectif<b>{fr(r.tgt, d)}</b></div><div>Gain/risque<b>{fr(r.rr, 1)}</b></div></div>""",
                         unsafe_allow_html=True)
@@ -470,7 +584,7 @@ with tab_scr:
         st.subheader(f"Top {len(shown)} · {p['nom']} {'à la hausse' if sc['direction'] == 'long' else 'à la baisse'}"
                      if shown else "Aucune opportunité avec ces filtres")
         st.caption(f"{sc['stats']['analysed']} instruments liquides analysés sur {sc['stats']['universe']} · "
-                   f"{E.REGIONS[sc['region']][0]} · données du {sc['at'].strftime('%d/%m %H:%M')} · scan en {sc['secs']:.0f} s"
+                   f"{E.sel_label(sc['sel'])} · données du {sc['at'].strftime('%d/%m %H:%M')} · scan en {sc['secs']:.0f} s"
                    + (" · intraday : les 120 plus liquides" if sc["stats"].get("intraday") else ""))
         if not shown:
             st.warning("Baissez le score minimum, décochez « tendances bien alignées » ou choisissez « Tous les secteurs ».")
@@ -481,7 +595,7 @@ with tab_scr:
             tb = table(res)
             st.dataframe(tb, hide_index=True, width="stretch", height=520)
             st.download_button("Télécharger le tableau (CSV)", tb.to_csv(index=False, sep=";", decimal=",").encode("utf-8-sig"),
-                               file_name=f"screener_{sc['style']}_{sc['region']}.csv", mime="text/csv")
+                               file_name=f"screener_{sc['style']}.csv", mime="text/csv")
 
 # ---------------------------------------------------------------- Onglet Liste de suivi
 with tab_watch:
@@ -553,9 +667,9 @@ with tab_bt:
     if st.button("Lancer le backtest", type="primary"):
         bar = st.progress(0.0, text="Préparation…")
         try:
-            S.bt = B.run(region, assets, theme, bt_style, direction, bt_n, w, min_liq, lev, bt_years,
+            S.bt = B.run(SEL, assets, theme, bt_style, direction, bt_n, w, min_liq, lev, bt_years,
                          progress=lambda f, m: bar.progress(min(1.0, f), text=m), dl=cached_dl, fxf=cached_fx)
-            S.bt["label"] = f"{E.STYLES[bt_style]['nom']} · {E.REGIONS[region][0]} · {'long' if direction == 'long' else 'short'}"
+            S.bt["label"] = f"{E.STYLES[bt_style]['nom']} · {E.sel_label(SEL)} · {'long' if direction == 'long' else 'short'}"
         except Exception as e:
             S.bt = None
             st.error(f"Le backtest a échoué : {e}")

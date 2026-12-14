@@ -30,31 +30,38 @@ STYLES = {
     "invest": dict(nom="Investissement", desc="Plusieurs mois", tf="1wk", htf="1mo", tfl="semaine", htfl="mois",
                    period="10y", liq=1e6, w=dict(fund=50, tech=20, rel=20, sent=10, flow=0), stop=3.0, rr=3.0),
 }
-REGIONS = {
-    # clé: (libellé, listes d'actions, listes d'ETF, suffixe des ETF à garder)
-    "europe": ("Europe (grandes capitalisations de 10 pays)", ["es50", "cac40", "dax", "ftse100", "smi", "mib", "ibex", "aex", "omx", "bel"], ["etf_eu"], None),
-    "france": ("France (CAC 40)", ["cac40"], ["etf_eu"], ".PA"),
-    "germany": ("Allemagne (DAX)", ["dax"], ["etf_eu"], ".DE"),
-    "uk": ("Royaume-Uni (FTSE 100)", ["ftse100"], ["etf_eu"], ".L"),
-    "uk_mid": ("Royaume-Uni moyennes capitalisations (FTSE 250)", ["ftse250"], [], None),
-    "switzerland": ("Suisse (SMI)", ["smi"], [], None),
-    "italy": ("Italie (FTSE MIB)", ["mib"], ["etf_eu"], ".MI"),
-    "spain": ("Espagne (IBEX 35)", ["ibex"], [], None),
-    "netherlands": ("Pays-Bas (AEX)", ["aex"], ["etf_eu"], ".AS"),
-    "sweden": ("Suède (OMX Stockholm 30)", ["omx"], [], None),
-    "belgium": ("Belgique (BEL 20)", ["bel"], [], None),
-    "usa": ("États-Unis (S&P 500)", ["sp500"], ["etf_us"], None),
-    "nasdaq": ("États-Unis · Nasdaq-100", ["ndx"], ["etf_us"], None),
-    "dow": ("États-Unis · Dow Jones (30 valeurs)", ["dow"], ["etf_us"], None),
-    "usa_small": ("États-Unis moyennes et petites capitalisations (S&P 400 et 600)", ["sp400", "sp600"], [], None),
-    "canada": ("Canada (TSX 60)", ["tsx60"], ["etf_ca"], None),
-    "japan": ("Japon (35 plus grandes capitalisations)", ["japan"], ["etf_asia"], ".T"),
-    "hongkong": ("Hong Kong et Chine (Hang Seng)", ["hsi"], ["etf_asia"], ".HK"),
-    "india": ("Inde (Nifty 50)", ["nifty"], [], None),
-    "australia": ("Australie (S&P/ASX 50)", ["asx"], [], None),
-    "asia": ("Asie-Pacifique (Japon, Hong Kong, Inde, Australie et ETF)", ["japan", "hsi", "nifty", "asx"], ["etf_asia"], None),
-    "world": ("Monde (S&P 500, Europe, Japon et ETF)", ["sp500", "es50", "japan"], ["etf_us", "etf_eu", "etf_asia"], None),
+ZONES = {"na": "Amérique du Nord", "eu": "Europe", "as": "Asie-Pacifique"}
+COUNTRIES = {k: tuple(v) for k, v in UNI["countries"].items()}  # code: (nom, zone)
+SIZES = {"large": "Grandes (plus de 10 G$)", "mid": "Moyennes (2 à 10 G$)", "small": "Petites (0,3 à 2 G$)"}
+INDICES = {
+    "sp500": "S&P 500", "ndx": "Nasdaq-100", "dow": "Dow Jones", "sp400": "S&P 400 (moyennes US)",
+    "sp600": "S&P 600 (petites US)", "tsx60": "S&P/TSX 60", "cac40": "CAC 40", "dax": "DAX", "ftse100": "FTSE 100",
+    "ftse250": "FTSE 250", "es50": "Euro Stoxx 50", "smi": "SMI (Suisse)", "mib": "FTSE MIB (Italie)",
+    "ibex": "IBEX 35 (Espagne)", "aex": "AEX (Pays-Bas)", "omx": "OMX Stockholm 30", "bel": "BEL 20 (Belgique)",
+    "japan": "Japon (35 plus grandes)", "hsi": "Hang Seng", "nifty": "Nifty 50 (Inde)", "asx": "S&P/ASX 50 (Australie)",
 }
+ETF_SUFFIX = {".PA": "fr", ".DE": "de", ".L": "gb", ".AS": "nl", ".MI": "it", ".SW": "ch", ".TO": "ca", ".T": "jp", ".HK": "hk"}
+
+
+def sel_label(sel: dict) -> str:
+    """Description courte d'une sélection de marchés."""
+    if sel.get("indices"):
+        return " + ".join(INDICES[i] for i in sel["indices"])
+    cs = sel.get("countries", [])
+    by_zone = {z: [c for c in COUNTRIES if COUNTRIES[c][1] == z] for z in ZONES}
+    parts = []
+    for z, allc in by_zone.items():
+        mine = [c for c in cs if c in allc]
+        if mine and len(mine) == len(allc) and len(allc) > 2:
+            parts.append(ZONES[z])
+        else:
+            parts += [COUNTRIES[c][0] for c in mine]
+    sizes = sel.get("sizes", [])
+    taille = "toutes tailles" if len(sizes) == 3 else ", ".join(
+        {"large": "grandes", "mid": "moyennes", "small": "petites"}[s] for s in sizes) + " capitalisations"
+    return f"{', '.join(parts) or 'aucun pays'} · {taille}"
+
+
 THEMES = {
     "all": "Tous les secteurs", "tech": "Technologie", "semi": "Semi-conducteurs", "ai": "IA et robotique (ETF)",
     "health": "Santé", "finance": "Finance", "energy": "Énergie", "industry": "Industrie", "defense": "Défense",
@@ -90,7 +97,8 @@ def secteur_fr(sector: str | None, theme: str | None = None) -> str:
 def currency_of(sym: str) -> str:
     for suf, cur in ((".PA", "EUR"), (".DE", "EUR"), (".AS", "EUR"), (".MI", "EUR"), (".MC", "EUR"),
                      (".BR", "EUR"), (".HE", "EUR"), (".L", "GBp"), (".SW", "CHF"), (".TO", "CAD"),
-                     (".T", "JPY"), (".HK", "HKD"), (".ST", "SEK"), (".NS", "INR"), (".AX", "AUD")):
+                     (".T", "JPY"), (".HK", "HKD"), (".ST", "SEK"), (".NS", "INR"), (".AX", "AUD"),
+                     (".CO", "DKK"), (".OL", "NOK"), (".VI", "EUR"), (".LS", "EUR"), (".IR", "EUR")):
         if sym.endswith(suf):
             return cur
     return "USD"
@@ -100,34 +108,49 @@ def exchange_of(sym: str) -> str:
     m = {".PA": "Euronext Paris", ".DE": "Xetra", ".AS": "Euronext Amsterdam", ".MI": "Borsa Italiana",
          ".MC": "BME Madrid", ".BR": "Euronext Bruxelles", ".HE": "Nasdaq Helsinki", ".L": "Londres (LSE)",
          ".SW": "SIX Suisse", ".TO": "Toronto (TSX)", ".T": "Tokyo", ".HK": "Hong Kong", ".ST": "Nasdaq Stockholm",
-         ".NS": "NSE Inde", ".AX": "ASX Australie"}
+         ".NS": "NSE Inde", ".AX": "ASX Australie", ".CO": "Copenhague", ".OL": "Oslo",
+         ".VI": "Vienne", ".LS": "Lisbonne", ".IR": "Dublin"}
     for suf, n in m.items():
         if sym.endswith(suf):
             return n
     return "États-Unis"
 
 
-def universe(region: str, assets: str, theme: str, lev: bool) -> list[dict]:
-    """Liste des instruments à analyser selon les choix de l'utilisateur."""
-    _, stocks, etfs, suffix = REGIONS[region]
+def universe(sel: dict, assets: str, theme: str, lev: bool, max_n: int = 2000) -> list[dict]:
+    """Instruments à analyser. sel = {"countries": [...], "sizes": [...], "indices": [...]}.
+    Avec des indices choisis, ils remplacent pays et tailles. Au-delà de max_n actions,
+    on garde les plus échangées (un scan trop large prendrait plusieurs minutes)."""
+    idx = set(sel.get("indices") or [])
+    cs, sz = set(sel.get("countries") or []), set(sel.get("sizes") or [])
     out, seen = [], set()
     if assets in ("stock", "both"):
-        for key in stocks:
-            for t, n, sec, th, _ in UNI[key]:
-                if t not in seen and (theme == "all" or th == theme):
-                    seen.add(t)
-                    out.append(dict(sym=t, name=n, sector=sec, theme=th, kind="stock"))
+        rows = []
+        for t, n, sec, th, c, size, ix, adv in UNI["stocks"]:
+            ok = (idx & set(ix)) if idx else (c in cs and size in sz)
+            if ok and (theme == "all" or th == theme) and t not in seen:
+                seen.add(t)
+                rows.append((adv or 0, dict(sym=t, name=n, sector=sec, theme=th, kind="stock", country=c, size=size)))
+        rows.sort(key=lambda x: -x[0])
+        out += [r for _, r in rows[:max_n]]
     if assets in ("etf", "both"):
-        for key in etfs:
+        etf_countries = {c for t, n, sec, th, c, size, ix, adv in UNI["stocks"] if idx & set(ix)} if idx else cs
+        for key in ("etf_us", "etf_ca", "etf_eu", "etf_asia"):
             for t, n, _, th, k in UNI[key]:
-                if suffix and not t.endswith(suffix):
+                c = next((v for s_, v in ETF_SUFFIX.items() if t.endswith(s_)), "us")
+                keep = c in etf_countries or (key == "etf_asia" and any(COUNTRIES.get(x, ("", ""))[1] == "as" for x in etf_countries))
+                if not keep or (k != "std" and not lev) or t in seen or not (theme == "all" or th == theme):
                     continue
-                if k != "std" and not lev:
-                    continue
-                if t not in seen and (theme == "all" or th == theme):
-                    seen.add(t)
-                    out.append(dict(sym=t, name=n, sector="ETF", theme=th, kind=k if k != "std" else "etf"))
+                seen.add(t)
+                out.append(dict(sym=t, name=n, sector="ETF", theme=th, kind=k if k != "std" else "etf", country=c, size="etf"))
     return out
+
+
+def universe_stats(sel: dict, assets: str, theme: str) -> dict:
+    """Nombre d'instruments et liquidité de la sélection (sans téléchargement)."""
+    u = universe(sel, assets, theme, True, max_n=10 ** 6)
+    advs = {t: adv for t, *_, adv in UNI["stocks"]}
+    vals = sorted(a for a in (advs.get(x["sym"]) for x in u if x["kind"] == "stock") if a)
+    return dict(n=len(u), n_stock=sum(x["kind"] == "stock" for x in u), advs=vals)
 
 
 # ---------------------------------------------------------------- Données
@@ -168,9 +191,10 @@ def resample(df: pd.DataFrame, rule: str) -> pd.DataFrame:
 def fx_rates() -> dict[str, float]:
     """Valeur en USD d'une unité de chaque devise (taux du jour Yahoo, repli approximatif)."""
     pairs = {"EUR": "EURUSD=X", "GBP": "GBPUSD=X", "CHF": "CHFUSD=X", "CAD": "CADUSD=X",
-             "JPY": "JPYUSD=X", "HKD": "HKDUSD=X", "SEK": "SEKUSD=X", "INR": "INRUSD=X", "AUD": "AUDUSD=X"}
+             "JPY": "JPYUSD=X", "HKD": "HKDUSD=X", "SEK": "SEKUSD=X", "INR": "INRUSD=X", "AUD": "AUDUSD=X",
+             "DKK": "DKKUSD=X", "NOK": "NOKUSD=X"}
     rates = {"USD": 1.0, "EUR": 1.08, "GBP": 1.27, "CHF": 1.13, "CAD": 0.72, "JPY": 0.0067, "HKD": 0.128,
-             "SEK": 0.095, "INR": 0.0117, "AUD": 0.65}
+             "SEK": 0.095, "INR": 0.0117, "AUD": 0.65, "DKK": 0.145, "NOK": 0.093}
     try:
         d = yf.download(list(pairs.values()), period="5d", progress=False, group_by="ticker", auto_adjust=True)
         for cur, p in pairs.items():
@@ -442,7 +466,7 @@ class Result:
 
 
 def evaluate(meta, ind, hind, ctx, style, direction, weights, liq_pct, rel_pct, fund=None, sent=None, info=None,
-             analysts=None, social=None):
+             analysts=None, social=None, sources=("news", "analysts", "social")):
     p = STYLES[style]
     s = 1 if direction == "long" else -1
     g = ind
@@ -530,6 +554,7 @@ def evaluate(meta, ind, hind, ctx, style, direction, weights, liq_pct, rel_pct, 
     if so.get("mentions", 0) >= 20 and so.get("mentions_24h") and so["mentions"] >= 2 * so["mentions_24h"]:
         L.append((6, f"Buzz Reddit : {so['mentions']} mentions, {so['mentions'] / so['mentions_24h']:.1f} fois plus qu'il y a 24 h"))
     pw = {"news": .35, "analysts": .45, "social": .20}
+    parts = {k: v for k, v in parts.items() if k in sources}  # sources choisies par l'utilisateur
     if parts:
         b_ = sum(parts[k] * pw[k] for k in parts) / sum(pw[k] for k in parts)
         sent_sc = round(b_ if s > 0 else 100 - b_)
@@ -621,9 +646,9 @@ def pct_rank(values: dict[str, float | None]) -> dict[str, float | None]:
 
 
 # ---------------------------------------------------------------- Pipeline complet
-def run(region, assets, theme, style, direction="long", weights=None, min_liq=None, lev=False,
+def run(sel, assets, theme, style, direction="long", weights=None, min_liq=None, lev=False,
         progress=None, data=None, fetch_details=True, n_details=40, dl=None, fxf=None, infof=None, newsf=None,
-        custom=None, anaf=None, socf=None):
+        custom=None, anaf=None, socf=None, sources=None):
     """Exécute un scan complet. `data` permet de réutiliser des bougies déjà en cache.
 
     Retourne (résultats triés, statistiques, bougies) ; les bougies servent aux graphiques.
@@ -631,12 +656,13 @@ def run(region, assets, theme, style, direction="long", weights=None, min_liq=No
     p = STYLES[style]
     dl, fxf, infof, newsf = dl or download, fxf or fx_rates, infof or info_of, newsf or news_of
     anaf, socf = anaf or analysts_of, socf or social_data
+    sources = set(sources if sources is not None else ("news", "analysts", "social"))
     weights = weights or p["w"]
     min_liq = p["liq"] if min_liq is None else min_liq
     if custom:  # liste de suivi : instruments choisis par l'utilisateur, sans filtre de liquidité
         uni, min_liq, n_details = list(custom), 0, len(custom)
     else:
-        uni = universe(region, assets, theme, lev or style in ("scalping", "day"))
+        uni = universe(sel, assets, theme, lev or style in ("scalping", "day"))
     if style == "invest":
         uni = [u for u in uni if u["kind"] not in ("lev", "inv")]
     if not uni:
@@ -699,7 +725,7 @@ def run(region, assets, theme, style, direction="long", weights=None, min_liq=No
     first = {x: evaluate(metas[x], inds[x], hinds[x], ctxs[x], style, direction, weights, liq[x] or 50, rel[x]) for x in syms}
     infos, sents, funds, anas = {}, {}, {}, {}
     social = {}
-    if fetch_details and weights.get("sent", 0) > 0:
+    if fetch_details and "social" in sources:
         try:
             social = socf()
         except Exception:
@@ -715,7 +741,7 @@ def run(region, assets, theme, style, direction="long", weights=None, min_liq=No
             stocks = [x for x in cand if metas[x]["kind"] == "stock"]
             for x, an in zip(stocks, ex.map(anaf, stocks)):
                 anas[x] = an
-            if need_sent:
+            if need_sent and "news" in sources:
                 for x, nw in zip(cand, ex.map(newsf, cand)):
                     sents[x] = sentiment(nw)
         for x in cand:
@@ -727,7 +753,7 @@ def run(region, assets, theme, style, direction="long", weights=None, min_liq=No
         sk = social_key(x)
         r = evaluate(metas[x], inds[x], hinds[x], ctxs[x], style, direction, weights, liq[x] or 50, rel[x],
                      fund=f, sent=sents.get(x), info=infos.get(x), analysts=anas.get(x),
-                     social=social.get(sk, {}) if sk else {})
+                     social=social.get(sk, {}) if sk else {}, sources=sources)
         r.fund_detail, r.sent = det, sents.get(x)
         results.append(r)
     # Les candidats enrichis (fondamentaux, news) d'abord, pour ne pas comparer des scores incomplets

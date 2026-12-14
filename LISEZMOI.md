@@ -15,22 +15,25 @@ Laissez la fenêtre Terminal ouverte pendant l'utilisation. Fermez-la pour arrê
 
 ## Utiliser le screener
 
-1. Choisissez votre **style**, le **marché** et les **actifs** (actions, ETF ou les deux), éventuellement un secteur.
-2. Cliquez sur **Trouver les opportunités**.
-3. Cliquez sur **Voir la fiche** d'une carte pour le graphique, le plan de trade, les fondamentaux et les news.
+1. Choisissez votre **style**, les **actifs** (actions, ETF ou les deux), éventuellement un secteur.
+2. Cochez les **marchés** : autant de pays que vous voulez (Amérique du Nord, Europe, Asie-Pacifique) et une ou plusieurs **tailles** de sociétés (grandes > 10 G$, moyennes 2 à 10 G$, petites 0,3 à 2 G$). Ou passez en **Indices précis** (Nasdaq-100, Dow Jones, CAC 40…). Les raccourcis cochent d'un clic « Tout le Canada », « États-Unis toutes tailles », « Europe grandes »… Le nombre d'actions et la durée du scan s'affichent sous la sélection ; au-delà de 2 000 actions, le scan garde les plus échangées.
+3. Cliquez sur **Trouver les opportunités**.
+4. Cliquez sur **Voir la fiche** d'une carte pour le graphique, le plan de trade, les fondamentaux et les news.
 
 Le premier scan d'un marché télécharge les cours : 10 secondes pour un pays européen, jusqu'à 1 min 30 pour les États-Unis en intraday. Les scans suivants réutilisent les données (gardées 1 heure pour le journalier, 4 minutes pour l'intraday).
 
-Les **réglages avancés** permettent de passer en vente (short), de changer la liquidité minimale, le score minimum et les poids des piliers. L'onglet **Tableau** affiche tous les résultats et permet de les télécharger en CSV.
+Les **réglages avancés** s'ajustent seuls au style et à la sélection (liquidité abaissée si elle excluait plus de 30 % des actions choisies, poids adaptés aux petites sociétés). Ils permettent aussi de passer en vente (short), de changer la liquidité minimale, le score minimum et les poids des piliers. L'onglet **Tableau** affiche tous les résultats et permet de les télécharger en CSV.
 
 ## Ce que couvre le screener
 
-22 marchés, environ 2 500 instruments : S&P 500, Nasdaq-100, Dow Jones, S&P 400 et 600 (moyennes et petites capitalisations US), TSX 60, Euro Stoxx 50, CAC 40, DAX, FTSE 100 et 250, SMI, FTSE MIB, IBEX 35, AEX, OMX Stockholm 30, BEL 20, les 35 plus grandes capitalisations japonaises, Hang Seng, Nifty 50, S&P/ASX 50, et 99 ETF (Europe, États-Unis, Canada, Asie). Les listes sont dans `universes.json` (composition relevée en décembre 2026).
+21 pays, environ 7 000 actions classées par taille, plus les indices (S&P 500, Nasdaq-100, Dow Jones, S&P 400 et 600, TSX 60, Euro Stoxx 50, CAC 40, DAX, FTSE 100 et 250, SMI, FTSE MIB, IBEX 35, AEX, OMX 30, BEL 20, Hang Seng, Nifty 50, ASX 50) et une centaine d'ETF. Pays : États-Unis, Canada, France, Allemagne, Royaume-Uni, Suisse, Italie, Espagne, Pays-Bas, Suède, Belgique, Danemark, Finlande, Norvège, Autriche, Portugal, Irlande, Japon, Hong Kong, Inde, Australie. Base relevée en décembre 2026 (`universes.json`) : actions de plus de 300 M$ de capitalisation et au moins 100 000 $ échangés par jour.
 
 ## Analystes, réseaux sociaux et secteur
 
 - **Avis des analystes** (Yahoo Finance) : nombre d'avis achat fort, achat, neutre, vente et vente forte, prix cible moyen, haut et bas.
 - **Réseaux sociaux** : mentions sur Reddit en 24 h (ApeWisdom : wallstreetbets, stocks, investing et autres forums) et sentiment de wallstreetbets (Tradestie), surtout pour les titres américains. X (Twitter) et StockTwits ne sont pas inclus : accès payant ou interdit aux programmes automatiques.
+- **Sur chaque carte** : la répartition des analystes (achat fort → vente forte) avec la cible, et les mentions Reddit.
+- **Sources du sentiment** (réglages avancés) : cochez ou décochez News, Analystes et Reddit.
 - **Le pilier Sentiment** combine news (35 %), analystes et prix cible (45 %) et Reddit (20 %), selon ce qui est disponible.
 - **Secteur d'activité** sur chaque carte, et l'activité précise dans la fiche.
 - La composition du Dow Jones est relevée à la main (30 valeurs) : à vérifier si l'indice change.
