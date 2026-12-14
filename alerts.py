@@ -40,7 +40,7 @@ def main(moment: str = "matin"):
         total += len(forts)
         sections.append(dict(style=style, region=region, forts=forts, analysed=stats["analysed"],
                              secs=round(time.time() - t0)))
-    titre = (f"Screener · {total} signal{'s' if total > 1 else ''} fort{'s' if total > 1 else ''} · "
+    titre = (f"Screener · {total} {'signaux forts' if total > 1 else 'signal fort'} · "
              f"{'matin' if moment == 'matin' else 'soir'} du {now:%d/%m/%Y}")
     # ---- HTML
     h = [f"<div style='font-family:Arial,Helvetica,sans-serif;color:#13242e;max-width:760px'>",
