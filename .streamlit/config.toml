@@ -1,0 +1,9 @@
+[theme]
+primaryColor = "#d6127e"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
