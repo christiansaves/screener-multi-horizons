@@ -9,8 +9,15 @@ import plotly.graph_objects as go
 import streamlit as st
 import yfinance as yf
 
+import importlib
+
 import backtest as B
 import engine as E
+
+# Après une mise à jour, le serveur peut garder l'ancien moteur en mémoire : on le recharge s'il est périmé.
+if not hasattr(E, "COUNTRIES") or not hasattr(E, "sel_label"):
+    E = importlib.reload(E)
+    B = importlib.reload(B)
 
 st.set_page_config(page_title="Screener multi-horizons", layout="wide")
 
