@@ -17,7 +17,7 @@ import engine as E
 COMBOS = [("swing", "usa"), ("swing", "europe"), ("invest", "world"), ("day", "usa")]
 SEUIL = 75
 MAX_PAR_COMBO = 8
-APP_URL = ""  # lien de l'application Streamlit, ajouté dans le courriel s'il est renseigné
+APP_URL = "https://screener-multi-horizons-5bufaqqkgkznm75wjjjste.streamlit.app/"  # lien ajouté dans le courriel
 
 
 def fmt(x, d=2):
