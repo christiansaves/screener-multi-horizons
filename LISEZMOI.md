@@ -33,6 +33,10 @@ Les **réglages avancés** permettent de passer en vente (short), de changer la 
 - **Ma liste de suivi** : recherchez n'importe quelle action ou ETF par nom ou symbole, ajoutez-le, puis analysez toute la liste avec votre style. La liste est enregistrée dans l'adresse de la page (`?suivi=...`) : mettez la page en favori après l'avoir modifiée.
 - **Backtest** : rejoue le screener dans le passé (Swing sur 1 à 3 ans, Investissement sur 5 ans), avec stop et objectif, et compare au marché. Montre aussi si les scores élevés ont réellement annoncé de meilleures suites.
 
+## Apparence
+
+Fond noir ou clair : menu ⋮ en haut à droite, Settings, puis Dark (sombre) ou Light (clair). La couleur d'accent se choisit dans Réglages avancés, Apparence.
+
 ## Alertes
 
 `alerts.py` cherche les signaux forts (score de 75 ou plus) sur Swing États-Unis, Swing Europe, Investissement Monde et Day trading États-Unis, et prépare un courriel (`alert.html`). Une tâche programmée de Claude le lance matin et soir et vous l'envoie par Gmail.

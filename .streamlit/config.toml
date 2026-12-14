@@ -1,6 +1,19 @@
 [theme]
-primaryColor = "#d6127e"
 font = "sans serif"
+
+# Thème clair
+[theme.light]
+primaryColor = "#d6127e"
+backgroundColor = "#fbfbf2"
+secondaryBackgroundColor = "#eef2ec"
+textColor = "#13242e"
+
+# Thème sombre : fond noir
+[theme.dark]
+primaryColor = "#ff4fa8"
+backgroundColor = "#0a0d12"
+secondaryBackgroundColor = "#151b23"
+textColor = "#e6edf3"
 
 [browser]
 gatherUsageStats = false

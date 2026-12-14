@@ -13,6 +13,17 @@ import engine as E
 
 st.set_page_config(page_title="Screener multi-horizons", layout="wide")
 
+ACCENTS = {"Magenta": "#e0218a", "Orange": "#e8772e", "Bleu": "#2f8fd8", "Vert": "#22a06b", "Violet": "#8b5cf6", "Or": "#c9a227"}
+_acc = st.query_params.get("couleur", "Magenta")
+ACC = ACCENTS.get(_acc, ACCENTS["Magenta"])
+st.markdown(f"""<style>
+:root{{--acc:{ACC}}}
+.stButton button[kind="primary"],.stDownloadButton button[kind="primary"]{{background:{ACC}!important;border-color:{ACC}!important;color:#fff!important}}
+.stButton button[kind="secondary"]:hover{{border-color:{ACC}!important;color:{ACC}!important}}
+a{{color:{ACC}}}
+div[data-baseweb="tab-highlight"]{{background-color:{ACC}!important}}
+</style>""", unsafe_allow_html=True)
+
 st.markdown("""
 <style>
 .block-container{padding-top:1.6rem;max-width:1300px}
@@ -20,16 +31,16 @@ h1{font-weight:800!important;letter-spacing:-.5px}
 .card-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .card-h .tk{font-size:1.35rem;font-weight:800;line-height:1.1}
 .card-h .nm{font-size:.85rem;opacity:.72;line-height:1.3}
-.card-h .sc{font-size:2.1rem;font-weight:800;line-height:1;color:#a8551b;text-align:right}
+.card-h .sc{font-size:2.1rem;font-weight:800;line-height:1;color:var(--acc);text-align:right}
 .card-h .sc small{font-size:.75rem;font-weight:400;opacity:.7;display:block}
 .vd{font-weight:600;font-size:.92rem;margin:4px 0 2px}
-.v3{color:#a8551b}.v2{color:#1f6f8b}.v1,.v0{opacity:.7}
+.v3{color:var(--acc)}.v2{color:#3a8fb0}.v1,.v0{opacity:.7}
 .risk{display:inline-block;padding:0 8px;border-radius:99px;border:1.5px solid currentColor;font-size:.78rem;font-weight:600;margin-left:6px}
-.r-Faible{color:#1f6f8b}.r-Moyen{color:#a8551b}.r-Élevé{color:#d6127e}
+.r-Faible{color:#3a8fb0}.r-Moyen{color:var(--acc)}.r-Élevé{color:#e0218a}
 .sg{margin:6px 0 4px 0;padding-left:1.1em;font-size:.9rem}
 .lv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:.75rem;opacity:.95;border-top:1px solid rgba(128,128,128,.25);padding-top:8px;margin-top:6px}
 .lv b{display:block;font-size:.98rem}
-.lv .st b{color:#d6127e}.lv .tg b{color:#a8551b}
+.lv .st b{color:#e5484d}.lv .tg b{color:var(--acc)}
 .note{font-size:.82rem;opacity:.7}
 </style>""", unsafe_allow_html=True)
 
@@ -53,20 +64,29 @@ KIND = {"stock": "Action", "etf": "ETF", "lev": "ETF à levier", "inv": "ETF inv
 
 
 # ---------------------------------------------------------------- Cache des données
-@st.cache_data(ttl=3600, show_spinner=False, max_entries=12)
-def _daily(symbols, period, _progress=None):
-    return E.download(list(symbols), "1d", period, progress=_progress)
-
-
-@st.cache_data(ttl=240, show_spinner=False, max_entries=6)
-def _intra(symbols, interval, period, _progress=None):
-    return E.download(list(symbols), interval, period, progress=_progress)
+@st.cache_resource
+def _store():
+    """Cache partagé entre visiteurs. On n'utilise pas st.cache_data ici, car la barre de progression
+    est mise à jour pendant le téléchargement, ce que st.cache_data interdit."""
+    import threading
+    return {"data": {}, "lock": threading.Lock()}
 
 
 def cached_dl(symbols, interval, period, progress=None):
-    if interval == "1d":
-        return _daily(tuple(symbols), period, _progress=progress)
-    return _intra(tuple(symbols), interval, period, _progress=progress)
+    ttl = 3600 if interval == "1d" else 240
+    key = (tuple(symbols), interval, period)
+    store = _store()
+    with store["lock"]:
+        hit = store["data"].get(key)
+    if hit and time.time() - hit[0] < ttl:
+        return hit[1]
+    data = E.download(list(symbols), interval, period, progress=progress)
+    with store["lock"]:
+        store["data"][key] = (time.time(), data)
+        if len(store["data"]) > 14:  # garde la mémoire sous contrôle sur l'hébergement gratuit
+            for k in sorted(store["data"], key=lambda k: store["data"][k][0])[:len(store["data"]) - 14]:
+                store["data"].pop(k, None)
+    return data
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -151,6 +171,16 @@ with st.expander("Réglages avancés (facultatif)"):
             w[k] = st.slider(n, 0, 100, step=5, key=f"w_{k}")
         st.caption("Les poids sont ramenés à 100 automatiquement. Un pilier sans données est ignoré et la "
                    "« confiance » de la fiche baisse d'autant.")
+    st.markdown("**Apparence**")
+    ap1, ap2 = st.columns([1, 2])
+    with ap1:
+        pick = st.selectbox("Couleur d'accent", list(ACCENTS), index=list(ACCENTS).index(_acc) if _acc in ACCENTS else 0)
+        if pick != _acc:
+            st.query_params["couleur"] = pick
+            st.rerun()
+    with ap2:
+        st.caption("Fond noir ou clair : menu ⋮ en haut à droite, puis Settings, puis choisissez Dark (sombre) ou "
+                   "Light (clair). Le choix est mémorisé sur chaque appareil.")
 
 
 def run_scan(custom=None):
@@ -191,7 +221,7 @@ def detail(r: E.Result, sc: dict):
             v = r.subs.get(k)
             st.progress((v or 0) / 100, text=f"{n} ({sc['w'].get(k, 0)} %) : {'n/d' if v is None else v}")
         for t, v in r.penalties:
-            st.markdown(f"<span style='color:#d6127e'>Pénalité −{v} : {html.escape(t)}</span>", unsafe_allow_html=True)
+            st.markdown(f"<span style='color:#e0218a'>Pénalité −{v} : {html.escape(t)}</span>", unsafe_allow_html=True)
     with t2:
         st.markdown("**Pourquoi ce titre**")
         st.markdown("\n".join(f"- {s}" for s in r.signals) or "Aucun signal marquant.")
@@ -207,11 +237,11 @@ def detail(r: E.Result, sc: dict):
     if df is not None:
         df = df.iloc[-120:]
         fig = go.Figure(go.Candlestick(x=df.index, open=df.Open, high=df.High, low=df.Low, close=df.Close, name="Cours",
-                                       increasing_line_color="#1f6f8b", decreasing_line_color="#a8551b"))
+                                       increasing_line_color="#3a8fb0", decreasing_line_color="#c8692a"))
         fig.add_trace(go.Scatter(x=df.index, y=df.Close.ewm(span=20, adjust=False).mean(), name="EMA 20",
                                  line=dict(width=1, color="#888")))
-        for lab, val, col, dash in [("Objectif", r.tgt, "#a8551b", "solid"), ("Résistance", r.res, "#888", "dot"),
-                                    ("Support", r.sup, "#1f6f8b", "solid"), ("Stop", r.stop, "#d6127e", "solid")]:
+        for lab, val, col, dash in [("Objectif", r.tgt, "#c8692a", "solid"), ("Résistance", r.res, "#888", "dot"),
+                                    ("Support", r.sup, "#3a8fb0", "solid"), ("Stop", r.stop, "#e5484d", "solid")]:
             if val is not None and not math.isinf(val):
                 fig.add_hline(y=val, line_color=col, line_dash=dash, line_width=1.5,
                               annotation_text=f"{lab} {fr(val, d)}", annotation_position="right")
@@ -404,7 +434,7 @@ with tab_bt:
         g1, g2 = st.columns([3, 2], gap="large")
         with g1:
             fig = go.Figure()
-            for col, color in zip(bt["curve"].columns, ["#d6127e", "#1f6f8b"]):
+            for col, color in zip(bt["curve"].columns, ["#e0218a", "#3a8fb0"]):
                 fig.add_trace(go.Scatter(x=bt["curve"].index, y=bt["curve"][col], name=col, line=dict(color=color, width=2)))
             fig.update_layout(height=360, margin=dict(l=0, r=0, t=10, b=0), yaxis_title="Base 100",
                               legend=dict(orientation="h", y=1.08))
@@ -415,7 +445,7 @@ with tab_bt:
         st.markdown("**Le score prédit-il la suite ?** Rendement moyen après la période de détention, selon le score de départ :")
         bk = bt["buckets"].reset_index()
         fig2 = go.Figure(go.Bar(x=bk["tranche"].astype(str), y=bk["rendement_moyen"] * 100,
-                                marker_color=["#a8551b" if v > 0 else "#d6127e" for v in bk["rendement_moyen"]],
+                                marker_color=["#c8692a" if v > 0 else "#e0218a" for v in bk["rendement_moyen"]],
                                 text=[f"{v * 100:+.2f} %" for v in bk["rendement_moyen"]], textposition="outside"))
         fig2.update_layout(height=280, margin=dict(l=0, r=0, t=20, b=0), xaxis_title="Score de départ",
                            yaxis_title="Rendement moyen (%)")
