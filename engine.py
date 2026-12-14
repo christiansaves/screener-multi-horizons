@@ -44,6 +44,8 @@ REGIONS = {
     "sweden": ("Suède (OMX Stockholm 30)", ["omx"], [], None),
     "belgium": ("Belgique (BEL 20)", ["bel"], [], None),
     "usa": ("États-Unis (S&P 500)", ["sp500"], ["etf_us"], None),
+    "nasdaq": ("États-Unis · Nasdaq-100", ["ndx"], ["etf_us"], None),
+    "dow": ("États-Unis · Dow Jones (30 valeurs)", ["dow"], ["etf_us"], None),
     "usa_small": ("États-Unis moyennes et petites capitalisations (S&P 400 et 600)", ["sp400", "sp600"], [], None),
     "canada": ("Canada (TSX 60)", ["tsx60"], ["etf_ca"], None),
     "japan": ("Japon (35 plus grandes capitalisations)", ["japan"], ["etf_asia"], ".T"),
@@ -59,8 +61,30 @@ THEMES = {
     "consumer": "Consommation", "materials": "Matériaux et or", "utilities": "Services publics",
     "realestate": "Immobilier", "comm": "Communication et médias", "world": "Indices larges (ETF)",
 }
-PILLARS = [("tech", "Technique"), ("flow", "Flux / volume"), ("sent", "Sentiment"),
+PILLARS = [("tech", "Technique"), ("flow", "Flux / volume"), ("sent", "Sentiment (news, analystes, Reddit)"),
            ("fund", "Fondamental"), ("rel", "Force relative")]
+
+
+SECTEURS_FR = {
+    "information technology": "Technologie", "technology": "Technologie", "health care": "Santé", "healthcare": "Santé",
+    "financials": "Finance", "financial services": "Finance", "consumer discretionary": "Consommation discrétionnaire",
+    "consumer cyclical": "Consommation discrétionnaire", "consumer staples": "Consommation de base",
+    "consumer defensive": "Consommation de base", "industrials": "Industrie", "energy": "Énergie",
+    "materials": "Matériaux", "basic materials": "Matériaux", "utilities": "Services publics",
+    "real estate": "Immobilier", "communication services": "Communication", "telecommunications": "Télécoms",
+}
+THEME_FR = {"tech": "Technologie", "semi": "Semi-conducteurs", "ai": "IA et robotique", "health": "Santé",
+            "finance": "Finance", "energy": "Énergie", "industry": "Industrie", "defense": "Défense",
+            "consumer": "Consommation", "materials": "Matériaux", "utilities": "Services publics",
+            "realestate": "Immobilier", "comm": "Communication", "world": "Indice large", "other": "Autre"}
+
+
+def secteur_fr(sector: str | None, theme: str | None = None) -> str:
+    """Secteur d'activité en français (GICS, ICB ou Yahoo)."""
+    s = (sector or "").strip()
+    if not s or s in ("ETF", "—", "nan"):
+        return THEME_FR.get(theme or "", "—")
+    return SECTEURS_FR.get(s.lower(), THEME_FR.get(theme or "", s) if theme and theme != "other" else s)
 
 
 def currency_of(sym: str) -> str:
@@ -189,6 +213,52 @@ def news_of(sym: str) -> list[dict]:
             ts = float(c["providerPublishTime"])
         out.append(dict(title=title, url=url, src=src, ts=ts))
     return out
+
+
+def analysts_of(sym: str) -> dict:
+    """Répartition des recommandations des analystes (mois en cours), d'après Yahoo Finance."""
+    try:
+        rec = yf.Ticker(sym).recommendations
+    except Exception:
+        return {}
+    if rec is None or len(rec) == 0:
+        return {}
+    row = rec.iloc[0]
+    out = {k: int(row.get(k, 0) or 0) for k in ("strongBuy", "buy", "hold", "sell", "strongSell")}
+    return out if sum(out.values()) else {}
+
+
+def social_data() -> dict:
+    """Mentions sur Reddit (ApeWisdom : wallstreetbets, stocks, investing, options…) et sentiment de
+    wallstreetbets (Tradestie). Sources publiques et gratuites, surtout pour les titres américains."""
+    import requests
+    out: dict[str, dict] = {}
+    H = {"User-Agent": "Mozilla/5.0 (screener-multi-horizons)"}
+    try:
+        page, pages = 1, 1
+        while page <= min(pages, 8):
+            r = requests.get(f"https://apewisdom.io/api/v1.0/filter/all-stocks/page/{page}", headers=H, timeout=15).json()
+            pages = int(r.get("pages") or 1)
+            for x in r.get("results", []):
+                out.setdefault(x["ticker"].upper(), {}).update(
+                    mentions=int(x.get("mentions") or 0), mentions_24h=int(x.get("mentions_24h_ago") or 0),
+                    rank=int(x.get("rank") or 0), upvotes=int(x.get("upvotes") or 0))
+            page += 1
+    except Exception:
+        pass
+    try:
+        for x in requests.get("https://tradestie.com/api/v1/apps/reddit", headers=H, timeout=15).json():
+            out.setdefault(x["ticker"].upper(), {}).update(
+                wsb_score=float(x.get("sentiment_score") or 0), wsb_comments=int(x.get("no_of_comments") or 0),
+                wsb_label=x.get("sentiment"))
+    except Exception:
+        pass
+    return out
+
+
+def social_key(sym: str) -> str | None:
+    """Les sources Reddit utilisent les symboles américains sans suffixe."""
+    return sym.replace("-", ".").upper() if "." not in sym else None
 
 
 # ---------------------------------------------------------------- Indicateurs
@@ -364,9 +434,15 @@ class Result:
     fund_detail: dict = field(default_factory=dict)
     sent: dict | None = None
     earnings: str | None = None
+    industry: str | None = None
+    analysts: dict = field(default_factory=dict)
+    social: dict = field(default_factory=dict)
+    sent_parts: dict = field(default_factory=dict)
+    targets: dict = field(default_factory=dict)
 
 
-def evaluate(meta, ind, hind, ctx, style, direction, weights, liq_pct, rel_pct, fund=None, sent=None, info=None):
+def evaluate(meta, ind, hind, ctx, style, direction, weights, liq_pct, rel_pct, fund=None, sent=None, info=None,
+             analysts=None, social=None):
     p = STYLES[style]
     s = 1 if direction == "long" else -1
     g = ind
@@ -422,12 +498,43 @@ def evaluate(meta, ind, hind, ctx, style, direction, weights, liq_pct, rel_pct, 
     if cmf is not None and abs(cmf) >= .1 and s * cmf > 0:
         L.append((5, f"Flux {'acheteur' if cmf > 0 else 'vendeur'} (CMF {cmf:+.2f})"))
     rel = None if rel_pct is None else round(rel_pct if s > 0 else 100 - rel_pct)
-    sent_sc = None
+    # Sentiment = news (35 %) + avis des analystes (45 %) + Reddit (20 %), selon ce qui est disponible
+    parts = {}
     if sent:
-        b = max(0, min(100, (sent["index"] + 100) / 2 + (5 if sent["trend"] == "hausse" else -5 if sent["trend"] == "baisse" else 0)))
-        sent_sc = round(b if s > 0 else 100 - b)
+        parts["news"] = max(0, min(100, (sent["index"] + 100) / 2 + (5 if sent["trend"] == "hausse" else -5 if sent["trend"] == "baisse" else 0)))
         if abs(sent["index"]) >= 25:
-            L.append((6, f"News {'positives' if sent['index'] > 0 else 'négatives'} ({sent['index']:+d})"))
+            L.append((5, f"News {'positives' if sent['index'] > 0 else 'négatives'} ({sent['index']:+d})"))
+    info = info or {}
+    n_an = sum((analysts or {}).values())
+    rmean, tgt_mean = info.get("recommendationMean"), info.get("targetMeanPrice")
+    if n_an or rmean:
+        if n_an:
+            a_ = analysts
+            cons = (a_["strongBuy"] * 100 + a_["buy"] * 75 + a_["hold"] * 50 + a_["sell"] * 25) / n_an
+        else:
+            cons = max(0, min(100, (5 - rmean) / 4 * 100))
+        ups = (tgt_mean / px - 1) if tgt_mean and px and meta["kind"] == "stock" else None
+        if ups is not None and abs(ups) > 1.5:  # prix cible incohérent (devise ou donnée erronée)
+            ups = None
+        ups_sc = None if ups is None else max(0, min(100, (ups + .10) / .40 * 100))
+        parts["analysts"] = cons if ups_sc is None else .6 * cons + .4 * ups_sc
+        if n_an:
+            achat = analysts["strongBuy"] + analysts["buy"]
+            if achat / n_an >= .6:
+                L.append((6, f"Analystes : {achat} achats sur {n_an}" + (f", cible {ups * 100:+.0f} %" if ups is not None else "")))
+            elif (analysts["sell"] + analysts["strongSell"]) / n_an >= .3:
+                L.append((5, f"Analystes prudents : {analysts['sell'] + analysts['strongSell']} ventes sur {n_an}"))
+    so = social or {}
+    if "wsb_score" in so:
+        parts["social"] = max(0, min(100, 50 + so["wsb_score"] * 250))
+    if so.get("mentions", 0) >= 20 and so.get("mentions_24h") and so["mentions"] >= 2 * so["mentions_24h"]:
+        L.append((6, f"Buzz Reddit : {so['mentions']} mentions, {so['mentions'] / so['mentions_24h']:.1f} fois plus qu'il y a 24 h"))
+    pw = {"news": .35, "analysts": .45, "social": .20}
+    if parts:
+        b_ = sum(parts[k] * pw[k] for k in parts) / sum(pw[k] for k in parts)
+        sent_sc = round(b_ if s > 0 else 100 - b_)
+    else:
+        sent_sc = None
     fund_sc = fund
     if fund is not None and s < 0:
         fund_sc = 100 - fund
@@ -485,11 +592,16 @@ def evaluate(meta, ind, hind, ctx, style, direction, weights, liq_pct, rel_pct, 
     if earn:
         rp += 1
     L.sort(key=lambda x: -x[0])
-    return Result(sym=meta["sym"], name=meta["name"], kind=meta["kind"], sector=meta["sector"], currency=meta["cur"],
+    return Result(sym=meta["sym"], name=meta["name"], kind=meta["kind"],
+                  sector=secteur_fr(info.get("sector") or meta["sector"], meta.get("theme")), currency=meta["cur"],
                   glob=round(glob), conf=conf, subs=subs, signals=[t for _, t in L[:5]], px=px, atr=a, sup=sup,
                   res=res, stop=stop, tgt=tgt, rr=rrr, stop_method=meth,
                   risk="Faible" if rp <= 1 else "Moyen" if rp <= 3 else "Élevé", adv_usd=meta["adv_usd"],
-                  trend_ok=tv, penalties=pen, earnings=earn)
+                  trend_ok=tv, penalties=pen, earnings=earn, industry=info.get("industry") or info.get("category"),
+                  analysts=analysts or {}, social=so, sent_parts={k: round(v) for k, v in parts.items()},
+                  targets=dict(mean=info.get("targetMeanPrice"), high=info.get("targetHighPrice"),
+                               low=info.get("targetLowPrice"), n=info.get("numberOfAnalystOpinions"),
+                               key=info.get("recommendationKey")))
 
 
 def pct_rank(values: dict[str, float | None]) -> dict[str, float | None]:
@@ -511,13 +623,14 @@ def pct_rank(values: dict[str, float | None]) -> dict[str, float | None]:
 # ---------------------------------------------------------------- Pipeline complet
 def run(region, assets, theme, style, direction="long", weights=None, min_liq=None, lev=False,
         progress=None, data=None, fetch_details=True, n_details=40, dl=None, fxf=None, infof=None, newsf=None,
-        custom=None):
+        custom=None, anaf=None, socf=None):
     """Exécute un scan complet. `data` permet de réutiliser des bougies déjà en cache.
 
     Retourne (résultats triés, statistiques, bougies) ; les bougies servent aux graphiques.
     """
     p = STYLES[style]
     dl, fxf, infof, newsf = dl or download, fxf or fx_rates, infof or info_of, newsf or news_of
+    anaf, socf = anaf or analysts_of, socf or social_data
     weights = weights or p["w"]
     min_liq = p["liq"] if min_liq is None else min_liq
     if custom:  # liste de suivi : instruments choisis par l'utilisateur, sans filtre de liquidité
@@ -584,15 +697,24 @@ def run(region, assets, theme, style, direction="long", weights=None, min_liq=No
         rel_raw[x] = None if a is None and b is None else ((a if a is not None else b) + (b if b is not None else a)) / 2
     rel = pct_rank(rel_raw)
     first = {x: evaluate(metas[x], inds[x], hinds[x], ctxs[x], style, direction, weights, liq[x] or 50, rel[x]) for x in syms}
-    infos, sents, funds = {}, {}, {}
+    infos, sents, funds, anas = {}, {}, {}, {}
+    social = {}
+    if fetch_details and weights.get("sent", 0) > 0:
+        try:
+            social = socf()
+        except Exception:
+            social = {}
     if fetch_details and syms:
         need_fund = weights.get("fund", 0) > 0
         need_sent = weights.get("sent", 0) > 0
         cand = sorted(syms, key=lambda x: -first[x].glob)[:n_details]
         prog(.82, f"Fondamentaux et news des {len(cand)} meilleurs candidats…")
-        with ThreadPoolExecutor(8) as ex:
+        with ThreadPoolExecutor(5) as ex:
             for x, inf in zip(cand, ex.map(infof, cand)):
                 infos[x] = inf
+            stocks = [x for x in cand if metas[x]["kind"] == "stock"]
+            for x, an in zip(stocks, ex.map(anaf, stocks)):
+                anas[x] = an
             if need_sent:
                 for x, nw in zip(cand, ex.map(newsf, cand)):
                     sents[x] = sentiment(nw)
@@ -602,8 +724,10 @@ def run(region, assets, theme, style, direction="long", weights=None, min_liq=No
     results = []
     for x in syms:
         f, det = funds.get(x, (None, {}))
+        sk = social_key(x)
         r = evaluate(metas[x], inds[x], hinds[x], ctxs[x], style, direction, weights, liq[x] or 50, rel[x],
-                     fund=f, sent=sents.get(x), info=infos.get(x))
+                     fund=f, sent=sents.get(x), info=infos.get(x), analysts=anas.get(x),
+                     social=social.get(sk, {}) if sk else {})
         r.fund_detail, r.sent = det, sents.get(x)
         results.append(r)
     # Les candidats enrichis (fondamentaux, news) d'abord, pour ne pas comparer des scores incomplets

@@ -17691,5 +17691,926 @@
 "defense",
 "stock"
 ]
+],
+"ndx": [
+[
+"AAPL",
+"Apple Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"AMAT",
+"Applied Materials",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"AMGN",
+"Amgen",
+"Health Care",
+"health",
+"stock"
+],
+[
+"CMCSA",
+"Comcast",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"INTC",
+"Intel",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"KLAC",
+"KLA Corporation",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"PCAR",
+"Paccar",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CTAS",
+"Cintas",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"PAYX",
+"Paychex",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"LRCX",
+"Lam Research",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ADSK",
+"Autodesk",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ROST",
+"Ross Stores",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MNST",
+"Monster Beverage",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"MSFT",
+"Microsoft",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ADBE",
+"Adobe Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"FAST",
+"Fastenal",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CSCO",
+"Cisco",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"REGN",
+"Regeneron Pharmaceuticals",
+"Health Care",
+"health",
+"stock"
+],
+[
+"IDXX",
+"Idexx Laboratories",
+"Health Care",
+"health",
+"stock"
+],
+[
+"VRTX",
+"Vertex Pharmaceuticals",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ODFL",
+"Old Dominion",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"QCOM",
+"Qualcomm",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"GILD",
+"Gilead Sciences",
+"Health Care",
+"health",
+"stock"
+],
+[
+"SNPS",
+"Synopsys",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"SBUX",
+"Starbucks",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"INTU",
+"Intuit",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"MCHP",
+"Microchip Technology",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ORLY",
+"O'Reilly Automotive",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"COST",
+"Costco",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"CPRT",
+"Copart",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ASML",
+"ASML Holding N.V. New York Registry Shares",
+"Technology",
+"tech",
+"stock"
+],
+[
+"TTWO",
+"Take-Two Interactive",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"AMZN",
+"Amazon",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MSTR",
+"Strategy Inc",
+"Technology",
+"tech",
+"stock"
+],
+[
+"NVDA",
+"Nvidia",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"BKNG",
+"Booking Holdings",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"ISRG",
+"Intuitive Surgical",
+"Health Care",
+"health",
+"stock"
+],
+[
+"MRVL",
+"Marvell Technology",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ADI",
+"Analog Devices",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"AEP",
+"American Electric Power",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"AMD",
+"Advanced Micro Devices",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ADP",
+"Automatic Data Processing",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CDNS",
+"Cadence Design Systems",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CSX",
+"CSX Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"HON",
+"Honeywell Technologies",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MAR",
+"Marriott International",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MU",
+"Micron Technology",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"XEL",
+"Xcel Energy",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"EXC",
+"Exelon",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"PEP",
+"PepsiCo",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"ROP",
+"Roper Technologies",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"TER",
+"Teradyne",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"TXN",
+"Texas Instruments",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"WDC",
+"Western Digital",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"WMT",
+"Walmart",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"AXON",
+"Axon Enterprise",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MDLZ",
+"Mondelez International",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"NFLX",
+"Netflix",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"STX",
+"Seagate Technology",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ALNY",
+"Alnylam Pharmaceuticals, Inc.",
+"Healthcare",
+"health",
+"stock"
+],
+[
+"GOOGL",
+"Alphabet Inc. (Class A)",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"MPWR",
+"Monolithic Power Systems",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"DXCM",
+"Dexcom",
+"Health Care",
+"health",
+"stock"
+],
+[
+"TMUS",
+"T-Mobile US",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"MELI",
+"MercadoLibre, Inc.",
+"Consumer Cyclical",
+"consumer",
+"stock"
+],
+[
+"KDP",
+"Keurig Dr Pepper",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"NBIS",
+"Nebius Group N.V.",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"AVGO",
+"Broadcom",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"FTNT",
+"Fortinet",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"TSLA",
+"Tesla, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"NXPI",
+"NXP Semiconductors",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"FANG",
+"Diamondback Energy",
+"Energy",
+"energy",
+"stock"
+],
+[
+"META",
+"Meta Platforms",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"PANW",
+"Palo Alto Networks",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"WDAY",
+"Workday, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"GOOG",
+"Alphabet Inc. (Class C)",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"PYPL",
+"PayPal",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SHOP",
+"Shopify Inc. Subordinate Voting Shares",
+"Technology",
+"tech",
+"stock"
+],
+[
+"LITE",
+"Lumentum",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CCEP",
+"Coca-Cola Europacific Partners plc",
+"Consumer Defensive",
+"defense",
+"stock"
+],
+[
+"BKR",
+"Baker Hughes",
+"Energy",
+"energy",
+"stock"
+],
+[
+"PDD",
+"PDD Holdings Inc. American Depositary Shares",
+"Consumer Cyclical",
+"consumer",
+"stock"
+],
+[
+"MRNA",
+"Moderna",
+"Health Care",
+"health",
+"stock"
+],
+[
+"CRWD",
+"CrowdStrike",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"DDOG",
+"Datadog",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"RKLB",
+"Rocket Lab Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"PLTR",
+"Palantir Technologies",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ABNB",
+"Airbnb",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"DASH",
+"DoorDash",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"APP",
+"AppLovin",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"CEG",
+"Constellation Energy",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"GEHC",
+"GE HealthCare",
+"Health Care",
+"health",
+"stock"
+],
+[
+"LIN",
+"Linde plc",
+"Materials",
+"materials",
+"stock"
+],
+[
+"ARM",
+"Arm Holdings plc American Depositary Shares",
+"Technology",
+"tech",
+"stock"
+],
+[
+"TRI",
+"Thomson Reuters Corporation Common Shares",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"FER",
+"Ferrovial N.V.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ALAB",
+"Astera Labs, Inc.",
+"Technology",
+"tech",
+"stock"
+],
+[
+"SNDK",
+"Sandisk",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CRWV",
+"CoreWeave, Inc.",
+"Technology",
+"tech",
+"stock"
+],
+[
+"SPCX",
+"Space Exploration Technologies Corp.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"HONA",
+"Honeywell Aerospace",
+"Industrials",
+"industry",
+"stock"
+]
+],
+"dow": [
+[
+"AAPL",
+"Apple Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"AMGN",
+"Amgen",
+"Health Care",
+"health",
+"stock"
+],
+[
+"AMZN",
+"Amazon",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"AXP",
+"American Express",
+"Financials",
+"finance",
+"stock"
+],
+[
+"BA",
+"Boeing",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CAT",
+"Caterpillar Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CRM",
+"Salesforce",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CSCO",
+"Cisco",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CVX",
+"Chevron Corporation",
+"Energy",
+"energy",
+"stock"
+],
+[
+"DIS",
+"Walt Disney Company (The)",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"GS",
+"Goldman Sachs",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HD",
+"Home Depot (The)",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"HON",
+"Honeywell Technologies",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"IBM",
+"IBM",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"JNJ",
+"Johnson & Johnson",
+"Health Care",
+"health",
+"stock"
+],
+[
+"JPM",
+"JPMorgan Chase",
+"Financials",
+"finance",
+"stock"
+],
+[
+"KO",
+"Coca-Cola Company (The)",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"MCD",
+"McDonald's",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MMM",
+"3M",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MRK",
+"Merck & Co.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"MSFT",
+"Microsoft",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"NKE",
+"Nike, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"NVDA",
+"Nvidia",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"PG",
+"Procter & Gamble",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"SHW",
+"Sherwin-Williams",
+"Materials",
+"materials",
+"stock"
+],
+[
+"TRV",
+"Travelers Companies (The)",
+"Financials",
+"finance",
+"stock"
+],
+[
+"UNH",
+"UnitedHealth Group",
+"Health Care",
+"health",
+"stock"
+],
+[
+"V",
+"Visa Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"VZ",
+"Verizon",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"WMT",
+"Walmart",
+"Consumer Staples",
+"consumer",
+"stock"
+]
 ]
 }

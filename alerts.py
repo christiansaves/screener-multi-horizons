@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 import engine as E
 
-COMBOS = [("swing", "usa"), ("swing", "europe"), ("invest", "world"), ("day", "usa")]
+COMBOS = [("swing", "usa"), ("swing", "europe"), ("invest", "world"), ("day", "usa")]  # le S&P 500 inclut Nasdaq-100 et Dow Jones
 SEUIL = 75
 MAX_PAR_COMBO = 8
 APP_URL = "https://screener-multi-horizons-5bufaqqkgkznm75wjjjste.streamlit.app/"  # lien ajouté dans le courriel
@@ -65,11 +65,11 @@ def main(moment: str = "matin"):
             d = 4 if r.px < 1 else 2
             h.append(f"<tr style='border-bottom:1px solid #dcdfd2;vertical-align:top'>"
                      f"<td style='padding:6px 4px'><b>{html.escape(r.sym)}</b><br><span style='color:#50646f'>"
-                     f"{html.escape(r.name)}</span></td><td style='color:#a8551b;font-weight:bold'>{r.glob}</td>"
+                     f"{html.escape(r.name)} · {html.escape(r.sector)}</span></td><td style='color:#a8551b;font-weight:bold'>{r.glob}</td>"
                      f"<td>{fmt(r.px, d)}</td><td style='color:#d6127e'>{fmt(r.stop, d)}</td>"
                      f"<td style='color:#a8551b'>{fmt(r.tgt, d)}</td><td>{r.risk}</td>"
                      f"<td>{html.escape(' ; '.join(r.signals[:2]))}</td></tr>")
-            txt.append(f"- {r.sym} ({r.name}) : {r.glob}/100 · cours {fmt(r.px, d)} · stop {fmt(r.stop, d)} · "
+            txt.append(f"- {r.sym} ({r.name}, {r.sector}) : {r.glob}/100 · cours {fmt(r.px, d)} · stop {fmt(r.stop, d)} · "
                        f"objectif {fmt(r.tgt, d)} · risque {r.risk.lower()} · {' ; '.join(r.signals[:2])}")
         h.append("</table>")
         txt.append("")

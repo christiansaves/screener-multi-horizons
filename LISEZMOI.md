@@ -25,7 +25,15 @@ Les **réglages avancés** permettent de passer en vente (short), de changer la 
 
 ## Ce que couvre le screener
 
-20 marchés, environ 2 500 instruments : S&P 500, S&P 400 et 600 (moyennes et petites capitalisations US), TSX 60, Euro Stoxx 50, CAC 40, DAX, FTSE 100 et 250, SMI, FTSE MIB, IBEX 35, AEX, OMX Stockholm 30, BEL 20, les 35 plus grandes capitalisations japonaises, Hang Seng, Nifty 50, S&P/ASX 50, et 99 ETF (Europe, États-Unis, Canada, Asie). Les listes sont dans `universes.json` (composition relevée en décembre 2026).
+22 marchés, environ 2 500 instruments : S&P 500, Nasdaq-100, Dow Jones, S&P 400 et 600 (moyennes et petites capitalisations US), TSX 60, Euro Stoxx 50, CAC 40, DAX, FTSE 100 et 250, SMI, FTSE MIB, IBEX 35, AEX, OMX Stockholm 30, BEL 20, les 35 plus grandes capitalisations japonaises, Hang Seng, Nifty 50, S&P/ASX 50, et 99 ETF (Europe, États-Unis, Canada, Asie). Les listes sont dans `universes.json` (composition relevée en décembre 2026).
+
+## Analystes, réseaux sociaux et secteur
+
+- **Avis des analystes** (Yahoo Finance) : nombre d'avis achat fort, achat, neutre, vente et vente forte, prix cible moyen, haut et bas.
+- **Réseaux sociaux** : mentions sur Reddit en 24 h (ApeWisdom : wallstreetbets, stocks, investing et autres forums) et sentiment de wallstreetbets (Tradestie), surtout pour les titres américains. X (Twitter) et StockTwits ne sont pas inclus : accès payant ou interdit aux programmes automatiques.
+- **Le pilier Sentiment** combine news (35 %), analystes et prix cible (45 %) et Reddit (20 %), selon ce qui est disponible.
+- **Secteur d'activité** sur chaque carte, et l'activité précise dans la fiche.
+- La composition du Dow Jones est relevée à la main (30 valeurs) : à vérifier si l'indice change.
 
 ## Les trois onglets
 

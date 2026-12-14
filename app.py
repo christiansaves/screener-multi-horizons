@@ -40,7 +40,7 @@ h1{font-weight:800!important;letter-spacing:-.5px}
 .sg{margin:6px 0 4px 0;padding-left:1.1em;font-size:.9rem}
 .lv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:.75rem;opacity:.95;border-top:1px solid rgba(128,128,128,.25);padding-top:8px;margin-top:6px}
 .lv b{display:block;font-size:.98rem}
-.lv .st b{color:#e5484d}.lv .tg b{color:var(--acc)}
+.lv .st b{color:#e5484d}.lv .tg b{color:#2fb37a}
 .note{font-size:.82rem;opacity:.7}
 </style>""", unsafe_allow_html=True)
 
@@ -102,6 +102,16 @@ def cached_info(sym):
 @st.cache_data(ttl=1800, show_spinner=False)
 def cached_news(sym):
     return E.news_of(sym)
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner=False)
+def cached_analysts(sym):
+    return E.analysts_of(sym)
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def cached_social():
+    return E.social_data()
 
 
 @st.cache_data(ttl=24 * 3600, show_spinner=False)
@@ -235,7 +245,7 @@ with st.expander(_label):
         AIDE = {
             "tech": "Tendance, momentum et configurations du graphique. C'est le timing : augmentez-le pour des entrées précises.",
             "flow": "Volume inhabituel et argent qui entre ou sort. Très utile à court terme, peu utile à long terme.",
-            "sent": "Ton des dernières news. Augmentez-le autour des résultats ou d'événements ; baissez-le pour les sociétés peu suivies.",
+            "sent": "Ton des news (35 %), avis des analystes et prix cible (45 %), humeur de Reddit (20 %). Augmentez-le autour des résultats ou d'événements ; baissez-le pour les sociétés peu suivies.",
             "fund": "Valorisation, rentabilité, dette et croissance. Le cœur de l'investissement long terme ; inutile en intraday.",
             "rel": "Titres qui montent plus que les autres depuis 3 à 12 mois. Les gagnants ont tendance à continuer : augmentez-le pour suivre le momentum.",
         }
@@ -262,7 +272,8 @@ def run_scan(custom=None):
     try:
         res, stats, charts = E.run(region, assets, theme, S.style, direction, w, min_liq, lev,
                                    progress=lambda f, m: bar.progress(min(1.0, f), text=m),
-                                   dl=cached_dl, fxf=cached_fx, infof=cached_info, newsf=cached_news, custom=custom)
+                                   dl=cached_dl, fxf=cached_fx, infof=cached_info, newsf=cached_news, custom=custom,
+                                   anaf=cached_analysts, socf=cached_social)
         out = dict(res=res, stats=stats, charts=charts, style=S.style, region=region, direction=direction,
                    at=pd.Timestamp.now(), secs=time.time() - t0, w=dict(w))
     except Exception as e:  # message lisible plutôt qu'une trace technique
@@ -281,7 +292,8 @@ def detail(r: E.Result, sc: dict):
     h1, h2 = st.columns([3, 1])
     with h1:
         st.markdown(f"### {r.sym} · {r.name}")
-        st.caption(f"{KIND[r.kind]} · {E.exchange_of(r.sym)} · {r.sector} · {p['nom']}, "
+        st.caption(f"{KIND[r.kind]} · secteur : {r.sector}" + (f" · activité : {r.industry}" if r.industry else "")
+                   + f" · {E.exchange_of(r.sym)} · {p['nom']}, "
                    f"{'achat' if sc['direction'] == 'long' else 'vente'} · graphiques {p['tfl']} et {p['htfl']}")
     with h2:
         st.markdown(f"<div class='card-h'><div></div><div class='sc'>{r.glob}<small>/ 100 · confiance {r.conf * 100:.0f} %</small></div></div>"
@@ -313,7 +325,7 @@ def detail(r: E.Result, sc: dict):
                                        increasing_line_color="#3a8fb0", decreasing_line_color="#c8692a"))
         fig.add_trace(go.Scatter(x=df.index, y=df.Close.ewm(span=20, adjust=False).mean(), name="EMA 20",
                                  line=dict(width=1, color="#888")))
-        for lab, val, col, dash in [("Objectif", r.tgt, "#c8692a", "solid"), ("Résistance", r.res, "#888", "dot"),
+        for lab, val, col, dash in [("Objectif", r.tgt, "#2fb37a", "solid"), ("Résistance", r.res, "#888", "dot"),
                                     ("Support", r.sup, "#3a8fb0", "solid"), ("Stop", r.stop, "#e5484d", "solid")]:
             if val is not None and not math.isinf(val):
                 fig.add_hline(y=val, line_color=col, line_dash=dash, line_width=1.5,
@@ -347,6 +359,51 @@ def detail(r: E.Result, sc: dict):
             st.caption("Score par mots-clés sur les titres, pondéré par la fraîcheur : indicatif.")
         elif sd is None:
             st.caption("Pas encore analysées pour cet instrument.")
+    an1, an2 = st.columns(2, gap="large")
+    with an1:
+        st.markdown("**Avis des analystes**")
+        a_ = r.analysts or {}
+        n_ = sum(a_.values())
+        if n_:
+            LAB = [("strongBuy", "Achat fort", "#22a06b"), ("buy", "Achat", "#7cc47f"), ("hold", "Neutre", "#9aa4ad"),
+                   ("sell", "Vente", "#f0a35e"), ("strongSell", "Vente forte", "#e5484d")]
+            bar = "".join(f"<span title='{lab}' style='display:inline-block;height:14px;width:{a_[k] / n_ * 100:.1f}%;background:{c}'></span>"
+                          for k, lab, c in LAB if a_.get(k))
+            rows = "".join(f"<div style='display:flex;justify-content:space-between;font-size:.9rem'><span>"
+                           f"<span style='display:inline-block;width:10px;height:10px;background:{c};margin-right:6px'></span>{lab}</span>"
+                           f"<b>{a_.get(k, 0)}</b></div>" for k, lab, c in LAB)
+            achat = a_["strongBuy"] + a_["buy"]
+            st.markdown(f"<div style='display:flex;border-radius:4px;overflow:hidden;margin:4px 0 8px'>{bar}</div>{rows}"
+                        f"<div style='font-size:.85rem;opacity:.75;margin-top:6px'>{achat} achats sur {n_} analystes "
+                        f"({achat / n_ * 100:.0f} %) · données Yahoo Finance du mois en cours</div>", unsafe_allow_html=True)
+        else:
+            st.caption("Pas d'avis d'analystes disponibles" + (" (les ETF ne sont pas couverts)." if r.kind != "stock" else
+                       " : la société est peu suivie, ou elle n'est pas parmi les meilleurs candidats enrichis."))
+        t_ = r.targets or {}
+        if t_.get("mean") and r.px:
+            st.markdown(f"Prix cible moyen : **{fr(t_['mean'], d)}** ({'+' if t_['mean'] >= r.px else ''}{fr((t_['mean'] / r.px - 1) * 100, 1)} % par rapport au cours)"
+                        + (f" · fourchette {fr(t_['low'], d)} à {fr(t_['high'], d)}" if t_.get("low") and t_.get("high") else ""))
+    with an2:
+        st.markdown("**Réseaux sociaux (Reddit)**")
+        so = r.social or {}
+        if so:
+            lines = []
+            if so.get("mentions"):
+                ch = f", contre {so['mentions_24h']} la veille" if so.get("mentions_24h") is not None else ""
+                lines.append(f"- **{so['mentions']} mentions** en 24 h sur Reddit{ch} (rang {so.get('rank', '—')} des titres "
+                             f"les plus cités, {so.get('upvotes', 0)} votes)")
+            if "wsb_score" in so:
+                lines.append(f"- Sentiment sur wallstreetbets : **{'haussier' if so['wsb_score'] > 0 else 'baissier'}** "
+                             f"({so['wsb_score']:+.2f}, {so.get('wsb_comments', 0)} commentaires)")
+            st.markdown("\n".join(lines))
+        else:
+            st.caption("Aucune mention récente sur Reddit" + (" : seuls les titres américains y sont suivis." if "." in r.sym else "."))
+        if r.sent_parts:
+            NOMS = {"news": "news", "analysts": "analystes", "social": "Reddit"}
+            st.caption("Détail du sentiment (0 à 100) : " + " · ".join(f"{NOMS[k]} {v}" for k, v in r.sent_parts.items()))
+        st.caption("Sources : ApeWisdom (wallstreetbets, stocks, investing et autres forums Reddit) et Tradestie. "
+                   "X (Twitter) et StockTwits ne sont pas inclus : leur accès est payant ou interdit aux programmes "
+                   "automatiques par leurs conditions d'utilisation.")
     if r.sym not in S.watch:
         if st.button("Ajouter à ma liste de suivi", key="add_from_card"):
             S.watch.append(r.sym)
@@ -370,7 +427,7 @@ def cards(res, sc, prefix):
         d = dg(r.px)
         with cols[i % 3].container(border=True):
             st.markdown(f"""
-<div class='card-h'><div><div class='tk'>{i + 1}. {html.escape(r.sym)}</div><div class='nm'>{html.escape(r.name)}<br>{KIND[r.kind]} · {E.exchange_of(r.sym)}</div></div>
+<div class='card-h'><div><div class='tk'>{i + 1}. {html.escape(r.sym)}</div><div class='nm'>{html.escape(r.name)}<br>{KIND[r.kind]} · {html.escape(r.sector)} · {E.exchange_of(r.sym)}</div></div>
 <div class='sc'>{r.glob}<small>/ 100</small></div></div>
 <div class='vd {vc}'>{vt}<span class='risk r-{r.risk}'>risque {r.risk.lower()}</span></div>
 <ul class='sg'>{''.join(f'<li>{html.escape(s)}</li>' for s in r.signals[:3])}</ul>
@@ -383,7 +440,11 @@ def cards(res, sc, prefix):
 
 def table(res):
     return pd.DataFrame([{
-        "Rang": i + 1, "Symbole": r.sym, "Nom": r.name, "Type": KIND[r.kind], "Score": r.glob,
+        "Rang": i + 1, "Symbole": r.sym, "Nom": r.name, "Type": KIND[r.kind], "Secteur": r.sector, "Score": r.glob,
+        "Analystes (achats/total)": (f"{r.analysts['strongBuy'] + r.analysts['buy']}/{sum(r.analysts.values())}"
+                                     if r.analysts else None),
+        "Cible (%)": round((r.targets["mean"] / r.px - 1) * 100, 1) if (r.targets or {}).get("mean") and r.px else None,
+        "Mentions Reddit": (r.social or {}).get("mentions"),
         "Technique": r.subs["tech"], "Flux": r.subs["flow"], "Sentiment": r.subs["sent"],
         "Fondamental": r.subs["fund"], "Force rel.": r.subs["rel"], "Risque": r.risk,
         "Cours": round(r.px, dg(r.px)), "Stop": r.stop and round(r.stop, dg(r.px)),
