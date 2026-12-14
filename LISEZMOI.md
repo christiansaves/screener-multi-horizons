@@ -25,14 +25,17 @@ Les **réglages avancés** permettent de passer en vente (short), de changer la 
 
 ## Ce que couvre le screener
 
-| Marché | Actions | ETF |
-| --- | --- | --- |
-| Europe | Euro Stoxx 50, CAC 40, DAX, FTSE 100 | 39 ETF UCITS (tech, IA, semi-conducteurs, indices, secteurs, levier) |
-| États-Unis | S&P 500 | 38 ETF (secteurs, Nasdaq, semi-conducteurs, levier et inversés) |
-| Canada | TSX 60 | 8 ETF |
-| Asie-Pacifique | — | 14 ETF (Japon, Chine, Inde, Taïwan, Corée, Australie) |
+20 marchés, environ 2 500 instruments : S&P 500, S&P 400 et 600 (moyennes et petites capitalisations US), TSX 60, Euro Stoxx 50, CAC 40, DAX, FTSE 100 et 250, SMI, FTSE MIB, IBEX 35, AEX, OMX Stockholm 30, BEL 20, les 35 plus grandes capitalisations japonaises, Hang Seng, Nifty 50, S&P/ASX 50, et 99 ETF (Europe, États-Unis, Canada, Asie). Les listes sont dans `universes.json` (composition relevée en décembre 2026).
 
-Les listes sont dans `universes.json` (composition des indices relevée en décembre 2026).
+## Les trois onglets
+
+- **Screener** : les meilleures opportunités du marché choisi, en cartes ou en tableau (export CSV).
+- **Ma liste de suivi** : recherchez n'importe quelle action ou ETF par nom ou symbole, ajoutez-le, puis analysez toute la liste avec votre style. La liste est enregistrée dans l'adresse de la page (`?suivi=...`) : mettez la page en favori après l'avoir modifiée.
+- **Backtest** : rejoue le screener dans le passé (Swing sur 1 à 3 ans, Investissement sur 5 ans), avec stop et objectif, et compare au marché. Montre aussi si les scores élevés ont réellement annoncé de meilleures suites.
+
+## Alertes
+
+`alerts.py` cherche les signaux forts (score de 75 ou plus) sur Swing États-Unis, Swing Europe, Investissement Monde et Day trading États-Unis, et prépare un courriel (`alert.html`). Une tâche programmée de Claude le lance matin et soir et vous l'envoie par Gmail.
 
 ## Comment le score est calculé
 

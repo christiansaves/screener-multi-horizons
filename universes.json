@@ -6255,5 +6255,11441 @@
 "world",
 "std"
 ]
+],
+"smi": [
+[
+"NOVN.SW",
+"Novartis International AG",
+"Health care",
+"health",
+"stock"
+],
+[
+"ROP.SW",
+"Roche Holding AG",
+"Health care",
+"health",
+"stock"
+],
+[
+"NESN.SW",
+"Nestlé SA",
+"Retail staples",
+"consumer",
+"stock"
+],
+[
+"ABBN.SW",
+"ABB Ltd",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"UBSG.SW",
+"UBS Group AG",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CFR.SW",
+"Compagnie Financière Richemont SA",
+"Retail discretionary",
+"consumer",
+"stock"
+],
+[
+"ZURN.SW",
+"Zurich Insurance Group AG",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HOLN.SW",
+"Holcim Limited",
+"Materials",
+"materials",
+"stock"
+],
+[
+"SREN.SW",
+"Swiss Reinsurance Company Ltd",
+"Financials",
+"finance",
+"stock"
+],
+[
+"LONN.SW",
+"Lonza Group AG",
+"Healthcare",
+"health",
+"stock"
+],
+[
+"SDZ.SW",
+"Sandoz",
+"Healthcare",
+"health",
+"stock"
+],
+[
+"GIVN.SW",
+"Givaudan SA",
+"Materials",
+"materials",
+"stock"
+],
+[
+"ALC.SW",
+"Alcon Inc",
+"Health care",
+"health",
+"stock"
+],
+[
+"SIKA.SW",
+"Sika AG",
+"Materials",
+"materials",
+"stock"
+],
+[
+"AMRZ.SW",
+"Amrize AG",
+"Materials",
+"materials",
+"stock"
+],
+[
+"SLHN.SW",
+"Swiss Life Holding AG",
+"Financials",
+"finance",
+"stock"
+],
+[
+"GALD.SW",
+"Galderma",
+"Healthcare",
+"health",
+"stock"
+],
+[
+"GEBN.SW",
+"Geberit AG",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"PGHN.SW",
+"Partners Group Holding AG",
+"Financials",
+"finance",
+"stock"
+],
+[
+"LOGN.SW",
+"Logitech International SA",
+"Information technology",
+"tech",
+"stock"
+]
+],
+"mib": [
+[
+"A2A.MI",
+"A2A",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"AMP.MI",
+"Amplifon",
+"Health Care",
+"health",
+"stock"
+],
+[
+"AVIO.MI",
+"Avio",
+"Aerospace",
+"defense",
+"stock"
+],
+[
+"AZM.MI",
+"Azimut",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"BGN.MI",
+"Banca Generali",
+"Banks",
+"finance",
+"stock"
+],
+[
+"BMED.MI",
+"Banca Mediolanum",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"BMPS.MI",
+"Banca Monte dei Paschi di Siena",
+"Banks",
+"finance",
+"stock"
+],
+[
+"BAMI.MI",
+"Banco BPM",
+"Banks",
+"finance",
+"stock"
+],
+[
+"BPE.MI",
+"BPER Banca",
+"Banks",
+"finance",
+"stock"
+],
+[
+"BC.MI",
+"Brunello Cucinelli",
+"Consumer Products and Services",
+"consumer",
+"stock"
+],
+[
+"BZU.MI",
+"Buzzi",
+"Construction and Materials",
+"industry",
+"stock"
+],
+[
+"CPR.MI",
+"Campari",
+"Food, Beverage and Tobacco",
+"consumer",
+"stock"
+],
+[
+"ENEL.MI",
+"Enel",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"ENI.MI",
+"Eni",
+"Energy",
+"energy",
+"stock"
+],
+[
+"RACE.MI",
+"Ferrari",
+"Automobiles and Parts",
+"consumer",
+"stock"
+],
+[
+"FCT.MI",
+"Fincantieri",
+"Shipbuilding",
+"other",
+"stock"
+],
+[
+"FBK.MI",
+"FinecoBank",
+"Banks",
+"finance",
+"stock"
+],
+[
+"G.MI",
+"Generali",
+"Insurance",
+"finance",
+"stock"
+],
+[
+"HER.MI",
+"Hera",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"ISP.MI",
+"Intesa Sanpaolo",
+"Banks",
+"finance",
+"stock"
+],
+[
+"INW.MI",
+"INWIT",
+"Telecommunications",
+"comm",
+"stock"
+],
+[
+"IG.MI",
+"Italgas",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"LDO.MI",
+"Leonardo",
+"Industrial Goods and Services",
+"industry",
+"stock"
+],
+[
+"LTMC.MI",
+"Lottomatica Group",
+"Gambling",
+"other",
+"stock"
+],
+[
+"MB.MI",
+"Mediobanca",
+"Banks",
+"finance",
+"stock"
+],
+[
+"MONC.MI",
+"Moncler",
+"Consumer Products and Services",
+"consumer",
+"stock"
+],
+[
+"NEXI.MI",
+"Nexi",
+"Industrial Goods and Services",
+"industry",
+"stock"
+],
+[
+"PIRC.MI",
+"Pirelli & C.",
+"Automobiles and Parts",
+"consumer",
+"stock"
+],
+[
+"PST.MI",
+"Poste italiane",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"PRY.MI",
+"Prysmian",
+"Industrial Goods and Services",
+"industry",
+"stock"
+],
+[
+"SPM.MI",
+"Saipem",
+"Energy",
+"energy",
+"stock"
+],
+[
+"SRG.MI",
+"Snam",
+"Energy",
+"energy",
+"stock"
+],
+[
+"STLAM.MI",
+"Stellantis",
+"Automobiles and Parts",
+"consumer",
+"stock"
+],
+[
+"STMMI.MI",
+"STMicroelectronics",
+"Technology",
+"tech",
+"stock"
+],
+[
+"TPRO.MI",
+"Technoprobe",
+"Technology",
+"tech",
+"stock"
+],
+[
+"TIT.MI",
+"Telecom Italia",
+"Telecommunications",
+"comm",
+"stock"
+],
+[
+"TEN.MI",
+"Tenaris",
+"Energy",
+"energy",
+"stock"
+],
+[
+"TRN.MI",
+"Terna",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"UCG.MI",
+"UniCredit",
+"Banks",
+"finance",
+"stock"
+],
+[
+"UNI.MI",
+"Unipol",
+"Insurance",
+"finance",
+"stock"
+]
+],
+"ibex": [
+[
+"ACS.MC",
+"ACS",
+"Construction",
+"industry",
+"stock"
+],
+[
+"ACX.MC",
+"Acerinox",
+"Steel",
+"materials",
+"stock"
+],
+[
+"AMS.MC",
+"Amadeus IT Group",
+"Tourism",
+"other",
+"stock"
+],
+[
+"ANA.MC",
+"Acciona",
+"Construction",
+"industry",
+"stock"
+],
+[
+"ANE.MC",
+"Acciona Energía",
+"Energy",
+"energy",
+"stock"
+],
+[
+"BBVA.MC",
+"BBVA",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"BKT.MC",
+"Bankinter",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"CABK.MC",
+"CaixaBank",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"CLNX.MC",
+"Cellnex Telecom",
+"Telecommunications",
+"comm",
+"stock"
+],
+[
+"COL.MC",
+"Inmobiliaria Colonial",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"AENA.MC",
+"AENA",
+"Aviation",
+"other",
+"stock"
+],
+[
+"ELE.MC",
+"Endesa",
+"Energy",
+"energy",
+"stock"
+],
+[
+"ENG.MC",
+"Enagás",
+"Energy",
+"energy",
+"stock"
+],
+[
+"FDR.MC",
+"Fluidra",
+"Manufacturing",
+"other",
+"stock"
+],
+[
+"FER.MC",
+"Ferrovial",
+"Infrastructure",
+"other",
+"stock"
+],
+[
+"GRF.MC",
+"Grifols",
+"Pharmaceuticals",
+"health",
+"stock"
+],
+[
+"IAG.MC",
+"International Airlines Group",
+"Aviation",
+"other",
+"stock"
+],
+[
+"IBE.MC",
+"Iberdrola",
+"Energy",
+"energy",
+"stock"
+],
+[
+"IDR.MC",
+"Indra",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ITX.MC",
+"Inditex",
+"Textile",
+"other",
+"stock"
+],
+[
+"LOG.MC",
+"Logista",
+"Logistics",
+"other",
+"stock"
+],
+[
+"MAP.MC",
+"Mapfre",
+"Insurance",
+"finance",
+"stock"
+],
+[
+"MRL.MC",
+"Merlin Properties",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"MTS.MC",
+"ArcelorMittal",
+"Steel",
+"materials",
+"stock"
+],
+[
+"NTGY.MC",
+"Naturgy",
+"Energy",
+"energy",
+"stock"
+],
+[
+"PUIG.MC",
+"Puig",
+"Clothes and Cosmetics",
+"other",
+"stock"
+],
+[
+"RED.MC",
+"Redeia Corporación",
+"Energy",
+"energy",
+"stock"
+],
+[
+"REP.MC",
+"Repsol",
+"Oil and Gas",
+"energy",
+"stock"
+],
+[
+"ROVI.MC",
+"Laboratorios Rovi [es]",
+"Pharmaceuticals",
+"health",
+"stock"
+],
+[
+"SAB.MC",
+"Banco Sabadell",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"SAN.MC",
+"Santander",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"SCYR.MC",
+"Sacyr",
+"Construction",
+"industry",
+"stock"
+],
+[
+"SLR.MC",
+"Solaria",
+"Solar Energy",
+"energy",
+"stock"
+],
+[
+"TEF.MC",
+"Telefónica",
+"Telecommunications",
+"comm",
+"stock"
+],
+[
+"UNI.MC",
+"Unicaja",
+"Financial Services",
+"finance",
+"stock"
+]
+],
+"aex": [
+[
+"ABN.AS",
+"ABN AMRO",
+"Financials",
+"finance",
+"stock"
+],
+[
+"ADYEN.AS",
+"Adyen",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"AGN.AS",
+"Aegon",
+"Financials",
+"finance",
+"stock"
+],
+[
+"AD.AS",
+"Ahold Delhaize",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"AKZA.AS",
+"AkzoNobel",
+"Basic Materials",
+"materials",
+"stock"
+],
+[
+"MT.AS",
+"ArcelorMittal",
+"Basic Materials",
+"materials",
+"stock"
+],
+[
+"ASM.AS",
+"ASM International",
+"Technology",
+"tech",
+"stock"
+],
+[
+"ASML.AS",
+"ASML Holding",
+"Technology",
+"tech",
+"stock"
+],
+[
+"ASRNL.AS",
+"ASR Nederland",
+"Financials",
+"finance",
+"stock"
+],
+[
+"BESI.AS",
+"BE Semiconductors",
+"Technology",
+"tech",
+"stock"
+],
+[
+"DSFIR.AS",
+"DSM Firmenich AG",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"EXO.AS",
+"Exor",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HEIA.AS",
+"Heineken",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"IMCD.AS",
+"IMCD",
+"Basic Materials",
+"materials",
+"stock"
+],
+[
+"INGA.AS",
+"ING Group",
+"Financials",
+"finance",
+"stock"
+],
+[
+"KPN.AS",
+"KPN",
+"Telecommunications",
+"comm",
+"stock"
+],
+[
+"NN.AS",
+"NN Group",
+"Financials",
+"finance",
+"stock"
+],
+[
+"PHIA.AS",
+"Philips",
+"Health Care",
+"health",
+"stock"
+],
+[
+"PRX.AS",
+"Prosus",
+"Technology",
+"tech",
+"stock"
+],
+[
+"RAND.AS",
+"Randstad",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"REN.AS",
+"RELX",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SHELL.AS",
+"Shell plc",
+"Energy",
+"energy",
+"stock"
+],
+[
+"UMG.AS",
+"Universal Music Group",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"UNA.AS",
+"Unilever",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"WKL.AS",
+"Wolters Kluwer",
+"Consumer Discretionary",
+"consumer",
+"stock"
+]
+],
+"omx": [
+[
+"ABB.ST",
+"ABB Ltd",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ADDT-B.ST",
+"Addtech B",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ALFA.ST",
+"Alfa Laval",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ASSA-B.ST",
+"Assa Abloy B",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"AZN.ST",
+"AstraZeneca",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ATCO-A.ST",
+"Atlas Copco A",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"BOL.ST",
+"Boliden",
+"Materials",
+"materials",
+"stock"
+],
+[
+"EPI-A.ST",
+"Epiroc A",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"EQT.ST",
+"EQT",
+"Financials",
+"finance",
+"stock"
+],
+[
+"ERIC-B.ST",
+"Ericsson B",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ESSITY-B.ST",
+"Essity B",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"EVO.ST",
+"Evolution",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SHB-A.ST",
+"Handelsbanken A",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HM-B.ST",
+"Hennes & Mauritz B",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"HEXA-B.ST",
+"Hexagon B",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"INDU-C.ST",
+"Industrivärden C",
+"Financials",
+"finance",
+"stock"
+],
+[
+"INVE-B.ST",
+"Investor B",
+"Financials",
+"finance",
+"stock"
+],
+[
+"LIFCO-B.ST",
+"Lifco B",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"NIBE-B.ST",
+"Nibe Industrier B",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"NDA-SE.ST",
+"Nordea Bank Abp",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SAAB-B.ST",
+"Saab B",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"SAND.ST",
+"Sandvik",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"SCA-B.ST",
+"SCA B",
+"Materials",
+"materials",
+"stock"
+],
+[
+"SEB-A.ST",
+"SEB A",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SKA-B.ST",
+"Skanska B",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"SKF-B.ST",
+"SKF B",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"SWED-A.ST",
+"Swedbank A",
+"Financials",
+"finance",
+"stock"
+],
+[
+"TEL2-B.ST",
+"Tele2 B",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"TELIA.ST",
+"Telia Company",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"VOLV-B.ST",
+"Volvo B",
+"Industrials",
+"industry",
+"stock"
+]
+],
+"sp400": [
+[
+"AA",
+"Alcoa",
+"Materials",
+"materials",
+"stock"
+],
+[
+"AAL",
+"American Airlines Group",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"AAON",
+"AAON",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ACI",
+"Albertsons",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"ACM",
+"AECOM",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ADC",
+"Agree Realty",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"AEIS",
+"Advanced Energy",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"AFG",
+"American Financial Group",
+"Financials",
+"finance",
+"stock"
+],
+[
+"AGCO",
+"AGCO",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"AGNC",
+"AGNC Investment",
+"Financials",
+"finance",
+"stock"
+],
+[
+"AHR",
+"American Healthcare REIT",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"AIT",
+"Applied Industrial Technologies",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ALGM",
+"Allegro MicroSystems",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ALK",
+"Alaska Air Group",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ALLY",
+"Ally Financial",
+"Financials",
+"finance",
+"stock"
+],
+[
+"ALSN",
+"Allison Transmission",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ALV",
+"Autoliv",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"AM",
+"Antero Midstream",
+"Energy",
+"energy",
+"stock"
+],
+[
+"AMG",
+"Affiliated Managers Group",
+"Financials",
+"finance",
+"stock"
+],
+[
+"AMH",
+"American Homes 4 Rent",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"AMKR",
+"Amkor Technology",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"AN",
+"AutoNation",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"ANF",
+"Abercrombie & Fitch",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"APG",
+"APi Group",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"APPF",
+"AppFolio",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"AR",
+"Antero Resources",
+"Energy",
+"energy",
+"stock"
+],
+[
+"ARMK",
+"Aramark",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"ARW",
+"Arrow Electronics",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ARWR",
+"Arrowhead Pharmaceuticals",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ASB",
+"Associated Bank",
+"Financials",
+"finance",
+"stock"
+],
+[
+"ASH",
+"Ashland Inc.[2]",
+"Materials",
+"materials",
+"stock"
+],
+[
+"ATI",
+"ATI Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ATR",
+"AptarGroup",
+"Materials",
+"materials",
+"stock"
+],
+[
+"AVAV",
+"AeroVironment",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"AVNT",
+"Avient",
+"Materials",
+"materials",
+"stock"
+],
+[
+"AVT",
+"Avnet",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"AVTR",
+"Avantor",
+"Health Care",
+"health",
+"stock"
+],
+[
+"AXTA",
+"Axalta",
+"Materials",
+"materials",
+"stock"
+],
+[
+"AYI",
+"Acuity Inc.[3]",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"BAH",
+"Booz Allen Hamilton",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"BBWI",
+"Bath & Body Works, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"BC",
+"Brunswick",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"BCO",
+"Brink's",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"BDC",
+"Belden Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"BHF",
+"Brighthouse Financial",
+"Financials",
+"finance",
+"stock"
+],
+[
+"BILL",
+"Bill Holdings",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"BIO",
+"Bio-Rad Laboratories",
+"Health Care",
+"health",
+"stock"
+],
+[
+"BJ",
+"BJ's Wholesale Club",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"BMRN",
+"BioMarin Pharmaceutical",
+"Health Care",
+"health",
+"stock"
+],
+[
+"BRKR",
+"Bruker",
+"Health Care",
+"health",
+"stock"
+],
+[
+"BROS",
+"Dutch Bros Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"BRX",
+"Brixmor Property Group",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"BSY",
+"Bentley Systems",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"BTSG",
+"BrightSpring Health Services",
+"Health Care",
+"health",
+"stock"
+],
+[
+"BURL",
+"Burlington Stores",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"BWA",
+"BorgWarner",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"BWXT",
+"BWX Technologies",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"BYD",
+"Boyd Gaming",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CACI",
+"CACI International",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CAR",
+"Avis Budget Group",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CART",
+"Maplebear Inc.",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"CAVA",
+"Cava Group",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CBSH",
+"Commerce Bancshares",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CBT",
+"Cabot Corp",
+"Materials",
+"materials",
+"stock"
+],
+[
+"CCK",
+"Crown Holdings",
+"Materials",
+"materials",
+"stock"
+],
+[
+"CDE",
+"Coeur Mining",
+"Materials",
+"materials",
+"stock"
+],
+[
+"CDP",
+"COPT Defense Properties",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"CELH",
+"Celsius Holdings",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"CFR",
+"Frost Bank",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CG",
+"Carlyle Group (The)",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CGNX",
+"Cognex",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CHDN",
+"Churchill Downs Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CHE",
+"Chemed Corp.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"CHH",
+"Choice Hotels",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CHRD",
+"Chord Energy",
+"Energy",
+"energy",
+"stock"
+],
+[
+"CHWY",
+"Chewy",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CHYM",
+"Chime Financial",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CLF",
+"Cleveland-Cliffs",
+"Materials",
+"materials",
+"stock"
+],
+[
+"CLH",
+"Clean Harbors",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CMC",
+"Commercial Metals",
+"Materials",
+"materials",
+"stock"
+],
+[
+"CNH",
+"CNH Industrial",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CNM",
+"Core & Main",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CNO",
+"CNO Financial Group",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CNX",
+"CNX Resources",
+"Energy",
+"energy",
+"stock"
+],
+[
+"COKE",
+"Coca-Cola Consolidated",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"COLB",
+"Columbia Banking System",
+"Financials",
+"finance",
+"stock"
+],
+[
+"COLM",
+"Columbia Sportswear",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CORT",
+"Corcept Therapeutics",
+"Health Care",
+"health",
+"stock"
+],
+[
+"CR",
+"Crane",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CRBG",
+"Corebridge Financial",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CROX",
+"Crocs",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CRS",
+"Carpenter Technology",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CRUS",
+"Cirrus Logic",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CSL",
+"Carlisle Companies",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CTRE",
+"CareTrust REIT",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"CTVA",
+"Corteva",
+"Materials",
+"materials",
+"stock"
+],
+[
+"CUBE",
+"CubeSmart",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"CUZ",
+"Cousins Properties",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"CVLT",
+"CommVault Systems",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CW",
+"Curtiss-Wright",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CXT",
+"Crane NXT",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CYTK",
+"Cytokinetics",
+"Health Care",
+"health",
+"stock"
+],
+[
+"DAR",
+"Darling Ingredients",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"DBX",
+"Dropbox",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"DCI",
+"Donaldson Company",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"DINO",
+"HF Sinclair",
+"Energy",
+"energy",
+"stock"
+],
+[
+"DKS",
+"Dick's Sporting Goods",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"DLB",
+"Dolby",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"DOCN",
+"DigitalOcean",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"DOCS",
+"Doximity",
+"Health Care",
+"health",
+"stock"
+],
+[
+"DOCU",
+"Docusign",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"DT",
+"Dynatrace",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"DTM",
+"DT Midstream",
+"Energy",
+"energy",
+"stock"
+],
+[
+"DUOL",
+"Duolingo",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"DY",
+"Dycom Industries",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"EAT",
+"Brinker International",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"EEFT",
+"Euronet Worldwide",
+"Financials",
+"finance",
+"stock"
+],
+[
+"EGP",
+"EastGroup Properties",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"EHC",
+"Encompass Health",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ELAN",
+"Elanco",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ELF",
+"e.l.f. Beauty",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"ELS",
+"Equity Lifestyle Properties",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"ENS",
+"EnerSys",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ENSG",
+"Ensign Group",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ENTG",
+"Entegris",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"EPR",
+"EPR Properties",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"EQH",
+"Equitable Holdings",
+"Financials",
+"finance",
+"stock"
+],
+[
+"ESAB",
+"ESAB",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ESNT",
+"Essent Group Ltd.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"EVR",
+"Evercore",
+"Financials",
+"finance",
+"stock"
+],
+[
+"EWBC",
+"East West Bancorp",
+"Financials",
+"finance",
+"stock"
+],
+[
+"EXEL",
+"Exelixis",
+"Health Care",
+"health",
+"stock"
+],
+[
+"EXLS",
+"EXL Service",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"EXP",
+"Eagle Materials",
+"Materials",
+"materials",
+"stock"
+],
+[
+"EXPO",
+"Exponent, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"FAF",
+"First American Financial Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FBIN",
+"Fortune Brands Innovations",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"FCFS",
+"FirstCash",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FCN",
+"FTI Consulting",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"FFIN",
+"First Financial Bankshares",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FHI",
+"Federated Hermes",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FHN",
+"First Horizon",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FIVE",
+"Five Below",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"FLG",
+"Flagstar Bank",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FLR",
+"Fluor",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"FLS",
+"Flowserve",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"FN",
+"Fabrinet",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"FNB",
+"FNB Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FND",
+"Floor & Decor",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"FNF",
+"Fidelity National Financial",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FORM",
+"FormFactor",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"FOUR",
+"Shift4",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FR",
+"First Industrial Realty Trust",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"FTI",
+"TechnipFMC",
+"Energy",
+"energy",
+"stock"
+],
+[
+"G",
+"Genpact",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"GAP",
+"Gap Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"GATX",
+"GATX",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"GBCI",
+"Glacier Bancorp",
+"Financials",
+"finance",
+"stock"
+],
+[
+"GEF",
+"Greif, Inc.",
+"Materials",
+"materials",
+"stock"
+],
+[
+"GGG",
+"Graco Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"GHC",
+"Graham Holdings",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"GKOS",
+"Glaukos",
+"Health Care",
+"health",
+"stock"
+],
+[
+"GLPI",
+"Gaming and Leisure Properties",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"GME",
+"GameStop",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"GMED",
+"Globus Medical",
+"Health Care",
+"health",
+"stock"
+],
+[
+"GNTX",
+"Gentex",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"GPK",
+"Graphic Packaging",
+"Materials",
+"materials",
+"stock"
+],
+[
+"GWRE",
+"Guidewire Software",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"GXO",
+"GXO Logistics",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"H",
+"Hyatt",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"HAE",
+"Haemonetics",
+"Health Care",
+"health",
+"stock"
+],
+[
+"HALO",
+"Halozyme",
+"Health Care",
+"health",
+"stock"
+],
+[
+"HGV",
+"Hilton Grand Vacations",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"HIMS",
+"Hims & Hers Health",
+"Health Care",
+"health",
+"stock"
+],
+[
+"HL",
+"Hecla Mining",
+"Materials",
+"materials",
+"stock"
+],
+[
+"HLI",
+"Houlihan Lokey",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HLNE",
+"Hamilton Lane",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HOG",
+"Harley-Davidson",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"HOMB",
+"Home BancShares",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HQY",
+"HealthEquity",
+"Health Care",
+"health",
+"stock"
+],
+[
+"HR",
+"Healthcare Realty Trust",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"HRB",
+"H&R Block",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"HUBS",
+"HubSpot",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"HWC",
+"Hancock Whitney",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HXL",
+"Hexcel",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"HZN",
+"Bright Horizon Energy Corporation",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"IBOC",
+"Intl Bancshares Corp",
+"Financials",
+"finance",
+"stock"
+],
+[
+"IDA",
+"Idacorp",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"IDCC",
+"InterDigital",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"IESC",
+"IES Holdings",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"INGR",
+"Ingredion",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"IPGP",
+"IPG Photonics",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"IRT",
+"Independence Realty Trust",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"ITT",
+"ITT Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"JAZZ",
+"Jazz Pharmaceuticals",
+"Health Care",
+"health",
+"stock"
+],
+[
+"JEF",
+"Jefferies",
+"Financials",
+"finance",
+"stock"
+],
+[
+"JHX",
+"James Hardie Industries",
+"Materials",
+"materials",
+"stock"
+],
+[
+"JLL",
+"Jones Lang LaSalle",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"KBH",
+"KB Home",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"KBR",
+"KBR, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"KD",
+"Kyndryl",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"KEX",
+"Kirby Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"KNF",
+"Knife River Corporation",
+"Materials",
+"materials",
+"stock"
+],
+[
+"KNSL",
+"Kinsale Capital Group",
+"Financials",
+"finance",
+"stock"
+],
+[
+"KNX",
+"Knight-Swift",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"KRC",
+"Kilroy Realty Corp",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"KRG",
+"Kite Realty Group Trust",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"KRYS",
+"Krystal Biotech",
+"Health Care",
+"health",
+"stock"
+],
+[
+"KTOS",
+"Kratos Defense & Security Solutions",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"LAD",
+"Lithia Motors",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"LAMR",
+"Lamar Advertising Company",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"LEA",
+"Lear",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"LECO",
+"Lincoln Electric",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"LFUS",
+"Littelfuse",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"LIVN",
+"LivaNova",
+"Health Care",
+"health",
+"stock"
+],
+[
+"LNTH",
+"Lantheus Holdings",
+"Health Care",
+"health",
+"stock"
+],
+[
+"LOPE",
+"Grand Canyon Education",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"LPX",
+"Louisiana-Pacific",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"LSCC",
+"Lattice Semiconductor",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"LSTR",
+"Landstar System",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"M",
+"Macy's",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MANH",
+"Manhattan Associates",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"MAT",
+"Mattel",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MEDP",
+"Medpace",
+"Health Care",
+"health",
+"stock"
+],
+[
+"MIDD",
+"Middleby",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MKSI",
+"MKS Inc.[18]",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"MLI",
+"Mueller Industries",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MMS",
+"Maximus Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MOG-A",
+"Moog Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MOH",
+"Molina Healthcare",
+"Health Care",
+"health",
+"stock"
+],
+[
+"MORN",
+"Morningstar, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"MP",
+"MP Materials",
+"Materials",
+"materials",
+"stock"
+],
+[
+"MSA",
+"MSA Safety",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MSM",
+"MSC Industrial Direct",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MTDR",
+"Matador Resources",
+"Energy",
+"energy",
+"stock"
+],
+[
+"MTG",
+"MGIC Investment Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"MTN",
+"Vail Resorts",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MTSI",
+"MACOM Technology Solutions",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"MTZ",
+"MasTec",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MUR",
+"Murphy Oil",
+"Energy",
+"energy",
+"stock"
+],
+[
+"MUSA",
+"Murphy USA",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MZTI",
+"The Marzetti Company",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"NBIX",
+"Neurocrine Biosciences",
+"Health Care",
+"health",
+"stock"
+],
+[
+"NEU",
+"NewMarket Corporation",
+"Materials",
+"materials",
+"stock"
+],
+[
+"NFG",
+"National Fuel Gas",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"NJR",
+"New Jersey Resources",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"NLY",
+"Annaly Capital Management",
+"Financials",
+"finance",
+"stock"
+],
+[
+"NNN",
+"NNN Reit",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"NOV",
+"NOV Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"NOVT",
+"Novanta",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"NTNX",
+"Nutanix",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"NVST",
+"Envista Holdings",
+"Health Care",
+"health",
+"stock"
+],
+[
+"NVT",
+"nVent Electric plc",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"NXST",
+"Nexstar Media Group",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"NXT",
+"Nextpower",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"NYT",
+"New York Times Company",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"OC",
+"Owens Corning",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"OGE",
+"OGE Energy",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"OGS",
+"One Gas",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"OHI",
+"Omega Healthcare Investors",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"OLED",
+"Universal Display",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"OLLI",
+"Ollie's Bargain Outlet",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"ONB",
+"Old National Bank",
+"Financials",
+"finance",
+"stock"
+],
+[
+"ONTO",
+"Onto Innovation",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"OPCH",
+"Option Care Health",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ORA",
+"Ormat Technologies",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"ORI",
+"Old Republic International",
+"Financials",
+"finance",
+"stock"
+],
+[
+"OSK",
+"Oshkosh",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"OVV",
+"Ovintiv",
+"Energy",
+"energy",
+"stock"
+],
+[
+"OZK",
+"Bank OZK",
+"Financials",
+"finance",
+"stock"
+],
+[
+"PAG",
+"Penske Automotive Group",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"PATH",
+"UiPath",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"PAYC",
+"Paycom",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"PB",
+"Prosperity Bancshares",
+"Financials",
+"finance",
+"stock"
+],
+[
+"PBF",
+"PBF Energy",
+"Energy",
+"energy",
+"stock"
+],
+[
+"PCTY",
+"Paylocity",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"PEGA",
+"Pegasystems",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"PEN",
+"Penumbra, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"PFGC",
+"Performance Food Group",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"PII",
+"Polaris",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"PINS",
+"Pinterest",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"PK",
+"Park Hotels & Resorts",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"PLNT",
+"Planet Fitness",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"PNFP",
+"Pinnacle Financial Partners",
+"Financials",
+"finance",
+"stock"
+],
+[
+"POR",
+"Portland General Electric",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"POST",
+"Post Holdings",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"PPC",
+"Pilgrim's Pride",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"PR",
+"Permian Resources",
+"Energy",
+"energy",
+"stock"
+],
+[
+"PRI",
+"Primerica",
+"Financials",
+"finance",
+"stock"
+],
+[
+"PSN",
+"Parsons Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"PVH",
+"PVH Corp.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"QLYS",
+"Qualys",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"R",
+"Ryder",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"RBA",
+"RB Global",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"RBC",
+"RBC Bearings",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"REXR",
+"Rexford Industrial Realty",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"RGA",
+"Reinsurance Group of America",
+"Financials",
+"finance",
+"stock"
+],
+[
+"RGEN",
+"Repligen",
+"Health Care",
+"health",
+"stock"
+],
+[
+"RGLD",
+"Royal Gold",
+"Materials",
+"materials",
+"stock"
+],
+[
+"RH",
+"RH",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"RIG",
+"Transocean",
+"Energy",
+"energy",
+"stock"
+],
+[
+"RLI",
+"RLI Corp.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"RMBS",
+"Rambus",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"RNR",
+"RenaissanceRe",
+"Financials",
+"finance",
+"stock"
+],
+[
+"ROIV",
+"Roivant Sciences",
+"Health Care",
+"health",
+"stock"
+],
+[
+"RPM",
+"RPM International",
+"Materials",
+"materials",
+"stock"
+],
+[
+"RRC",
+"Range Resources",
+"Energy",
+"energy",
+"stock"
+],
+[
+"RRX",
+"Regal Rexnord",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"RS",
+"Reliance, Inc.",
+"Materials",
+"materials",
+"stock"
+],
+[
+"RYAN",
+"Ryan Specialty",
+"Financials",
+"finance",
+"stock"
+],
+[
+"RYN",
+"Rayonier",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"SAIA",
+"Saia",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"SAIC",
+"Science Applications Intl Corp",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"SANM",
+"Sanmina Corporation",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"SARO",
+"StandardAero",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"SBRA",
+"Sabra Health Care REIT",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"SCI",
+"Service Corp Intl",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SEIC",
+"SEI Investments Company",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SF",
+"Stifel",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SFM",
+"Sprouts Farmers Market",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"SGI",
+"Somnigroup International",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SHC",
+"Sotera Health",
+"Health Care",
+"health",
+"stock"
+],
+[
+"SIGI",
+"Selective Insurance Group",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SIRI",
+"SiriusXM",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"SITM",
+"SiTime",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"SLAB",
+"Silicon Labs",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"SLGN",
+"Silgan Holdings",
+"Materials",
+"materials",
+"stock"
+],
+[
+"SLM",
+"SLM Corp",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SMG",
+"Scotts Miracle-Gro Company",
+"Materials",
+"materials",
+"stock"
+],
+[
+"SMTC",
+"Semtech",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"SNX",
+"TD Synnex",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"SOLS",
+"Solstice Advanced Materials",
+"Materials",
+"materials",
+"stock"
+],
+[
+"SON",
+"Sonoco",
+"Materials",
+"materials",
+"stock"
+],
+[
+"SPXC",
+"SPX Technologies",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"SR",
+"Spire",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"SSB",
+"South State Bank",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SSD",
+"Simpson Manufacturing",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ST",
+"Sensata Technologies",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"STAG",
+"STAG Industrial",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"STRL",
+"Sterling Infrastructure",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"STWD",
+"Starwood Property Trust",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SUI",
+"Sun Communities",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"SWX",
+"Southwest Gas Corp",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"SYNA",
+"Synaptics",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"TEX",
+"Terex",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"THC",
+"Tenet Health",
+"Health Care",
+"health",
+"stock"
+],
+[
+"THG",
+"Hanover Insurance",
+"Financials",
+"finance",
+"stock"
+],
+[
+"THO",
+"Thor Industries",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"TKR",
+"Timken",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"TLN",
+"Talen Energy",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"TNL",
+"Travel + Leisure Co.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"TOL",
+"Toll Brothers",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"TOST",
+"Toast, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"TREX",
+"Trex",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"TRU",
+"TransUnion",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"TTC",
+"Toro",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"TTEK",
+"Tetra Tech",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"TTMI",
+"TTM Technologies",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"TXCP",
+"Texas Capital Bancshares[35]",
+"Financials",
+"finance",
+"stock"
+],
+[
+"TXNM",
+"TXNM Energy",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"TXRH",
+"Texas Roadhouse",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"UBSI",
+"United Bankshares",
+"Financials",
+"finance",
+"stock"
+],
+[
+"UFPI",
+"UFP Industries",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"UGI",
+"UGI Corp",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"ULS",
+"UL Solutions",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"UMBF",
+"UMB Financial Corp.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"UNM",
+"Unum",
+"Financials",
+"finance",
+"stock"
+],
+[
+"USFD",
+"US Foods",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"UTHR",
+"United Therapeutics",
+"Health Care",
+"health",
+"stock"
+],
+[
+"VC",
+"Visteon",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"VFC",
+"VF Corporation",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"VIAV",
+"Viavi Solutions",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"VICR",
+"Vicor Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"VLY",
+"Valley Bank",
+"Financials",
+"finance",
+"stock"
+],
+[
+"VMI",
+"Valmont Industries",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"VNO",
+"Vornado Realty Trust",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"VNOM",
+"Viper Energy",
+"Energy",
+"energy",
+"stock"
+],
+[
+"VNT",
+"Vontier",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"VOYA",
+"Voya Financial",
+"Financials",
+"finance",
+"stock"
+],
+[
+"VVV",
+"Valvoline",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"WAL",
+"Western Alliance Bancorporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"WCC",
+"WESCO International",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"WEX",
+"WEX Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"WFRD",
+"Weatherford International",
+"Energy",
+"energy",
+"stock"
+],
+[
+"WH",
+"Wyndham Hotels & Resorts",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"WHR",
+"Whirlpool Corporation",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"WING",
+"Wingstop",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"WLK",
+"Westlake Corporation",
+"Materials",
+"materials",
+"stock"
+],
+[
+"WMG",
+"Warner Music Group",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"WMS",
+"Advanced Drainage Systems",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"WPC",
+"W. P. Carey",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"WSO",
+"Watsco",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"WTFC",
+"Wintrust Financial",
+"Financials",
+"finance",
+"stock"
+],
+[
+"WTRG",
+"Essential Utilities",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"WTS",
+"Watts Water Technologies",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"WWD",
+"Woodward, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"XPO",
+"XPO, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"XRAY",
+"Dentsply Sirona",
+"Health Care",
+"health",
+"stock"
+],
+[
+"YETI",
+"Yeti Holdings",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"ZION",
+"Zions Bancorporation",
+"Financials",
+"finance",
+"stock"
+]
+],
+"sp600": [
+[
+"AAMI",
+"Acadian Asset Management Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"AAP",
+"Advance Auto Parts, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"AAT",
+"American Assets Trust",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"ABCB",
+"Ameris Bancorp",
+"Financials",
+"finance",
+"stock"
+],
+[
+"ABG",
+"Asbury Automotive Group",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"ABM",
+"ABM Industries, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ABR",
+"Arbor Realty Trust",
+"Financials",
+"finance",
+"stock"
+],
+[
+"ACAD",
+"Acadia Pharmaceuticals",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ACHC",
+"Acadia Healthcare",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ACIW",
+"ACI Worldwide",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ACLS",
+"Axcelis Technologies, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ACMR",
+"ACM Research, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ACT",
+"Enact Holdings, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"ADAM",
+"Adamas Trust, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"ADEA",
+"Adeia, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ADIG",
+"ADI Global Distribution",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ADMA",
+"ADMA Biologics, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ADNT",
+"Adient",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"ADT",
+"ADT Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"ADUS",
+"Addus HomeCare Corp.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"AEO",
+"American Eagle Outfitters",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"AESI",
+"Atlas Energy Solutions, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"AGNT",
+"eXp World Holdings, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"AGO",
+"Assured Guaranty Ltd.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"AGX",
+"Argan, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"AGYS",
+"Agilysys, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"AHCO",
+"AdaptHealth Corp.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"AIN",
+"Albany International Corp.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"AIR",
+"AAR Corp.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"AKR",
+"Acadia Realty Trust",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"ALG",
+"Alamo Group",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ALGT",
+"Allegiant Travel Company",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ALHC",
+"Alignment Healthcare, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ALKS",
+"Alkermes plc",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ALRM",
+"Alarm.Com, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"AMN",
+"Amn Healthcare Services, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"AMPH",
+"Amphstar Pharmaceuticals, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"AMR",
+"Alpha Metallurgical Resources, Inc.",
+"Materials",
+"materials",
+"stock"
+],
+[
+"AMRX",
+"Amneal Pharmaceuticals",
+"Health Care",
+"health",
+"stock"
+],
+[
+"AMSF",
+"Amerisafe, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"AMTM",
+"Amentum",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ANDE",
+"The Andersons, Inc.",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"ANIP",
+"ANI Pharmaceuticals, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"AORT",
+"Artivion",
+"Health Care",
+"health",
+"stock"
+],
+[
+"AOSL",
+"Alpha and Omega Semiconductor, Ltd.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"APAM",
+"Artisan Partners Asset Management, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"APLE",
+"Apple Hospitality REIT, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"APOG",
+"Apogee Enterprises, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ARCB",
+"ArcBest Corp.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ARLO",
+"Arlo Technologies",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"AROC",
+"Archrock, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"ARR",
+"Armour Residential REIT",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"ASO",
+"Academy Sports + Outdoors",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"ASTE",
+"Astec Industries, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ASTH",
+"Astrana Health, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ATEN",
+"A10 Networks, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ATMU",
+"Atmus Filtration Technologies Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"AUB",
+"Atlantic Union Bankshares, Corp.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"AVA",
+"Avista Corporation",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"AWI",
+"Armstrong World Industries, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"AWR",
+"American States Water Company",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"AX",
+"Axos Financial, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"AZTA",
+"Azenta, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"AZZ",
+"AZZ, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"BANC",
+"Banc Of California, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"BANF",
+"Bancfirst Corp",
+"Financials",
+"finance",
+"stock"
+],
+[
+"BANR",
+"Banner Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"BBT",
+"Beacon Financial Corp.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"BCC",
+"Boise Cascade",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"BCPC",
+"Balchem Corporation",
+"Materials",
+"materials",
+"stock"
+],
+[
+"BFAM",
+"Bright Horizons Family Solutions Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"BFH",
+"Bread Financial Holdings, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"BFS",
+"Saul Centers, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"BGC",
+"BGC Group, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"BHE",
+"Benchmark Electronics, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"BJRI",
+"BJ's Restaurants, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"BKE",
+"The Buckle, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"BKU",
+"BankUnited, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"BL",
+"BlackLine Systems, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"BLKB",
+"Blackbaud",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"BMI",
+"Badger Meter, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"BNL",
+"Broadstone Net Lease, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"BOH",
+"Bank of Hawaii",
+"Financials",
+"finance",
+"stock"
+],
+[
+"BOOT",
+"Boot Barn Holdings, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"BOX",
+"Box, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"BRC",
+"Brady Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"BTU",
+"Peabody Energy, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"BXMT",
+"Blackstone Mortgage Trust, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CACC",
+"Credit Acceptance",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CAG",
+"Conagra Brands",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"CAKE",
+"The Cheesecake Factory, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CALM",
+"Cal-Maine Foods, Inc.",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"CALX",
+"Calix",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CALY",
+"Callaway Golf Company",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CARG",
+"CarGurus",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"CASH",
+"Pathward Financial, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CATY",
+"Cathay General Bancorp",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CBRL",
+"Cracker Barrel",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CBU",
+"Community Bank System, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CC",
+"Chemours",
+"Materials",
+"materials",
+"stock"
+],
+[
+"CCOI",
+"Cogent Communications Holdings, Inc.",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"CCS",
+"Century Communities, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CE",
+"Celanese",
+"Materials",
+"materials",
+"stock"
+],
+[
+"CENT",
+"Central Garden & Pet Company",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"CENTA",
+"Central Garden & Pet Company (Class A)",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"CENX",
+"Century Aluminum Company",
+"Materials",
+"materials",
+"stock"
+],
+[
+"CERT",
+"Certara, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"CFFN",
+"Capitol Federal Savings Bank",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CHCO",
+"City Holding Company",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CHEF",
+"Chefs' Warehouse, Inc.",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"CLSK",
+"CleanSpark, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CNK",
+"Cinemark Holdings, Inc.",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"CNMD",
+"CONMED Corporation",
+"Health Care",
+"health",
+"stock"
+],
+[
+"CNR",
+"Core Natural Resources, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"CNS",
+"Cohen & Steers, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CNXC",
+"Concentrix",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CNXN",
+"PC Connection, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"COCO",
+"The Vita Coco Company",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"COHU",
+"Cohu, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"COLL",
+"Collegium Pharmaceutical, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"CON",
+"Concentra Group Holdings Parent, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"CORT",
+"Corcept Therapeutics Incorporated",
+"Health Care",
+"health",
+"stock"
+],
+[
+"COTY",
+"Coty",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"CPB",
+"The Campbell's Company",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"CPF",
+"Central Pacific Financial Corp.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CPK",
+"Chesapeake Utilities Corp.",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"CRC",
+"California Resources Corporation",
+"Energy",
+"energy",
+"stock"
+],
+[
+"CRGY",
+"Crescent Energy Company",
+"Energy",
+"energy",
+"stock"
+],
+[
+"CRI",
+"Carter's, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CRK",
+"Comstock Resources, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"CRSR",
+"Corsair Gaming",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CRVL",
+"CorVel Corporation",
+"Health Care",
+"health",
+"stock"
+],
+[
+"CSR",
+"Centerspace Trust",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"CSW",
+"CSW Industrials, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CTS",
+"CTS Corporation",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CUBI",
+"Customers Bancorp, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CURB",
+"Curbline Properties Corp.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"CVBF",
+"CVB Financial Corp.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"CVCO",
+"Cavco Industries, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CVI",
+"CVR Energy, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"CVSA",
+"Covista Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"CWEN",
+"Clearway Energy, Inc.",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"CWK",
+"Cushman & Wakefield plc",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"CWST",
+"Casella Waste Systems, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CWT",
+"California Water Service Group",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"CXM",
+"Sprinklr, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CXW",
+"CoreCivic",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CZR",
+"Caesars Entertainment",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"DAN",
+"Dana Incorporated",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"DAVE",
+"Dave, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"DBD",
+"Diebold Nixdorf",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"DCH",
+"Dauch Corporation",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"DCOM",
+"Dime Community Bancshares, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"DEA",
+"Easterly Government Properties, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"DEI",
+"Douglas Emmett",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"DFH",
+"Dream Finders Homes, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"DFIN",
+"Donnelley Financial Solutions, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"DGII",
+"Digi International Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"DIOD",
+"Diodes Incorporated",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"DLX",
+"Deluxe Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"DMC",
+"Del Monte Corporation",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"DNOW",
+"NOW Inc",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"DORM",
+"Dorman Products, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"DRH",
+"DiamondRock Hospitality Company",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"DXC",
+"DXC Technology",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"DXPE",
+"DXP Enterprises, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"EAT",
+"Brinker International, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"EBC",
+"Eastern Bankshares, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"ECG",
+"Everus Construction Group, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ECPG",
+"Encore Capital Group, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"EFC",
+"Ellington Financial, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"EFOR",
+"Everforth Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"EGBN",
+"Eagle Bancorp Inc",
+"Financials",
+"finance",
+"stock"
+],
+[
+"EIG",
+"Employers Holdings, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"EMN",
+"Eastman Chemical Company",
+"Materials",
+"materials",
+"stock"
+],
+[
+"ENOV",
+"Enovis",
+"Health Care",
+"health",
+"stock"
+],
+[
+"ENPH",
+"Enphase Energy",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ENR",
+"Energizer",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"ENVA",
+"Enova International, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"EPAC",
+"Enerpac Tool Group",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"EPAM",
+"EPAM Systems",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"EPC",
+"Edgewell Personal Care",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"EPRT",
+"Essential Properties Realty Trust, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"ESE",
+"ESCO Technologies Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ESI",
+"Element Solutions",
+"Materials",
+"materials",
+"stock"
+],
+[
+"ETSY",
+"Etsy",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"EVTC",
+"EVERTEC, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"EXTR",
+"Extreme Networks, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"EYE",
+"National Vision Holdings",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"EZPW",
+"EZCORP, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FA",
+"First Advantage Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"FBK",
+"FB Financial Corp.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FBNC",
+"First Bancorp (Southern Pines NC)",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FBP",
+"First BanCorp (Puerto Rico)",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FBRT",
+"Franklin BSP Realty Trust, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"FCF",
+"First Commonwealth Financial, Corp.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FCPT",
+"Four Corners Property Trust, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"FELE",
+"Franklin Electric",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"FFBC",
+"First Financial Bancorp",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FG",
+"F&G Annuities & Life, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FHB",
+"First Hawaiian, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FIBK",
+"First Interstate BancSystem, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FIVN",
+"Five9, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"FIZZ",
+"National Beverage Corp.",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"FLO",
+"Flowers Foods",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"FMC",
+"FMC Corporation",
+"Materials",
+"materials",
+"stock"
+],
+[
+"FORM",
+"FormFactor, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"FOXF",
+"Fox Factory",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"FRSH",
+"Freshworks",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"FRPT",
+"Freshpet",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"FSS",
+"Federal Signal Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"FTDR",
+"Frontdoor, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"FTRE",
+"Fortrea",
+"Health Care",
+"health",
+"stock"
+],
+[
+"FUL",
+"H.B. Fuller Company",
+"Materials",
+"materials",
+"stock"
+],
+[
+"FULT",
+"Fulton Financial Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"FUN",
+"Six Flags",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"GBX",
+"The Greenbrier Companies, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"GEO",
+"GEO Group, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"GFF",
+"Griffon Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"GIII",
+"G-III Apparel Group, Ltd.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"GKOS",
+"Glaukos Corp.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"GNL",
+"Global Net Lease, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"GNW",
+"Genworth Financial, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"GO",
+"Grocery Outlet",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"GOLF",
+"Acushnet Company",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"GPI",
+"Group 1 Automotive, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"GPOR",
+"Gulfport Energy Corporation",
+"Energy",
+"energy",
+"stock"
+],
+[
+"GRBK",
+"Green Brick Partners, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"GSHD",
+"Goosehead Insurance, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"GT",
+"Goodyear Tire and Rubber Company",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"GTES",
+"Gates Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"GTM",
+"ZoomInfo",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"GTY",
+"Getty Realty Corp.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"GVA",
+"Granite Construction, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"HAFC",
+"Hanmi Financial Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HASI",
+"Hannon Armstrong Sustainable Infrastructure Capital, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HAYW",
+"Hayward Holdings, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"HCC",
+"Warrior Met Coal, Inc.",
+"Materials",
+"materials",
+"stock"
+],
+[
+"HCI",
+"HCI Group, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HCSG",
+"Healthcare Services Group, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"HE",
+"Hawaiian Electric Industries, Inc.",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"HFWA",
+"Heritage Financial Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HIW",
+"Highwoods Properties",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"HLIT",
+"Harmonic Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"HMN",
+"Horace Mann Educators Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HNI",
+"HNI Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"HOPE",
+"Hope Bancorp, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HP",
+"Helmerich & Payne, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"HRMY",
+"Harmony Biosciences Holdings, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"HSTM",
+"HealthStream, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"HTH",
+"Hilltop Holdings Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"HTLD",
+"Heartland Express, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"HTO",
+"H2O America",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"HUBG",
+"Hub Group, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"HWKN",
+"Hawkins, Inc.",
+"Materials",
+"materials",
+"stock"
+],
+[
+"IART",
+"Integra Lifesciences Holdings",
+"Health Care",
+"health",
+"stock"
+],
+[
+"IBP",
+"Installed Building Products, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"ICHR",
+"Ichor Holdings, Ltd.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ICUI",
+"ICU Medical",
+"Health Care",
+"health",
+"stock"
+],
+[
+"IIPR",
+"Innovative Industrial Properties, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"INDB",
+"Independent Bank Corp.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"INSP",
+"Inspire Medical Systems, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"INSW",
+"International Seaways, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"INVA",
+"Innoviva, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"INVX",
+"Innovex International, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"IOSP",
+"Innospec, Inc.",
+"Materials",
+"materials",
+"stock"
+],
+[
+"IPAR",
+"Inter Parfums, Inc.",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"IRDM",
+"Iridium Communications",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"ITRI",
+"Itron, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"IVT",
+"InvenTrust Properties",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"JBGS",
+"JBG Smith",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"JBLU",
+"JetBlue",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"JBSS",
+"John B. Sanfilippo & Son, Inc.",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"JBTM",
+"JBT Marel Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"JJSF",
+"J&J Snack Foods Corp.",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"JOE",
+"St. Joe Company",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"JXN",
+"Jackson Financial, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"KAI",
+"Kadant Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"KALU",
+"Kaiser Aluminum Corporation",
+"Materials",
+"materials",
+"stock"
+],
+[
+"KFY",
+"Korn/Ferry International",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"KGS",
+"Kodiak Gas Services, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"KLIC",
+"Kulicke and Soffa Industries, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"KMPR",
+"Kemper Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"KMT",
+"Kennametal",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"KMX",
+"CarMax, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"KN",
+"Knowles Corporation",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"KNTK",
+"Kinetik Holdings, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"KOP",
+"Koppers Holdings, Inc.",
+"Materials",
+"materials",
+"stock"
+],
+[
+"KRMN",
+"Karman Holdings",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"KSS",
+"Kohl's Corp.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"KTB",
+"Kontoor Brands",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"KWR",
+"Quaker Chemical Corporation",
+"Materials",
+"materials",
+"stock"
+],
+[
+"LAUR",
+"Laureate Education, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"LAZ",
+"Lazard",
+"Financials",
+"finance",
+"stock"
+],
+[
+"LBRT",
+"Liberty Energy, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"LCII",
+"LCI Industries",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"LEU",
+"Centrus Energy Corp.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"LFST",
+"Lifestance Health",
+"Health Care",
+"health",
+"stock"
+],
+[
+"LGIH",
+"LGI Homes",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"LIF",
+"Life360",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"LGND",
+"Ligand Pharmaceuticals, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"LKFN",
+"Lakeland Financial",
+"Financials",
+"finance",
+"stock"
+],
+[
+"LKQ",
+"LKQ Corporation",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"LMAT",
+"LeMaitre Vascular",
+"Health Care",
+"health",
+"stock"
+],
+[
+"LNC",
+"Lincoln Financial",
+"Financials",
+"finance",
+"stock"
+],
+[
+"LNN",
+"Lindsay Corporation",
+"Materials",
+"materials",
+"stock"
+],
+[
+"LPG",
+"Dorian LPG Ltd.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"LQDA",
+"Liquidia Corporation",
+"Health Care",
+"health",
+"stock"
+],
+[
+"LQDT",
+"Liquidity Services, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"LRN",
+"Stride, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"LTC",
+"LTC Properties, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"LTH",
+"Life Time Group Holdings, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"LUMN",
+"Lumen Technologies",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"LW",
+"Lamb Weston",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"LYFT",
+"Lyft, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"LZ",
+"LegalZoom.com, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"LZB",
+"La-Z-Boy, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MAC",
+"Macerich",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"MAN",
+"ManpowerGroup",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MARA",
+"MARA Holdings, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"MATW",
+"Matthews International Corporation",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MATX",
+"Matson, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MBC",
+"MasterBrand, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MBGL",
+"Mobility Global, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MBIN",
+"Merchants Bancorp",
+"Financials",
+"finance",
+"stock"
+],
+[
+"MC",
+"Moelis & Company",
+"Financials",
+"finance",
+"stock"
+],
+[
+"MCRI",
+"Monarch Casino & Resort, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MCY",
+"Mercury General",
+"Financials",
+"finance",
+"stock"
+],
+[
+"MD",
+"Pediatrix Medical Group",
+"Health Care",
+"health",
+"stock"
+],
+[
+"MDU",
+"MDU Resources Group, Inc.",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"MFP",
+"Midera Food Processing, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MGEE",
+"MGE Energy, Inc.",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"MGY",
+"Magnolia Oil & Gas, Corp.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"MHK",
+"Mohawk Industries",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MHO",
+"M/I Homes, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MIR",
+"Mirion Technologies, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"MKTX",
+"MarketAxess",
+"Financials",
+"finance",
+"stock"
+],
+[
+"MLKN",
+"MillerKnoll, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MMI",
+"Marcus & Millichap, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"MMSI",
+"Merit Medical Systems, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"MPT",
+"Medical Properties Trust",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"MRCY",
+"Mercury Systems",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MRP",
+"Millrose Properties, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"MRTN",
+"Marten Transport, Ltd.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MSEX",
+"Middlesex Water Company",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"MSGK",
+"MSG Knickerbockers Corp.",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"MTCH",
+"Match Group",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"MTH",
+"Meritage Homes Corporation",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"MTRN",
+"Materion Corp.",
+"Materials",
+"materials",
+"stock"
+],
+[
+"MTUS",
+"Metallus Inc",
+"Materials",
+"materials",
+"stock"
+],
+[
+"MTX",
+"Minerals Technologies",
+"Materials",
+"materials",
+"stock"
+],
+[
+"MWA",
+"Mueller Water Products",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"MXL",
+"MaxLinear, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"MYRG",
+"MYR Group, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"NABL",
+"N-able, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"NATL",
+"NCR Atleos",
+"Financials",
+"finance",
+"stock"
+],
+[
+"NAVI",
+"Navient",
+"Financials",
+"finance",
+"stock"
+],
+[
+"NBHC",
+"National Bank Holdings Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"NBTB",
+"NBT Bancorp, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"NE",
+"Noble Corporation",
+"Energy",
+"energy",
+"stock"
+],
+[
+"NEO",
+"NeoGenomics Laboratories, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"NEOG",
+"Neogen",
+"Health Care",
+"health",
+"stock"
+],
+[
+"NGVT",
+"Ingevity, Corp.",
+"Materials",
+"materials",
+"stock"
+],
+[
+"NHC",
+"National Healthcare, Corp.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"NHI",
+"National Health Investors, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"NIC",
+"Nicolet Bankshares",
+"Financials",
+"finance",
+"stock"
+],
+[
+"NMIH",
+"NMI Holdings, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"NOG",
+"Northern Oil and Gas, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"NPK",
+"National Presto Industries, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"NPO",
+"EnPro Industries, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"NSIT",
+"Insight Enterprises, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"NSP",
+"Insperity",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"NSSC",
+"Napco Security Technologies",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"NTCT",
+"NETSCOUT Systems, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"NTST",
+"NETSTREIT Corp.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"NWBI",
+"Northwest Bancshares, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"NWL",
+"Newell Brands",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"NWN",
+"NW Natural",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"NX",
+"Quanex Building Products Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"NXRT",
+"NexPoint Residential Trust, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"OFG",
+"OFG Bancorp",
+"Financials",
+"finance",
+"stock"
+],
+[
+"OI",
+"O-I Glass, Inc.",
+"Materials",
+"materials",
+"stock"
+],
+[
+"OII",
+"Oceaneering International, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"OMCL",
+"Omnicell",
+"Health Care",
+"health",
+"stock"
+],
+[
+"OPLN",
+"OPENLANE, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"OSIS",
+"OSI Systems, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"OSW",
+"OneSpaWorld Holdings Limited",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"OTTR",
+"Otter Tail Corporation",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"OUT",
+"Outfront Media",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"PAHC",
+"Phibro Animal Health",
+"Health Care",
+"health",
+"stock"
+],
+[
+"PARR",
+"Par Pacific Holdings, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"PAYC",
+"Paycom",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"PAYO",
+"Payoneer Global Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"PATK",
+"Patrick Industries, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"PBH",
+"Prestige Consumer Healthcare",
+"Health Care",
+"health",
+"stock"
+],
+[
+"PBI",
+"Pitney Bowes, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"PDFS",
+"PDF Solutions, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"PEB",
+"Pebblebrook Hotel Trust",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"PECO",
+"Phillips Edison & Company",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"PENG",
+"Penguin Solutions, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"PENN",
+"Penn Entertainment",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"PFBC",
+"Preferred Bank",
+"Financials",
+"finance",
+"stock"
+],
+[
+"PFS",
+"Provident Financial Services, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"PGNY",
+"Progyny, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"PHIN",
+"PHINIA, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"PI",
+"Impinj, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"PIPR",
+"Piper Sandler Companies",
+"Financials",
+"finance",
+"stock"
+],
+[
+"PJT",
+"PJT Partners, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"PLAB",
+"Photronics, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"PLMR",
+"Palomar Holdings, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"PLUS",
+"ePlus, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"PLXS",
+"Plexus Corp.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"PMT",
+"PennyMac Mortgage Investment Trust",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"POOL",
+"Pool Corporation",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"POWI",
+"Power Integrations",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"POWL",
+"Powell Industries, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"PPLI",
+"People Inc.",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"PRDO",
+"Perdoceo Education Corp.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"PRG",
+"PROG Holdings, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"PRGO",
+"Perrigo",
+"Health Care",
+"health",
+"stock"
+],
+[
+"PRGS",
+"Progress Software Corporation",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"PRIM",
+"Primoris Services Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"PRK",
+"Park National Corp.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"PRKS",
+"United Parks & Resorts",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"PRLB",
+"Protolabs",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"PRSU",
+"Pursuit Attractions & Hospitality, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"PRVA",
+"Privia Health Group, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"PSMT",
+"PriceSmart",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"PTCT",
+"PTC Therapeutics, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"PTEN",
+"Patterson-UTI Energy, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"PTGX",
+"Protagonist Therapeutics, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"PTON",
+"Peloton Interactive, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"PZZA",
+"Papa John's Pizza",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"QDEL",
+"QuidelOrtho",
+"Health Care",
+"health",
+"stock"
+],
+[
+"QNST",
+"QuinStreet, Inc.",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"QTWO",
+"Q2 Holdings, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"RAL",
+"Ralliant Corp",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"RCUS",
+"Arcus Biosciences, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"RDN",
+"Radian Group, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"RDNT",
+"RadNet, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"RELY",
+"Remitly",
+"Financials",
+"finance",
+"stock"
+],
+[
+"RES",
+"RPC, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"REYN",
+"Reynolds Consumer Products",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"REX",
+"REX American Resources Corporation",
+"Energy",
+"energy",
+"stock"
+],
+[
+"REZI",
+"Resideo Technologies, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"RHI",
+"Robert Half",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"RHP",
+"Ryman Hospitality Properties",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"RITM",
+"Rithm Capital",
+"Financials",
+"finance",
+"stock"
+],
+[
+"RNG",
+"RingCentral, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"RNST",
+"Renasant Corp.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"ROAD",
+"Construction Partners, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ROCK",
+"Gibraltar Industries, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"ROG",
+"Rogers Corporation",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"RRR",
+"Red Rock Resorts, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"RSI",
+"Rush Street Interactive, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"RUN",
+"Sunrun",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"RUSHA",
+"Rush Enterprises (Class A)",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"RUSHB",
+"Rush Enterprises (Class B)",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"RXO",
+"RXO, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"SAFE",
+"Safehold, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"SABR",
+"Sabre",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SAFT",
+"Safety Insurance Group, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SAH",
+"Sonic Automotive, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SBCF",
+"Seacoast Banking Corporation of Florida",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SBH",
+"Sally Beauty Holdings, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SBSI",
+"Southside Bancshares, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SCHL",
+"Scholastic Corporation",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SCL",
+"Stepan Company",
+"Materials",
+"materials",
+"stock"
+],
+[
+"SCSC",
+"ScanSource, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"SDGR",
+"Schrödinger, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"SEDG",
+"SolarEdge",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"SEI",
+"Solaris Energy Infrastructure, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"SEZL",
+"Sezzle",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SFBS",
+"ServisFirst Bancshares, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SFNC",
+"Simmons First National Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SHAK",
+"Shake Shack, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SHEN",
+"Shenandoah Telecommunications Co",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"SHO",
+"Sunstone Hotel Investors, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"SHOO",
+"Steven Madden, Ltd.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SIG",
+"Signet Jewelers",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SKT",
+"Tanger Factory Outlet Centers, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"SKY",
+"Champion Homes, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SKYW",
+"SkyWest, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"SLG",
+"SL Green Realty",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"SLVM",
+"Sylvamo Corp.",
+"Materials",
+"materials",
+"stock"
+],
+[
+"SM",
+"SM Energy Company",
+"Energy",
+"energy",
+"stock"
+],
+[
+"SMP",
+"Standard Motor Products, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SMPL",
+"Simply Good Foods Company",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"SNDR",
+"Schneider National",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"SNEX",
+"StoneX Group Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SONO",
+"Sonos, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SPHR",
+"Sphere Entertainment",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"SPNT",
+"SiriusPoint Ltd.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SPSC",
+"SPS Commerce, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"SRPT",
+"Sarepta Therapeutics",
+"Health Care",
+"health",
+"stock"
+],
+[
+"STAA",
+"STAAR Surgical Company",
+"Health Care",
+"health",
+"stock"
+],
+[
+"STBA",
+"S&T Bancorp, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"STC",
+"Stewart Information Services Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"STEP",
+"StepStone Group",
+"Financials",
+"finance",
+"stock"
+],
+[
+"STRA",
+"Strategic Education, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"SUPN",
+"Supernus, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"SXI",
+"Standex International Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"SXT",
+"Sensient Technologies",
+"Materials",
+"materials",
+"stock"
+],
+[
+"TALO",
+"Talos Energy, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"TBBK",
+"The Bancorp, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"TDC",
+"Teradata",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"TDS",
+"Telephone and Data Systems, Inc.",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"TDW",
+"Tidewater, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"TENB",
+"Tenable, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"TFIN",
+"Triumph Bancorp, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"TFX",
+"Teleflex",
+"Health Care",
+"health",
+"stock"
+],
+[
+"TGTX",
+"TG Therapeutics, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"THRM",
+"Gentherm Incorporated",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"TILE",
+"Interface, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"TMDX",
+"TransMedics Group, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"TMP",
+"Tompkins Financial Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"TNC",
+"Tennant Company",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"TNDM",
+"Tandem Diabetes Care",
+"Health Care",
+"health",
+"stock"
+],
+[
+"TPC",
+"Tutor Perini Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"TR",
+"Tootsie Roll Industries, Inc.",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"TRIP",
+"TripAdvisor",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"TRMK",
+"Trustmark Corp.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"TRN",
+"Trinity Industries, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"TRNO",
+"Terreno Realty Corporation",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"TRST",
+"TrustCo Bank Corp NY",
+"Financials",
+"finance",
+"stock"
+],
+[
+"TRUP",
+"Trupanion",
+"Financials",
+"finance",
+"stock"
+],
+[
+"UA",
+"Under Armour (Class C)",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"UAA",
+"Under Armour (Class A)",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"UCB",
+"United Community Banks, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"UCTT",
+"Ultra Clean Holdings, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"UE",
+"Urban Edge Properties",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"UFCS",
+"United Fire Group, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"UFPT",
+"UFP Technologies, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"UNF",
+"UniFirst Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"UNFI",
+"United Natural Foods Inc",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"UNIT",
+"Uniti Group",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"UPBD",
+"Upbound Group, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"UPWK",
+"Upwork, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"URBN",
+"Urban Outfitters, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"USLM",
+"United States Lime & Minerals, Inc.",
+"Materials",
+"materials",
+"stock"
+],
+[
+"USPH",
+"U.S. Physical Therapy, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"UTI",
+"Universal Technical Institute",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"UTL",
+"Unitil Corporation",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"UVV",
+"Universal Corporation",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"VAC",
+"Marriott Vacations Worldwide",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"VCEL",
+"Vericel",
+"Health Care",
+"health",
+"stock"
+],
+[
+"VCTR",
+"Victory Capital Holdings, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"VCYT",
+"Veracyte, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"VECO",
+"Veeco Instruments Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"VGNT",
+"Versigent PLC",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"VIR",
+"Vir Biotechnology, Inc.",
+"Health Care",
+"health",
+"stock"
+],
+[
+"VIRT",
+"Virtu Financial, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"VRRM",
+"Verra Mobility Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"VRTS",
+"Virtus Investment Partners, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"VSAT",
+"Viasat, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"VSEC",
+"VSE Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"VSH",
+"Vishay Intertechnology",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"VSNT",
+"Versant Media Group, Inc.",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"VSTS",
+"Vestis",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"VSXY",
+"Victoria's Secret",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"VTOL",
+"Bristow Group Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"VVX",
+"V2X, Inc.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"VYX",
+"NCR Voyix",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"WABC",
+"Westamerica Bank",
+"Financials",
+"finance",
+"stock"
+],
+[
+"WAFD",
+"WaFd, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"WAY",
+"Waystar Holding Corp",
+"Health Care",
+"health",
+"stock"
+],
+[
+"WD",
+"Walker & Dunlop, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"WDFC",
+"WD-40 Company",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"WEN",
+"The Wendy's Company",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"WERN",
+"Werner Enterprises",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"WGO",
+"Winnebago Industries, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"WHD",
+"Cactus, Inc.",
+"Energy",
+"energy",
+"stock"
+],
+[
+"WINA",
+"Winmark",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"WKC",
+"World Kinect Corporation",
+"Energy",
+"energy",
+"stock"
+],
+[
+"WLY",
+"John Wiley & Sons",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"WOR",
+"Worthington Enterprises",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"WRBY",
+"Warby Parker",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"WRLD",
+"World Acceptance Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"WS",
+"Worthington Steel",
+"Materials",
+"materials",
+"stock"
+],
+[
+"WSBC",
+"WesBanco",
+"Financials",
+"finance",
+"stock"
+],
+[
+"WSC",
+"WillScot Holdings Corp.",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"WSFS",
+"WSFS Financial Corporation",
+"Financials",
+"finance",
+"stock"
+],
+[
+"WT",
+"WisdomTree Investments, Inc.",
+"Financials",
+"finance",
+"stock"
+],
+[
+"WU",
+"Western Union",
+"Financials",
+"finance",
+"stock"
+],
+[
+"WWW",
+"Wolverine World Wide, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"XHR",
+"Xenia Hotels & Resorts, Inc.",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"XNCR",
+"Xencor Inc",
+"Health Care",
+"health",
+"stock"
+],
+[
+"XPEL",
+"XPEL, Inc.",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"YELP",
+"Yelp, Inc.",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"YOU",
+"Clear Secure, Inc.",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ZD",
+"Ziff Davis",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"ZWS",
+"Zurn Elkay Water Solutions Corp.",
+"Industrials",
+"industry",
+"stock"
+]
+],
+"hsi": [
+[
+"0005.HK",
+"HSBC Holdings plc",
+"Finance",
+"finance",
+"stock"
+],
+[
+"0388.HK",
+"HKEx Limited",
+"Finance",
+"finance",
+"stock"
+],
+[
+"0939.HK",
+"China Construction Bank",
+"Finance",
+"finance",
+"stock"
+],
+[
+"1299.HK",
+"AIA Group Limited",
+"Finance",
+"finance",
+"stock"
+],
+[
+"1398.HK",
+"Industrial and Commercial Bank of China",
+"Finance",
+"finance",
+"stock"
+],
+[
+"2318.HK",
+"Ping An Insurance",
+"Finance",
+"finance",
+"stock"
+],
+[
+"2388.HK",
+"BOC Hong Kong (Holdings) Ltd",
+"Finance",
+"finance",
+"stock"
+],
+[
+"2628.HK",
+"China Life",
+"Finance",
+"finance",
+"stock"
+],
+[
+"3968.HK",
+"China Merchants Bank",
+"Finance",
+"finance",
+"stock"
+],
+[
+"3988.HK",
+"Bank of China Ltd",
+"Finance",
+"finance",
+"stock"
+],
+[
+"0002.HK",
+"CLP Holdings Limited",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"0003.HK",
+"Hong Kong and China Gas Company Limited",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"0006.HK",
+"Power Assets Holdings Limited",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"0836.HK",
+"China Resources Power",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"1038.HK",
+"Cheung Kong Infrastructure Holdings Limited",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"2688.HK",
+"ENN Energy",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"0012.HK",
+"Henderson Land Development Company Limited",
+"Properties",
+"other",
+"stock"
+],
+[
+"0016.HK",
+"Sun Hung Kai Properties Limited",
+"Properties",
+"other",
+"stock"
+],
+[
+"0101.HK",
+"Hang Lung Properties Limited",
+"Properties",
+"other",
+"stock"
+],
+[
+"0688.HK",
+"China Overseas Land & Investment Limited",
+"Properties",
+"other",
+"stock"
+],
+[
+"0823.HK",
+"Link REIT",
+"Properties",
+"other",
+"stock"
+],
+[
+"0960.HK",
+"Longfor Properties",
+"Properties",
+"other",
+"stock"
+],
+[
+"1109.HK",
+"China Resources Land Limited",
+"Properties",
+"other",
+"stock"
+],
+[
+"1113.HK",
+"CK Asset Holdings",
+"Properties",
+"other",
+"stock"
+],
+[
+"1209.HK",
+"China Resources Mixc Lifestyle",
+"Properties",
+"other",
+"stock"
+],
+[
+"1997.HK",
+"Wharf Real Estate Investment Company Limited",
+"Properties",
+"other",
+"stock"
+],
+[
+"0001.HK",
+"CK Hutchison Holdings Limited",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0027.HK",
+"Galaxy Entertainment Group Ltd.",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0066.HK",
+"MTR Corporation Ltd",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0175.HK",
+"Geely Auto",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0241.HK",
+"Alibaba Health",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0267.HK",
+"CITIC Limited",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0285.HK",
+"BYD Electronics",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0288.HK",
+"WH Group",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0291.HK",
+"China Resources Beer",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0300.HK",
+"Midea Group",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0316.HK",
+"Orient Overseas (International) Limited",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0322.HK",
+"Tingyi",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0386.HK",
+"Sinopec Corp",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0669.HK",
+"Techtronic Industries",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0700.HK",
+"Tencent Holdings Limited",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0762.HK",
+"China Unicom",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0857.HK",
+"PetroChina Company Limited",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0868.HK",
+"Xinyi Glass",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0881.HK",
+"Zhongsheng Group",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0883.HK",
+"CNOOC Limited",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0941.HK",
+"China Mobile Ltd",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0968.HK",
+"Xinyi Solar",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0981.HK",
+"Semiconductor Manufacturing International Corporation",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"0992.HK",
+"Lenovo",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"1024.HK",
+"Kuaishou",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"1044.HK",
+"Hengan International Group Co. Ltd",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"1088.HK",
+"China Shenhua Energy",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"1093.HK",
+"CSPC Pharmaceutical Group",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"1099.HK",
+"Sinopharm Group",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"1177.HK",
+"Sino Biopharm",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"1211.HK",
+"BYD Company",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"1378.HK",
+"China Hongqiao Group",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"1810.HK",
+"Xiaomi",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"1876.HK",
+"Budweiser Brewing Company APAC",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"1928.HK",
+"Sands China",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"1929.HK",
+"Chow Tai Fook",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"2015.HK",
+"Li Auto",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"2020.HK",
+"Anta Sports",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"2057.HK",
+"ZTO Express",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"2269.HK",
+"WuXi Biologics",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"2313.HK",
+"Shenzhou International",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"2319.HK",
+"Mengniu Dairy",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"2331.HK",
+"Li-Ning",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"2359.HK",
+"WuXi AppTec",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"2382.HK",
+"Sunny Optical",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"2618.HK",
+"JD Logistics",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"2899.HK",
+"Zijin Mining",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"3690.HK",
+"Meituan",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"3692.HK",
+"Hansoh Pharmaceutical Group",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"6618.HK",
+"JD Health",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"6690.HK",
+"Haier",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"6862.HK",
+"Haidilao",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"9618.HK",
+"JD.com",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"9633.HK",
+"Nongfu Spring",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"9888.HK",
+"Baidu",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"9961.HK",
+"Trip.com Group",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"9988.HK",
+"Alibaba Group",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"9992.HK",
+"Pop Mart",
+"Commerce & Industry",
+"industry",
+"stock"
+],
+[
+"9999.HK",
+"NetEase",
+"Commerce & Industry",
+"industry",
+"stock"
+]
+],
+"nifty": [
+[
+"ADANIENT.NS",
+"Adani Enterprises",
+"Metals & Mining",
+"materials",
+"stock"
+],
+[
+"ADANIPORTS.NS",
+"Adani Ports & SEZ",
+"Services",
+"other",
+"stock"
+],
+[
+"APOLLOHOSP.NS",
+"Apollo Hospitals",
+"Healthcare",
+"health",
+"stock"
+],
+[
+"ASIANPAINT.NS",
+"Asian Paints",
+"Consumer Durables",
+"consumer",
+"stock"
+],
+[
+"AXISBANK.NS",
+"Axis Bank",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"BAJAJ-AUTO.NS",
+"Bajaj Auto",
+"Automobile and Auto Components",
+"consumer",
+"stock"
+],
+[
+"BAJFINANCE.NS",
+"Bajaj Finance",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"BAJAJFINSV.NS",
+"Bajaj Finserv",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"BEL.NS",
+"Bharat Electronics",
+"Capital Goods",
+"other",
+"stock"
+],
+[
+"BHARTIARTL.NS",
+"Bharti Airtel",
+"Telecommunication",
+"comm",
+"stock"
+],
+[
+"BSE.NS",
+"BSE",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"CIPLA.NS",
+"Cipla",
+"Healthcare",
+"health",
+"stock"
+],
+[
+"COALINDIA.NS",
+"Coal India",
+"Oil, Gas & Consumable Fuels",
+"energy",
+"stock"
+],
+[
+"DRREDDY.NS",
+"Dr. Reddy's Laboratories",
+"Healthcare",
+"health",
+"stock"
+],
+[
+"EICHERMOT.NS",
+"Eicher Motors",
+"Automobile and Auto Components",
+"consumer",
+"stock"
+],
+[
+"ETERNAL.NS",
+"Eternal",
+"Consumer Services",
+"consumer",
+"stock"
+],
+[
+"GRASIM.NS",
+"Grasim Industries",
+"Construction Materials",
+"industry",
+"stock"
+],
+[
+"HCLTECH.NS",
+"HCLTech",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"HDFCBANK.NS",
+"HDFC Bank",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"HDFCLIFE.NS",
+"HDFC Life",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"HINDALCO.NS",
+"Hindalco Industries",
+"Metals & Mining",
+"materials",
+"stock"
+],
+[
+"HINDUNILVR.NS",
+"Hindustan Unilever",
+"Fast Moving Consumer Goods",
+"consumer",
+"stock"
+],
+[
+"ICICIBANK.NS",
+"ICICI Bank",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"INDIGO.NS",
+"IndiGo",
+"Services",
+"other",
+"stock"
+],
+[
+"INFY.NS",
+"Infosys",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"ITC.NS",
+"ITC",
+"Fast Moving Consumer Goods",
+"consumer",
+"stock"
+],
+[
+"JIOFIN.NS",
+"Jio Financial Services",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"JSWSTEEL.NS",
+"JSW Steel",
+"Metals & Mining",
+"materials",
+"stock"
+],
+[
+"KOTAKBANK.NS",
+"Kotak Mahindra Bank",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"LT.NS",
+"Larsen & Toubro",
+"Construction",
+"industry",
+"stock"
+],
+[
+"MARUTI.NS",
+"Maruti Suzuki",
+"Automobile and Auto Components",
+"consumer",
+"stock"
+],
+[
+"MAXHEALTH.NS",
+"Max Healthcare",
+"Healthcare",
+"health",
+"stock"
+],
+[
+"NESTLEIND.NS",
+"Nestlé India",
+"Fast Moving Consumer Goods",
+"consumer",
+"stock"
+],
+[
+"NTPC.NS",
+"NTPC",
+"Power",
+"other",
+"stock"
+],
+[
+"ONGC.NS",
+"Oil and Natural Gas Corporation",
+"Oil, Gas & Consumable Fuels",
+"energy",
+"stock"
+],
+[
+"POWERGRID.NS",
+"Power Grid",
+"Power",
+"other",
+"stock"
+],
+[
+"RELIANCE.NS",
+"Reliance Industries",
+"Oil, Gas & Consumable Fuels",
+"energy",
+"stock"
+],
+[
+"SBILIFE.NS",
+"SBI Life Insurance Company",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"SHRIRAMFIN.NS",
+"Shriram Finance",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"SBIN.NS",
+"State Bank of India",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"SUNPHARMA.NS",
+"Sun Pharma",
+"Healthcare",
+"health",
+"stock"
+],
+[
+"TCS.NS",
+"Tata Consultancy Services",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"TATACONSUM.NS",
+"Tata Consumer Products",
+"Fast Moving Consumer Goods",
+"consumer",
+"stock"
+],
+[
+"TMPV.NS",
+"Tata Motors Passenger Vehicles",
+"Automobile and Auto Components",
+"consumer",
+"stock"
+],
+[
+"TATASTEEL.NS",
+"Tata Steel",
+"Metals & Mining",
+"materials",
+"stock"
+],
+[
+"TECHM.NS",
+"Tech Mahindra",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"TITAN.NS",
+"Titan Company",
+"Consumer Durables",
+"consumer",
+"stock"
+],
+[
+"TRENT.NS",
+"Trent",
+"Consumer Services",
+"consumer",
+"stock"
+],
+[
+"ULTRACEMCO.NS",
+"UltraTech Cement",
+"Construction Materials",
+"industry",
+"stock"
+],
+[
+"M&M.NS",
+"Mahindra & Mahindra",
+"Automobile",
+"consumer",
+"stock"
+]
+],
+"asx": [
+[
+"ALL.AX",
+"Aristocrat Leisure",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"AMC.AX",
+"Amcor",
+"Materials",
+"materials",
+"stock"
+],
+[
+"ANZ.AX",
+"ANZ Bank",
+"Financials",
+"finance",
+"stock"
+],
+[
+"BHP.AX",
+"BHP",
+"Materials",
+"materials",
+"stock"
+],
+[
+"BXB.AX",
+"Brambles",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"CAR.AX",
+"CAR Group",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"CBA.AX",
+"Commonwealth Bank",
+"Financials",
+"finance",
+"stock"
+],
+[
+"COH.AX",
+"Cochlear",
+"Health Care",
+"health",
+"stock"
+],
+[
+"COL.AX",
+"Coles Group",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"CPU.AX",
+"Computershare",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"CSL.AX",
+"CSL",
+"Health Care",
+"health",
+"stock"
+],
+[
+"EVN.AX",
+"Evolution Mining",
+"Materials",
+"materials",
+"stock"
+],
+[
+"FMG.AX",
+"Fortescue",
+"Materials",
+"materials",
+"stock"
+],
+[
+"FPH.AX",
+"Fisher & Paykel Healthcare",
+"Health Care",
+"health",
+"stock"
+],
+[
+"GMG.AX",
+"Goodman Group",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"IAG.AX",
+"Insurance Australia Group",
+"Financials",
+"finance",
+"stock"
+],
+[
+"JBH.AX",
+"JB Hi-Fi",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"JHX.AX",
+"James Hardie",
+"Materials",
+"materials",
+"stock"
+],
+[
+"LYC.AX",
+"Lynas",
+"Materials",
+"materials",
+"stock"
+],
+[
+"MPL.AX",
+"Medibank",
+"Financials",
+"finance",
+"stock"
+],
+[
+"MQG.AX",
+"Macquarie Group",
+"Financials",
+"finance",
+"stock"
+],
+[
+"NAB.AX",
+"National Australia Bank",
+"Financials",
+"finance",
+"stock"
+],
+[
+"NEM.AX",
+"Newmont",
+"Materials",
+"materials",
+"stock"
+],
+[
+"NST.AX",
+"Northern Star Resources",
+"Materials",
+"materials",
+"stock"
+],
+[
+"NWS.AX",
+"News Corp",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"ORG.AX",
+"Origin Energy",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"PME.AX",
+"Pro Medicus",
+"Health Care",
+"health",
+"stock"
+],
+[
+"QAN.AX",
+"Qantas",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"QBE.AX",
+"QBE Insurance",
+"Financials",
+"finance",
+"stock"
+],
+[
+"REA.AX",
+"REA Group",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"RIO.AX",
+"Rio Tinto",
+"Materials",
+"materials",
+"stock"
+],
+[
+"RMD.AX",
+"ResMed",
+"Health Care",
+"health",
+"stock"
+],
+[
+"S32.AX",
+"South32",
+"Materials",
+"materials",
+"stock"
+],
+[
+"SCG.AX",
+"Scentre Group",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"SGH.AX",
+"Seven Group Holdings",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"SGP.AX",
+"Stockland",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"SIG.AX",
+"Sigma Healthcare",
+"Health Care",
+"health",
+"stock"
+],
+[
+"SOL.AX",
+"Soul Patts",
+"Financials",
+"finance",
+"stock"
+],
+[
+"STO.AX",
+"Santos",
+"Energy",
+"energy",
+"stock"
+],
+[
+"SUN.AX",
+"Suncorp",
+"Financials",
+"finance",
+"stock"
+],
+[
+"TCL.AX",
+"Transurban",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"TLS.AX",
+"Telstra",
+"Communication Services",
+"comm",
+"stock"
+],
+[
+"VAS.AX",
+"Vanguard Australian Shares",
+"Financials",
+"finance",
+"stock"
+],
+[
+"WBC.AX",
+"Westpac",
+"Financials",
+"finance",
+"stock"
+],
+[
+"WES.AX",
+"Wesfarmers",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"WDS.AX",
+"Woodside Energy",
+"Energy",
+"energy",
+"stock"
+],
+[
+"WOW.AX",
+"Woolworths",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"XRO.AX",
+"Xero",
+"Information Technology",
+"tech",
+"stock"
+],
+[
+"XYZ.AX",
+"Block",
+"Financials",
+"finance",
+"stock"
+]
+],
+"bel": [
+[
+"ABI.BR",
+"AB InBev",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"ACKB.BR",
+"Ackermans & van Haaren",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"AED.BR",
+"Aedifica",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"AGS.BR",
+"Ageas",
+"Financials",
+"finance",
+"stock"
+],
+[
+"ARGX.BR",
+"arGEN-X [nl]",
+"Health Care",
+"health",
+"stock"
+],
+[
+"AZE.BR",
+"Azelis Group",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"DIE.BR",
+"D'Ieteren",
+"Consumer Discretionary",
+"consumer",
+"stock"
+],
+[
+"ELI.BR",
+"Elia Group",
+"Utilities",
+"utilities",
+"stock"
+],
+[
+"GBLB.BR",
+"GBL",
+"Financials",
+"finance",
+"stock"
+],
+[
+"KBC.BR",
+"KBC",
+"Financials",
+"finance",
+"stock"
+],
+[
+"LOTB.BR",
+"Lotus Bakeries",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"MELE.BR",
+"Melexis [nl]",
+"Electronic Equipment",
+"other",
+"stock"
+],
+[
+"MONT.BR",
+"Montea",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"SOF.BR",
+"Sofina",
+"Financials",
+"finance",
+"stock"
+],
+[
+"SOLB.BR",
+"Solvay",
+"Basic Materials",
+"materials",
+"stock"
+],
+[
+"SYENS.BR",
+"Syensqo",
+"Basic Materials",
+"materials",
+"stock"
+],
+[
+"UCB.BR",
+"UCB",
+"Health Care",
+"health",
+"stock"
+],
+[
+"UMI.BR",
+"Umicore",
+"Basic Materials",
+"materials",
+"stock"
+],
+[
+"WDP.BR",
+"WDP [nl]",
+"Real Estate",
+"realestate",
+"stock"
+]
+],
+"ftse250": [
+[
+"3IN.L",
+"3i Infrastructure",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"FOUR.L",
+"4imprint",
+"Media",
+"comm",
+"stock"
+],
+[
+"AAS.L",
+"Aberdeen Asia Focus",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"ASL.L",
+"Aberforth Smaller Companies Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"AEP.L",
+"AEP Plantations",
+"Food Producers",
+"consumer",
+"stock"
+],
+[
+"ALFA.L",
+"Alfa Financial Software",
+"Software and Computer Services",
+"tech",
+"stock"
+],
+[
+"ATT.L",
+"Allianz Technology Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"AMRQ.L",
+"Amaroq",
+"Industrial Metals and Mining",
+"industry",
+"stock"
+],
+[
+"AO.L",
+"AO World",
+"Retail",
+"consumer",
+"stock"
+],
+[
+"APN.L",
+"Applied Nutrition",
+"Food Producers",
+"consumer",
+"stock"
+],
+[
+"ASHM.L",
+"Ashmore Group",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"AIE.L",
+"Ashoka India Equity Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"ASC.L",
+"ASOS",
+"Retailers",
+"consumer",
+"stock"
+],
+[
+"ATYM.L",
+"Atalaya Mining",
+"Industrial Metals and Mining",
+"industry",
+"stock"
+],
+[
+"ATG.L",
+"Auction Technology Group",
+"Software and Computer Services",
+"tech",
+"stock"
+],
+[
+"AGT.L",
+"AVI Global Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"AVON.L",
+"Avon Technologies",
+"Industrial Goods and Services",
+"industry",
+"stock"
+],
+[
+"BME.L",
+"B&M",
+"Retailers",
+"consumer",
+"stock"
+],
+[
+"BGFD.L",
+"Baillie Gifford Japan Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"USA.L",
+"Baillie Gifford US Growth Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"BCG.L",
+"Baltic Classifieds",
+"Consumer Digital Services",
+"consumer",
+"stock"
+],
+[
+"BNKR.L",
+"Bankers Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"BAG.L",
+"A.G. Barr",
+"Beverages",
+"consumer",
+"stock"
+],
+[
+"AJB.L",
+"AJ Bell",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"BWY.L",
+"Bellway",
+"Home Construction",
+"industry",
+"stock"
+],
+[
+"BKG.L",
+"Berkeley Group Holdings",
+"Household goods & home construction",
+"industry",
+"stock"
+],
+[
+"BHMG.L",
+"BH Macro",
+"Hedge Funds",
+"other",
+"stock"
+],
+[
+"BYG.L",
+"Big Yellow Group",
+"Real Estate Investment Trusts",
+"finance",
+"stock"
+],
+[
+"BPCR.L",
+"Biopharma Credit",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"BRGE.L",
+"BlackRock Greater Europe Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"BRSC.L",
+"BlackRock Smaller Companies Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"BRWM.L",
+"BlackRock World Mining Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"BMY.L",
+"Bloomsbury Publishing",
+"Media",
+"comm",
+"stock"
+],
+[
+"BOY.L",
+"Bodycote",
+"Industrial Engineering",
+"industry",
+"stock"
+],
+[
+"BREE.L",
+"Breedon Group",
+"Construction & Materials",
+"industry",
+"stock"
+],
+[
+"BPT.L",
+"Bridgepoint Group",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"BUT.L",
+"Brunner Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"BYIT.L",
+"Bytes Technology Group",
+"Aerospace & Defence",
+"defense",
+"stock"
+],
+[
+"CLDN.L",
+"Caledonia Investments",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"CGT.L",
+"Capital Gearing Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"CWR.L",
+"Ceres Power",
+"Alternative Energy",
+"energy",
+"stock"
+],
+[
+"CHG.L",
+"Chemring Group",
+"Aerospace & Defence",
+"defense",
+"stock"
+],
+[
+"CSN.L",
+"Chesnara",
+"Life Insurance",
+"finance",
+"stock"
+],
+[
+"CTY.L",
+"City of London Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"CKN.L",
+"Clarkson",
+"Industrial Transportation",
+"industry",
+"stock"
+],
+[
+"CBG.L",
+"Close Brothers Group",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"CMCX.L",
+"CMC Markets",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"COA.L",
+"Coats Group",
+"Consumer Staples",
+"consumer",
+"stock"
+],
+[
+"CORD.L",
+"Cordiant Digital Infrastructure",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"COST.L",
+"Costain Group",
+"Engineering and Construction",
+"industry",
+"stock"
+],
+[
+"CWK.L",
+"Cranswick",
+"Food Producers",
+"consumer",
+"stock"
+],
+[
+"CURY.L",
+"Currys",
+"Retailers",
+"consumer",
+"stock"
+],
+[
+"CVSG.L",
+"CVS Group",
+"Health Care",
+"health",
+"stock"
+],
+[
+"DLN.L",
+"Derwent London",
+"Real Estate Investment Trusts",
+"finance",
+"stock"
+],
+[
+"DSCV.L",
+"discoverIE",
+"Support Services",
+"other",
+"stock"
+],
+[
+"DOM.L",
+"Domino's Pizza",
+"Travel & Leisure",
+"consumer",
+"stock"
+],
+[
+"DRX.L",
+"Drax Group",
+"Electricity",
+"other",
+"stock"
+],
+[
+"DOCS.L",
+"Dr. Martens",
+"Retailers",
+"consumer",
+"stock"
+],
+[
+"DNLM.L",
+"Dunelm Group",
+"Retailers",
+"consumer",
+"stock"
+],
+[
+"EDIN.L",
+"Edinburgh Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"EWI.L",
+"Edinburgh Worldwide Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"ELM.L",
+"Elementis",
+"Chemicals",
+"materials",
+"stock"
+],
+[
+"ENOG.L",
+"Energean",
+"Oil & Gas Producers",
+"energy",
+"stock"
+],
+[
+"ENQ.L",
+"EnQuest",
+"Oil & Gas Producers",
+"energy",
+"stock"
+],
+[
+"ENT.L",
+"Entain",
+"Travel & leisure",
+"consumer",
+"stock"
+],
+[
+"ESCT.L",
+"European Smaller Companies Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"EWG.L",
+"Eurowag",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"FCSS.L",
+"Fidelity China Special Situations",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"FEML.L",
+"Fidelity Emerging Markets",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"FEV.L",
+"Fidelity European Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"FSV.L",
+"Fidelity Special Values",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"FGT.L",
+"Finsbury Growth & Income Trust",
+"Equity Investments",
+"finance",
+"stock"
+],
+[
+"FGP.L",
+"FirstGroup",
+"Travel & Leisure",
+"consumer",
+"stock"
+],
+[
+"FGEN.L",
+"Foresight Environmental Infrastructure",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"FSG.L",
+"Foresight Group",
+"Investment Banking and Brokerage Services",
+"finance",
+"stock"
+],
+[
+"FRAS.L",
+"Frasers Group",
+"Retailers",
+"consumer",
+"stock"
+],
+[
+"FCH.L",
+"Funding Circle",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"GFRD.L",
+"Galliford Try",
+"Construction",
+"industry",
+"stock"
+],
+[
+"GAMA.L",
+"Gamma Communications",
+"Telecommunications",
+"comm",
+"stock"
+],
+[
+"GCP.L",
+"GCP Infrastructure Investments",
+"General Financial",
+"finance",
+"stock"
+],
+[
+"GEN.L",
+"Genuit Group",
+"Construction & Materials",
+"industry",
+"stock"
+],
+[
+"GNS.L",
+"Genus",
+"Pharmaceuticals & Biotechnology",
+"tech",
+"stock"
+],
+[
+"DATA.L",
+"GlobalData",
+"Industrial Goods and Services",
+"industry",
+"stock"
+],
+[
+"GSCT.L",
+"Global Smaller Companies Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"GDWN.L",
+"Goodwin",
+"General Industrials",
+"industry",
+"stock"
+],
+[
+"GFTU.L",
+"Grafton Group",
+"Support Services",
+"other",
+"stock"
+],
+[
+"GRI.L",
+"Grainger",
+"Real Estate Investment & Services",
+"finance",
+"stock"
+],
+[
+"GPE.L",
+"Great Portland Estates",
+"Real Estate Investment Trusts",
+"finance",
+"stock"
+],
+[
+"UKW.L",
+"Greencoat UK Wind",
+"Gas, Water & Multiutilities",
+"energy",
+"stock"
+],
+[
+"GNC.L",
+"Greencore",
+"Food, Beverage and Tobacco",
+"consumer",
+"stock"
+],
+[
+"GRG.L",
+"Greggs",
+"Food & Drug Retailers",
+"consumer",
+"stock"
+],
+[
+"HFD.L",
+"Halfords",
+"Retailers",
+"consumer",
+"stock"
+],
+[
+"HMSO.L",
+"Hammerson",
+"Real Estate Investment Trusts",
+"finance",
+"stock"
+],
+[
+"HANA.L",
+"Hansa Investment Company",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"HBR.L",
+"Harbour Energy",
+"Oil & Gas Producers",
+"energy",
+"stock"
+],
+[
+"HVPE.L",
+"HarbourVest Global Private Equity",
+"Equity Investments",
+"finance",
+"stock"
+],
+[
+"HAS.L",
+"Hays",
+"Support Services",
+"other",
+"stock"
+],
+[
+"HTWS.L",
+"Helios Towers",
+"Telecomms",
+"comm",
+"stock"
+],
+[
+"HFEL.L",
+"Henderson Far East Income",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"HSL.L",
+"Henderson Smaller Companies Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"HRI.L",
+"Herald Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"HGT.L",
+"Hg Capital Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"HICL.L",
+"HICL Infrastructure Company",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"HIK.L",
+"Hikma Pharmaceuticals",
+"Pharmaceuticals and Biotechnology",
+"tech",
+"stock"
+],
+[
+"HILS.L",
+"Hill & Smith",
+"Industrial Engineering",
+"industry",
+"stock"
+],
+[
+"HFG.L",
+"Hilton Food Group",
+"Food Producers",
+"consumer",
+"stock"
+],
+[
+"HOC.L",
+"Hochschild Mining",
+"Basic Resources",
+"other",
+"stock"
+],
+[
+"BOWL.L",
+"Hollywood Bowl Group",
+"Travel and leisure",
+"consumer",
+"stock"
+],
+[
+"HTG.L",
+"Hunting",
+"Oil, Gas and Coal",
+"energy",
+"stock"
+],
+[
+"ICGT.L",
+"ICG Enterprise Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"INCH.L",
+"Inchcape",
+"Retailers",
+"consumer",
+"stock"
+],
+[
+"IHP.L",
+"IntegraFin Holdings",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"INPP.L",
+"International Public Partnerships",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"IWG.L",
+"International Workplace Group",
+"Support Services",
+"other",
+"stock"
+],
+[
+"IAD.L",
+"Invesco Asia Dragon Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"IGET.L",
+"Invesco Global Equity Income Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"IPO.L",
+"IP Group",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"ITV.L",
+"ITV",
+"Media",
+"comm",
+"stock"
+],
+[
+"JMAT.L",
+"Johnson Matthey",
+"Chemicals",
+"materials",
+"stock"
+],
+[
+"JSG.L",
+"Johnson Service Group",
+"Industrial Support Services",
+"industry",
+"stock"
+],
+[
+"JAM.L",
+"JPMorgan American Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"JCH.L",
+"JPMorgan Claverhouse Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"JEMI.L",
+"JPMorgan Emerging Markets Dividend Income",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"JMGI.L",
+"JPMorgan Emerging Markets Growth & Income",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"JEDT.L",
+"JPMorgan European Discovery",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"JEGI.L",
+"JPMorgan European Growth & Income",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"JGGI.L",
+"JPMorgan Global Growth & Income",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"JFJ.L",
+"JPMorgan Japanese Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"JUP.L",
+"Jupiter Fund Management",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"KNOS.L",
+"Kainos",
+"Software & Computer Services",
+"tech",
+"stock"
+],
+[
+"KLR.L",
+"Keller Group",
+"Construction & Materials",
+"industry",
+"stock"
+],
+[
+"KIE.L",
+"Kier Group",
+"Construction & Materials",
+"industry",
+"stock"
+],
+[
+"LRE.L",
+"Lancashire Holdings",
+"Nonlife Insurance",
+"finance",
+"stock"
+],
+[
+"LWDB.L",
+"Law Debenture",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"EMG.L",
+"Man Group",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"MEGP.L",
+"ME Group International",
+"Leisure Goods",
+"consumer",
+"stock"
+],
+[
+"MRC.L",
+"Mercantile Investment Trust",
+"Collective Investments",
+"finance",
+"stock"
+],
+[
+"MRCH.L",
+"Merchants Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"MNO.L",
+"Meridian Mining",
+"Industrial Metals and Mining",
+"industry",
+"stock"
+],
+[
+"MTRO.L",
+"Metro Bank",
+"Banks",
+"finance",
+"stock"
+],
+[
+"PAGE.L",
+"Michael Page",
+"Support Services",
+"other",
+"stock"
+],
+[
+"MAB.L",
+"Mitchells & Butlers",
+"Travel & Leisure",
+"consumer",
+"stock"
+],
+[
+"MTO.L",
+"Mitie",
+"Support Services",
+"other",
+"stock"
+],
+[
+"GROW.L",
+"Molten Ventures",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"MNDI.L",
+"Mondi",
+"Containers & packaging",
+"other",
+"stock"
+],
+[
+"MNKS.L",
+"Monks Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"MONY.L",
+"MONY Group",
+"Media",
+"comm",
+"stock"
+],
+[
+"MOON.L",
+"Moonpig",
+"Retailers",
+"consumer",
+"stock"
+],
+[
+"MGAM.L",
+"Morgan Advanced Materials",
+"Electronic & Electrical Equipment",
+"other",
+"stock"
+],
+[
+"MGNS.L",
+"Morgan Sindall Group",
+"Construction & Materials",
+"industry",
+"stock"
+],
+[
+"MUT.L",
+"Murray Income Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"MYI.L",
+"Murray International Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"NCC.L",
+"NCC Group",
+"Software and Computer Services",
+"tech",
+"stock"
+],
+[
+"NBPE.L",
+"Neuberger Private Equity Partners",
+"Collective Investments",
+"finance",
+"stock"
+],
+[
+"N91.L",
+"Ninety One",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"NAIT.L",
+"North American Income Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"NAS.L",
+"North Atlantic Smaller Companies Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"OCI.L",
+"Oakley Capital Investments",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"OCDO.L",
+"Ocado Group",
+"Food & drug retailers",
+"consumer",
+"stock"
+],
+[
+"OSB.L",
+"OSB Group",
+"Banks",
+"finance",
+"stock"
+],
+[
+"OXB.L",
+"Oxford Biomedica",
+"Pharmaceuticals and Biotechnology",
+"tech",
+"stock"
+],
+[
+"OXIG.L",
+"Oxford Instruments",
+"Electronic & Electrical Equipment",
+"other",
+"stock"
+],
+[
+"ONT.L",
+"Oxford Nanopore Technologies",
+"Health Care",
+"health",
+"stock"
+],
+[
+"PHI.L",
+"Pacific Horizon Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"PAF.L",
+"Pan African Resources",
+"Precious Metals and Mining",
+"materials",
+"stock"
+],
+[
+"PINT.L",
+"Pantheon Infrastructure",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"PIN.L",
+"Pantheon International",
+"Equity Investments",
+"finance",
+"stock"
+],
+[
+"PAG.L",
+"Paragon Banking Group",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"PEY.L",
+"Partners Group Private Equity",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"PPET.L",
+"Patria Private Equity Trust",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"PNN.L",
+"Pennon Group",
+"Gas, Water & Multiutilities",
+"energy",
+"stock"
+],
+[
+"PSN.L",
+"Persimmon",
+"Household goods & home construction",
+"industry",
+"stock"
+],
+[
+"PNL.L",
+"Personal Assets Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"PETS.L",
+"Pets at Home",
+"Retailers",
+"consumer",
+"stock"
+],
+[
+"PTEC.L",
+"Playtech",
+"Software & Computer Services",
+"tech",
+"stock"
+],
+[
+"PLUS.L",
+"Plus500",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"PCGH.L",
+"Polar Capital Global Healthcare Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"POLN.L",
+"Pollen Street Group",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"PPH.L",
+"PPHE Hotel Group",
+"Travel and Leisure",
+"consumer",
+"stock"
+],
+[
+"PFD.L",
+"Premier Foods",
+"Food & Drug Retailers",
+"consumer",
+"stock"
+],
+[
+"PHP.L",
+"Primary Health Properties",
+"Real Estate Investment Trusts",
+"finance",
+"stock"
+],
+[
+"PRN.L",
+"Princes Group",
+"Food and drink",
+"consumer",
+"stock"
+],
+[
+"QQ.L",
+"Qinetiq",
+"Aerospace & Defence",
+"defense",
+"stock"
+],
+[
+"QLT.L",
+"Quilter",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"RNK.L",
+"Rank Group",
+"Travel and Leisure",
+"consumer",
+"stock"
+],
+[
+"RPI.L",
+"Raspberry Pi Holdings",
+"Technology",
+"tech",
+"stock"
+],
+[
+"RAT.L",
+"Rathbones",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"RSW.L",
+"Renishaw",
+"Electronic & Electrical Equipment",
+"other",
+"stock"
+],
+[
+"RHIM.L",
+"RHI Magnesita",
+"Support Services",
+"other",
+"stock"
+],
+[
+"RMV.L",
+"Rightmove",
+"Media",
+"comm",
+"stock"
+],
+[
+"RCP.L",
+"RIT Capital Partners",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"ROSE.L",
+"Rosebank Industries",
+"Industrial Goods and Services",
+"industry",
+"stock"
+],
+[
+"ROR.L",
+"Rotork",
+"Industrial Engineering",
+"industry",
+"stock"
+],
+[
+"RS1.L",
+"RS Group",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"RTW.L",
+"RTW Biotech Opportunities",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"RICA.L",
+"Ruffer Investment Company",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"SAFE.L",
+"Safestore",
+"Real Estate Investment Trusts",
+"finance",
+"stock"
+],
+[
+"SAGA.L",
+"Saga",
+"Travel and Leisure",
+"consumer",
+"stock"
+],
+[
+"SVS.L",
+"Savills",
+"Real Estate Investment & Services",
+"finance",
+"stock"
+],
+[
+"MNTN.L",
+"Schiehallion Fund",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"ATR.L",
+"Schroder Asian Total Return Investment Company",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"SDP.L",
+"Schroder AsiaPacific Fund",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"SOI.L",
+"Schroder Oriental Income Fund",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"SAIN.L",
+"Scottish American Investment Company",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"SEIT.L",
+"SDCL Efficiency Income Trust",
+"Energy",
+"energy",
+"stock"
+],
+[
+"SEQI.L",
+"Sequoia Economic Infrastructure Income Fund",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"SSIT.L",
+"Seraphim Space Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"SRP.L",
+"Serco",
+"Support Services",
+"other",
+"stock"
+],
+[
+"SHC.L",
+"Shaftesbury Capital",
+"Real Estate Investment Trusts",
+"finance",
+"stock"
+],
+[
+"SHAW.L",
+"Shawbrook Bank",
+"Banking",
+"finance",
+"stock"
+],
+[
+"SRE.L",
+"Sirius Real Estate",
+"Real Estate",
+"realestate",
+"stock"
+],
+[
+"SCT.L",
+"Softcat",
+"Software & Computer Services",
+"tech",
+"stock"
+],
+[
+"SSPG.L",
+"SSP Group",
+"Retailers",
+"consumer",
+"stock"
+],
+[
+"SUPR.L",
+"Supermarket Income REIT",
+"Real Estate Investment Trusts",
+"finance",
+"stock"
+],
+[
+"SYNC.L",
+"Syncona",
+"Pharmaceuticals & Biotechnology",
+"tech",
+"stock"
+],
+[
+"THRL.L",
+"Target Healthcare REIT",
+"Real Estate Investment Trusts",
+"finance",
+"stock"
+],
+[
+"TATE.L",
+"Tate & Lyle",
+"Food Producers",
+"consumer",
+"stock"
+],
+[
+"TW.L",
+"Taylor Wimpey",
+"Household goods & home construction",
+"industry",
+"stock"
+],
+[
+"TBCG.L",
+"TBC Bank",
+"Banks",
+"finance",
+"stock"
+],
+[
+"TEP.L",
+"Telecom Plus",
+"Telecomms",
+"comm",
+"stock"
+],
+[
+"TMPL.L",
+"Temple Bar Investment Trust",
+"Collective Investments",
+"finance",
+"stock"
+],
+[
+"TEM.L",
+"Templeton Emerging Markets Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"TRIG.L",
+"The Renewables Infrastructure Group",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"THG.L",
+"THG",
+"Personal Products",
+"consumer",
+"stock"
+],
+[
+"TCAP.L",
+"TP ICAP",
+"Support Services",
+"other",
+"stock"
+],
+[
+"TRN.L",
+"Trainline",
+"Industrial Transportation",
+"industry",
+"stock"
+],
+[
+"TPK.L",
+"Travis Perkins",
+"Support Services",
+"other",
+"stock"
+],
+[
+"TRY.L",
+"TR Property Investment Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"TRST.L",
+"Trustpilot",
+"Technology",
+"tech",
+"stock"
+],
+[
+"TFIF.L",
+"Twentyfour Income Fund",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"UTG.L",
+"Unite Group",
+"Real estate investment trusts",
+"finance",
+"stock"
+],
+[
+"UEM.L",
+"Utilico Emerging Markets",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"VSVS.L",
+"Vesuvius",
+"General Industrials",
+"industry",
+"stock"
+],
+[
+"VCT.L",
+"Victrex",
+"Chemicals",
+"materials",
+"stock"
+],
+[
+"VEIL.L",
+"Vietnam Enterprise Investments",
+"General Financial",
+"finance",
+"stock"
+],
+[
+"VOF.L",
+"VinaCapital Vietnam Opportunity Fund",
+"General Financial",
+"finance",
+"stock"
+],
+[
+"VTY.L",
+"Vistry Group",
+"Home Construction",
+"industry",
+"stock"
+],
+[
+"VLX.L",
+"Volex",
+"Industrial Goods and Services",
+"industry",
+"stock"
+],
+[
+"FAN.L",
+"Volution Group",
+"Construction & Materials",
+"industry",
+"stock"
+],
+[
+"WOSG.L",
+"Watches of Switzerland",
+"Personal Goods",
+"consumer",
+"stock"
+],
+[
+"JDW.L",
+"Wetherspoons",
+"Travel & Leisure",
+"consumer",
+"stock"
+],
+[
+"SMWH.L",
+"WHSmith",
+"Retailers",
+"consumer",
+"stock"
+],
+[
+"WIX.L",
+"Wickes",
+"Retailers",
+"consumer",
+"stock"
+],
+[
+"WIZZ.L",
+"Wizz Air",
+"Travel & Leisure",
+"consumer",
+"stock"
+],
+[
+"WKP.L",
+"Workspace Group",
+"Real Estate Investment Trusts",
+"finance",
+"stock"
+],
+[
+"WWH.L",
+"Worldwide Healthcare Trust",
+"Investment Trusts",
+"finance",
+"stock"
+],
+[
+"XPP.L",
+"XP Power",
+"Industrial Goods and Services",
+"industry",
+"stock"
+],
+[
+"XPS.L",
+"XPS Pensions",
+"Financial Services",
+"finance",
+"stock"
+],
+[
+"YNGA.L",
+"Young's",
+"Travel and Leisure",
+"consumer",
+"stock"
+],
+[
+"ZIG.L",
+"Zigup",
+"Support Services",
+"other",
+"stock"
+]
+],
+"japan": [
+[
+"7203.T",
+"Toyota Motor",
+"Automobiles",
+"consumer",
+"stock"
+],
+[
+"6758.T",
+"Sony Group",
+"Technology",
+"tech",
+"stock"
+],
+[
+"8306.T",
+"Mitsubishi UFJ Financial",
+"Banks",
+"finance",
+"stock"
+],
+[
+"6861.T",
+"Keyence",
+"Technology",
+"tech",
+"stock"
+],
+[
+"8035.T",
+"Tokyo Electron",
+"Semiconductors",
+"semi",
+"stock"
+],
+[
+"9983.T",
+"Fast Retailing",
+"Retail",
+"consumer",
+"stock"
+],
+[
+"9984.T",
+"SoftBank Group",
+"Telecommunications",
+"comm",
+"stock"
+],
+[
+"6501.T",
+"Hitachi",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"4063.T",
+"Shin-Etsu Chemical",
+"Chemicals",
+"materials",
+"stock"
+],
+[
+"6098.T",
+"Recruit Holdings",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"8058.T",
+"Mitsubishi Corporation",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"8316.T",
+"Sumitomo Mitsui Financial",
+"Banks",
+"finance",
+"stock"
+],
+[
+"4568.T",
+"Daiichi Sankyo",
+"Pharmaceuticals",
+"health",
+"stock"
+],
+[
+"7974.T",
+"Nintendo",
+"Technology",
+"tech",
+"stock"
+],
+[
+"9433.T",
+"KDDI",
+"Telecommunications",
+"comm",
+"stock"
+],
+[
+"4502.T",
+"Takeda Pharmaceutical",
+"Pharmaceuticals",
+"health",
+"stock"
+],
+[
+"8031.T",
+"Mitsui & Co",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"8001.T",
+"Itochu",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"8766.T",
+"Tokio Marine",
+"Insurance",
+"finance",
+"stock"
+],
+[
+"7267.T",
+"Honda Motor",
+"Automobiles",
+"consumer",
+"stock"
+],
+[
+"6857.T",
+"Advantest",
+"Semiconductors",
+"semi",
+"stock"
+],
+[
+"6954.T",
+"Fanuc",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"6981.T",
+"Murata Manufacturing",
+"Technology",
+"tech",
+"stock"
+],
+[
+"7741.T",
+"Hoya",
+"Health care",
+"health",
+"stock"
+],
+[
+"6367.T",
+"Daikin Industries",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"9432.T",
+"NTT",
+"Telecommunications",
+"comm",
+"stock"
+],
+[
+"8411.T",
+"Mizuho Financial",
+"Banks",
+"finance",
+"stock"
+],
+[
+"6902.T",
+"Denso",
+"Automobiles",
+"consumer",
+"stock"
+],
+[
+"4519.T",
+"Chugai Pharmaceutical",
+"Pharmaceuticals",
+"health",
+"stock"
+],
+[
+"6273.T",
+"SMC",
+"Industrials",
+"industry",
+"stock"
+],
+[
+"7751.T",
+"Canon",
+"Technology",
+"tech",
+"stock"
+],
+[
+"6723.T",
+"Renesas Electronics",
+"Semiconductors",
+"semi",
+"stock"
+],
+[
+"6920.T",
+"Lasertec",
+"Semiconductors",
+"semi",
+"stock"
+],
+[
+"6146.T",
+"Disco",
+"Semiconductors",
+"semi",
+"stock"
+],
+[
+"7011.T",
+"Mitsubishi Heavy Industries",
+"Aerospace & Defense",
+"defense",
+"stock"
+]
 ]
 }

@@ -6,7 +6,9 @@ import time
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+import yfinance as yf
 
+import backtest as B
 import engine as E
 
 st.set_page_config(page_title="Screener multi-horizons", layout="wide")
@@ -36,8 +38,7 @@ def fr(x, d=2):
     """Nombre au format français."""
     if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))):
         return "—"
-    s = f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
-    return s
+    return f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
 
 
 def dg(x):
@@ -52,12 +53,12 @@ KIND = {"stock": "Action", "etf": "ETF", "lev": "ETF à levier", "inv": "ETF inv
 
 
 # ---------------------------------------------------------------- Cache des données
-@st.cache_data(ttl=3600, show_spinner=False)
+@st.cache_data(ttl=3600, show_spinner=False, max_entries=12)
 def _daily(symbols, period, _progress=None):
     return E.download(list(symbols), "1d", period, progress=_progress)
 
 
-@st.cache_data(ttl=240, show_spinner=False)
+@st.cache_data(ttl=240, show_spinner=False, max_entries=6)
 def _intra(symbols, interval, period, _progress=None):
     return E.download(list(symbols), interval, period, progress=_progress)
 
@@ -83,12 +84,23 @@ def cached_news(sym):
     return E.news_of(sym)
 
 
-# ---------------------------------------------------------------- Choix
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
+def search(q):
+    try:
+        res = yf.Search(q, max_results=10).quotes
+    except Exception:
+        return []
+    return [r for r in res if r.get("symbol") and r.get("quoteType") in ("EQUITY", "ETF")]
+
+
+# ---------------------------------------------------------------- État et choix
 S = st.session_state
 S.setdefault("style", "swing")
 S.setdefault("weights", dict(E.STYLES["swing"]["w"]))
 for _k, _ in E.PILLARS:
     S.setdefault(f"w_{_k}", S.weights[_k])
+if "watch" not in S:  # la liste de suivi vit dans l'adresse de la page (?suivi=AAPL,MC.PA)
+    S.watch = [x for x in st.query_params.get("suivi", "").split(",") if x]
 
 
 def on_style():
@@ -97,8 +109,15 @@ def on_style():
         S[f"w_{k}"] = S.weights[k]
 
 
+def save_watch():
+    if S.watch:
+        st.query_params["suivi"] = ",".join(S.watch)
+    elif "suivi" in st.query_params:
+        del st.query_params["suivi"]
+
+
 st.title("Screener multi-horizons")
-st.caption("Actions et ETF du monde entier, classés par score sur 100 selon votre style. "
+st.caption("Actions et ETF de 20 marchés, classés par score sur 100 selon votre style. "
            "Données gratuites Yahoo Finance (différé d'environ 15 minutes selon les bourses).")
 
 c1, c2, c3 = st.columns([1.35, 1, 1], gap="large")
@@ -133,29 +152,26 @@ with st.expander("Réglages avancés (facultatif)"):
         st.caption("Les poids sont ramenés à 100 automatiquement. Un pilier sans données est ignoré et la "
                    "« confiance » de la fiche baisse d'autant.")
 
-go_btn = st.button("Trouver les opportunités", type="primary")
 
-# ---------------------------------------------------------------- Scan
-if go_btn:
+def run_scan(custom=None):
     bar = st.progress(0.0, text="Préparation…")
     t0 = time.time()
     try:
         res, stats, charts = E.run(region, assets, theme, S.style, direction, w, min_liq, lev,
                                    progress=lambda f, m: bar.progress(min(1.0, f), text=m),
-                                   dl=cached_dl, fxf=cached_fx, infof=cached_info, newsf=cached_news)
-        S.scan = dict(res=res, stats=stats, charts=charts, style=S.style, region=region, direction=direction,
-                      at=pd.Timestamp.now(), secs=time.time() - t0)
-        S.pop("sel", None)
+                                   dl=cached_dl, fxf=cached_fx, infof=cached_info, newsf=cached_news, custom=custom)
+        out = dict(res=res, stats=stats, charts=charts, style=S.style, region=region, direction=direction,
+                   at=pd.Timestamp.now(), secs=time.time() - t0, w=dict(w))
     except Exception as e:  # message lisible plutôt qu'une trace technique
-        S.pop("scan", None)
-        st.error(f"Le scan a échoué : {e}. Vérifiez votre connexion internet puis réessayez dans une minute.")
+        out = None
+        st.error(f"Le scan a échoué : {e}. Vérifiez votre connexion puis réessayez dans une minute.")
     bar.empty()
+    return out
 
 
 # ---------------------------------------------------------------- Fiche détaillée
 @st.dialog("Fiche détaillée", width="large")
-def detail(r: E.Result):
-    sc = S.scan
+def detail(r: E.Result, sc: dict):
     p = E.STYLES[sc["style"]]
     d = dg(r.px)
     vt, vc = verdict(r.glob)
@@ -171,12 +187,11 @@ def detail(r: E.Result):
     t1, t2 = st.columns(2, gap="large")
     with t1:
         st.markdown("**Détail du score**")
-        wts = S.get("last_w", p["w"])
         for k, n in E.PILLARS:
             v = r.subs.get(k)
-            st.progress((v or 0) / 100, text=f"{n} ({wts.get(k, 0)} %) : {'n/d' if v is None else v}")
+            st.progress((v or 0) / 100, text=f"{n} ({sc['w'].get(k, 0)} %) : {'n/d' if v is None else v}")
         for t, v in r.penalties:
-            st.markdown(f"<span style='color:#d6127e'>Pénalité −{v} : {t}</span>", unsafe_allow_html=True)
+            st.markdown(f"<span style='color:#d6127e'>Pénalité −{v} : {html.escape(t)}</span>", unsafe_allow_html=True)
     with t2:
         st.markdown("**Pourquoi ce titre**")
         st.markdown("\n".join(f"- {s}" for s in r.signals) or "Aucun signal marquant.")
@@ -200,17 +215,16 @@ def detail(r: E.Result):
             if val is not None and not math.isinf(val):
                 fig.add_hline(y=val, line_color=col, line_dash=dash, line_width=1.5,
                               annotation_text=f"{lab} {fr(val, d)}", annotation_position="right")
-        fig.update_layout(height=380, margin=dict(l=0, r=110, t=10, b=0), xaxis_rangeslider_visible=False,
-                          showlegend=False)
-        if E.STYLES[sc["style"]]["tf"] in ("5m", "15m", "1h"):
+        fig.update_layout(height=380, margin=dict(l=0, r=110, t=10, b=0), xaxis_rangeslider_visible=False, showlegend=False)
+        if p["tf"] in ("5m", "15m", "1h"):
             fig.update_xaxes(rangebreaks=[dict(bounds=["sat", "mon"])])
-        st.plotly_chart(fig, width='stretch')
+        st.plotly_chart(fig, width="stretch")
     f1, f2 = st.columns(2, gap="large")
     with f1:
         st.markdown("**Fondamentaux**")
         if r.fund_detail:
-            st.dataframe(pd.DataFrame(list(r.fund_detail.items()), columns=["Mesure", "Valeur"]),
-                         hide_index=True, width='stretch')
+            st.dataframe(pd.DataFrame(list(r.fund_detail.items()), columns=["Mesure", "Valeur"]), hide_index=True,
+                         width="stretch")
         else:
             st.caption("Non disponibles pour cet instrument (seuls les meilleurs candidats sont enrichis).")
     with f2:
@@ -220,8 +234,7 @@ def detail(r: E.Result):
             sd = E.sentiment(cached_news(r.sym))
             r.sent = sd
         if sd:
-            st.markdown(f"Indice : **{sd['index']:+d}** sur {sd['n']} titres"
-                        + (f" · ton en {sd['trend']}" if sd.get("trend") else ""))
+            st.markdown(f"Indice : **{sd['index']:+d}** sur {sd['n']} titres" + (f" · ton en {sd['trend']}" if sd.get("trend") else ""))
             for n in sd["news"][:6]:
                 mark = "▲" if n["score"] > 0 else "▼" if n["score"] < 0 else "·"
                 date = pd.Timestamp(n["ts"], unit="s").strftime("%d/%m") if n["ts"] else ""
@@ -231,6 +244,11 @@ def detail(r: E.Result):
             st.caption("Score par mots-clés sur les titres, pondéré par la fraîcheur : indicatif.")
         elif sd is None:
             st.caption("Pas encore analysées pour cet instrument.")
+    if r.sym not in S.watch:
+        if st.button("Ajouter à ma liste de suivi", key="add_from_card"):
+            S.watch.append(r.sym)
+            save_watch()
+            st.success(f"{r.sym} ajouté à votre liste de suivi.")
     st.markdown("**Copier la fiche**")
     st.code("\n".join([
         f"{r.sym} · {r.name} ({E.exchange_of(r.sym)})",
@@ -242,53 +260,177 @@ def detail(r: E.Result):
         f"Données Yahoo Finance du {sc['at'].strftime('%d/%m/%Y %H:%M')}"]), language=None)
 
 
-# ---------------------------------------------------------------- Résultats
-if "scan" not in S:
-    st.info("Faites vos trois choix puis cliquez sur **Trouver les opportunités**. Le premier scan d'un marché prend "
-            "de 10 à 60 secondes (téléchargement des cours) ; les suivants sont quasi instantanés.")
-else:
-    sc = S.scan
-    S.last_w = w
-    p = E.STYLES[sc["style"]]
-    res = [r for r in sc["res"] if r.glob >= min_score and (not trend_only or r.trend_ok >= 5)]
-    shown = res[:top_n]
-    st.subheader(f"Top {len(shown)} · {p['nom']} {'à la hausse' if sc['direction'] == 'long' else 'à la baisse'}"
-                 if shown else "Aucune opportunité avec ces filtres")
-    st.caption(f"{sc['stats']['analysed']} instruments liquides analysés sur {sc['stats']['universe']} · "
-               f"{E.REGIONS[sc['region']][0]} · données du {sc['at'].strftime('%d/%m %H:%M')} · "
-               f"scan en {sc['secs']:.0f} s"
-               + (" · intraday : les 120 plus liquides" if sc["stats"].get("intraday") else ""))
-    if not shown:
-        st.warning("Baissez le score minimum, décochez « tendances bien alignées » ou choisissez « Tous les secteurs ».")
-    tab1, tab2 = st.tabs(["Cartes", "Tableau"])
-    with tab1:
-        cols = st.columns(3, gap="medium")
-        for i, r in enumerate(shown):
-            vt, vc = verdict(r.glob)
-            d = dg(r.px)
-            with cols[i % 3].container(border=True):
-                st.markdown(f"""
+def cards(res, sc, prefix):
+    cols = st.columns(3, gap="medium")
+    for i, r in enumerate(res):
+        vt, vc = verdict(r.glob)
+        d = dg(r.px)
+        with cols[i % 3].container(border=True):
+            st.markdown(f"""
 <div class='card-h'><div><div class='tk'>{i + 1}. {html.escape(r.sym)}</div><div class='nm'>{html.escape(r.name)}<br>{KIND[r.kind]} · {E.exchange_of(r.sym)}</div></div>
 <div class='sc'>{r.glob}<small>/ 100</small></div></div>
 <div class='vd {vc}'>{vt}<span class='risk r-{r.risk}'>risque {r.risk.lower()}</span></div>
 <ul class='sg'>{''.join(f'<li>{html.escape(s)}</li>' for s in r.signals[:3])}</ul>
 <div class='lv'><div>Cours<b>{fr(r.px, d)}</b></div><div class='st'>Stop<b>{fr(r.stop, d)}</b></div>
 <div class='tg'>Objectif<b>{fr(r.tgt, d)}</b></div><div>Gain/risque<b>{fr(r.rr, 1)}</b></div></div>""",
-                            unsafe_allow_html=True)
-                if st.button("Voir la fiche", key=f"b_{r.sym}", width='stretch'):
-                    detail(r)
-    with tab2:
-        tab = pd.DataFrame([{
-            "Rang": i + 1, "Symbole": r.sym, "Nom": r.name, "Type": KIND[r.kind], "Score": r.glob,
-            "Technique": r.subs["tech"], "Flux": r.subs["flow"], "Sentiment": r.subs["sent"],
-            "Fondamental": r.subs["fund"], "Force rel.": r.subs["rel"], "Risque": r.risk,
-            "Cours": round(r.px, dg(r.px)), "Stop": r.stop and round(r.stop, dg(r.px)),
-            "Objectif": r.tgt and round(r.tgt, dg(r.px)), "Gain/risque": r.rr and round(r.rr, 1),
-            "Devise": r.currency, "Signaux": " ; ".join(r.signals)} for i, r in enumerate(res)])
-        st.dataframe(tab, hide_index=True, width='stretch', height=520)
-        st.download_button("Télécharger le tableau (CSV)", tab.to_csv(index=False, sep=";", decimal=",").encode("utf-8-sig"),
-                           file_name=f"screener_{sc['style']}_{sc['region']}.csv", mime="text/csv")
+                        unsafe_allow_html=True)
+            if st.button("Voir la fiche", key=f"{prefix}_{r.sym}", width="stretch"):
+                detail(r, sc)
+
+
+def table(res):
+    return pd.DataFrame([{
+        "Rang": i + 1, "Symbole": r.sym, "Nom": r.name, "Type": KIND[r.kind], "Score": r.glob,
+        "Technique": r.subs["tech"], "Flux": r.subs["flow"], "Sentiment": r.subs["sent"],
+        "Fondamental": r.subs["fund"], "Force rel.": r.subs["rel"], "Risque": r.risk,
+        "Cours": round(r.px, dg(r.px)), "Stop": r.stop and round(r.stop, dg(r.px)),
+        "Objectif": r.tgt and round(r.tgt, dg(r.px)), "Gain/risque": r.rr and round(r.rr, 1),
+        "Devise": r.currency, "Signaux": " ; ".join(r.signals)} for i, r in enumerate(res)])
+
+
+tab_scr, tab_watch, tab_bt = st.tabs(["Screener", f"Ma liste de suivi ({len(S.watch)})", "Backtest"])
+
+# ---------------------------------------------------------------- Onglet Screener
+with tab_scr:
+    if st.button("Trouver les opportunités", type="primary"):
+        S.scan = run_scan()
+    if not S.get("scan"):
+        st.info("Faites vos trois choix plus haut puis cliquez sur **Trouver les opportunités**. Le premier scan d'un "
+                "marché prend de 10 à 60 secondes (jusqu'à 2 minutes pour les grands univers) ; les suivants sont "
+                "quasi instantanés.")
+    else:
+        sc = S.scan
+        p = E.STYLES[sc["style"]]
+        res = [r for r in sc["res"] if r.glob >= min_score and (not trend_only or r.trend_ok >= 5)]
+        shown = res[:top_n]
+        st.subheader(f"Top {len(shown)} · {p['nom']} {'à la hausse' if sc['direction'] == 'long' else 'à la baisse'}"
+                     if shown else "Aucune opportunité avec ces filtres")
+        st.caption(f"{sc['stats']['analysed']} instruments liquides analysés sur {sc['stats']['universe']} · "
+                   f"{E.REGIONS[sc['region']][0]} · données du {sc['at'].strftime('%d/%m %H:%M')} · scan en {sc['secs']:.0f} s"
+                   + (" · intraday : les 120 plus liquides" if sc["stats"].get("intraday") else ""))
+        if not shown:
+            st.warning("Baissez le score minimum, décochez « tendances bien alignées » ou choisissez « Tous les secteurs ».")
+        v1, v2 = st.tabs(["Cartes", "Tableau"])
+        with v1:
+            cards(shown, sc, "s")
+        with v2:
+            tb = table(res)
+            st.dataframe(tb, hide_index=True, width="stretch", height=520)
+            st.download_button("Télécharger le tableau (CSV)", tb.to_csv(index=False, sep=";", decimal=",").encode("utf-8-sig"),
+                               file_name=f"screener_{sc['style']}_{sc['region']}.csv", mime="text/csv")
+
+# ---------------------------------------------------------------- Onglet Liste de suivi
+with tab_watch:
+    st.markdown("Ajoutez n'importe quelle action ou ETF coté (nom ou symbole), puis analysez-les avec votre style.")
+    q1, q2 = st.columns([2, 3])
+    with q1:
+        q = st.text_input("Rechercher un titre", placeholder="ex. LVMH, Apple, MC.PA, QQQ")
+    found = search(q.strip()) if q and len(q.strip()) >= 2 else []
+    with q2:
+        if found:
+            opts = {r["symbol"]: f"{r['symbol']} · {r.get('shortname') or r.get('longname') or ''} · {r.get('exchDisp', '')}"
+                    for r in found}
+            pick = st.selectbox("Résultats", list(opts), format_func=opts.get)
+            if st.button("Ajouter à la liste", type="primary"):
+                if pick not in S.watch:
+                    S.watch.append(pick)
+                    save_watch()
+                st.rerun()
+        elif q:
+            st.caption("Aucun résultat : essayez le nom anglais ou le symbole Yahoo (ex. MC.PA pour LVMH à Paris).")
+    if S.watch:
+        keep = st.multiselect("Ma liste (retirez un titre avec sa croix)", S.watch, default=S.watch)
+        if keep != S.watch:
+            S.watch = keep
+            save_watch()
+            st.rerun()
+        st.caption("Votre liste est enregistrée dans l'adresse de cette page. Après l'avoir modifiée, mettez la page "
+                   "en favori (ou sur l'écran d'accueil de votre téléphone) pour la retrouver.")
+        if st.button(f"Analyser ma liste ({E.STYLES[S.style]['nom']})", type="primary"):
+            custom = []
+            for sym in S.watch:
+                inf = cached_info(sym)
+                qt = (inf.get("quoteType") or "").upper()
+                nm = inf.get("shortName") or inf.get("longName") or sym
+                kind = "etf" if qt == "ETF" else "stock"
+                if kind == "etf" and E.re.search(r"short|inverse|bear", nm, E.re.I):
+                    kind = "inv"
+                elif kind == "etf" and E.re.search(r"leverag|\b[2-5]x\b|ultra", nm, E.re.I):
+                    kind = "lev"
+                custom.append(dict(sym=sym, name=nm, sector=inf.get("sector") or ("ETF" if kind != "stock" else "—"),
+                                   theme="all", kind=kind))
+            S.wscan = run_scan(custom)
+        if S.get("wscan"):
+            ws = S.wscan
+            missing = [x for x in S.watch if x not in {r.sym for r in ws["res"]}]
+            st.subheader(f"Ma liste · {E.STYLES[ws['style']]['nom']} · {ws['at'].strftime('%d/%m %H:%M')}")
+            if missing:
+                st.caption("Sans données suffisantes : " + ", ".join(missing))
+            cards(ws["res"], ws, "w")
+    else:
+        st.info("Votre liste est vide. Recherchez un titre ci-dessus, ou ouvrez la fiche d'un résultat du screener et "
+                "cliquez sur « Ajouter à ma liste de suivi ».")
+
+# ---------------------------------------------------------------- Onglet Backtest
+with tab_bt:
+    st.markdown("Le backtest rejoue le screener dans le passé : à chaque période, il « achète » les meilleurs scores "
+                "du marché choisi, applique le stop et l'objectif du style, puis compare au marché.")
+    bt_style = S.style if S.style in B.BT else "swing"
+    if S.style not in B.BT:
+        st.caption(f"Le backtest n'est pas disponible en {E.STYLES[S.style]['nom']} (Yahoo ne garde que 60 jours "
+                   "d'historique intraday) : il utilise le style Swing.")
+    b1, b2 = st.columns(2)
+    with b1:
+        bt_n = st.slider("Nombre de titres achetés à chaque période", 3, 20, 10)
+    with b2:
+        bt_years = st.slider("Années testées", 1, 3, 2) if bt_style == "swing" else 5
+        if bt_style == "invest":
+            st.caption("Investissement : 5 ans testés, rebalancement tous les trimestres.")
+    if st.button("Lancer le backtest", type="primary"):
+        bar = st.progress(0.0, text="Préparation…")
+        try:
+            S.bt = B.run(region, assets, theme, bt_style, direction, bt_n, w, min_liq, lev, bt_years,
+                         progress=lambda f, m: bar.progress(min(1.0, f), text=m), dl=cached_dl, fxf=cached_fx)
+            S.bt["label"] = f"{E.STYLES[bt_style]['nom']} · {E.REGIONS[region][0]} · {'long' if direction == 'long' else 'short'}"
+        except Exception as e:
+            S.bt = None
+            st.error(f"Le backtest a échoué : {e}")
+        bar.empty()
+    bt = S.get("bt")
+    if bt:
+        st.subheader(bt["label"])
+        st.caption(f"{bt['n_instr']} instruments · détention de {bt['hold']} {bt['unit']} maximum · poids utilisés : "
+                   f"technique {bt['weights']['tech']}, flux {bt['weights']['flow']}, force relative {bt['weights']['rel']}")
+        g1, g2 = st.columns([3, 2], gap="large")
+        with g1:
+            fig = go.Figure()
+            for col, color in zip(bt["curve"].columns, ["#d6127e", "#1f6f8b"]):
+                fig.add_trace(go.Scatter(x=bt["curve"].index, y=bt["curve"][col], name=col, line=dict(color=color, width=2)))
+            fig.update_layout(height=360, margin=dict(l=0, r=0, t=10, b=0), yaxis_title="Base 100",
+                              legend=dict(orientation="h", y=1.08))
+            st.plotly_chart(fig, width="stretch")
+        with g2:
+            st.dataframe(pd.DataFrame(list(bt["stats"].items()), columns=["Mesure", "Résultat"]), hide_index=True,
+                         width="stretch", height=360)
+        st.markdown("**Le score prédit-il la suite ?** Rendement moyen après la période de détention, selon le score de départ :")
+        bk = bt["buckets"].reset_index()
+        fig2 = go.Figure(go.Bar(x=bk["tranche"].astype(str), y=bk["rendement_moyen"] * 100,
+                                marker_color=["#a8551b" if v > 0 else "#d6127e" for v in bk["rendement_moyen"]],
+                                text=[f"{v * 100:+.2f} %" for v in bk["rendement_moyen"]], textposition="outside"))
+        fig2.update_layout(height=280, margin=dict(l=0, r=0, t=20, b=0), xaxis_title="Score de départ",
+                           yaxis_title="Rendement moyen (%)")
+        st.plotly_chart(fig2, width="stretch")
+        st.caption("Si les barres montent de gauche à droite, un score élevé annonce en moyenne une meilleure suite. "
+                   + " · ".join(f"{r.tranche} : {int(r.cas)} cas, {r.part_positive * 100:.0f} % positifs" for r in bk.itertuples()))
+        with st.expander("Voir tous les trades simulés"):
+            tr = bt["trades"].copy()
+            tr["rendement"] = (tr["rendement"] * 100).round(2)
+            tr["date"] = tr["date"].dt.strftime("%d/%m/%Y")
+            st.dataframe(tr.rename(columns={"rendement": "rendement (%)"}), hide_index=True, width="stretch")
+        st.caption("Limites : les listes d'indices sont celles d'aujourd'hui (les sociétés sorties de l'indice manquent, "
+                   "ce qui flatte un peu les résultats) ; frais de courtage et glissement ne sont pas déduits ; les "
+                   "fondamentaux et les news historiques ne sont pas disponibles gratuitement, le backtest note donc "
+                   "uniquement la technique, le flux et la force relative. Une bonne performance passée ne garantit rien.")
 
 st.markdown("<p class='note'>Outil d'aide à la décision, pas un conseil en investissement. Les niveaux (stop, objectif) "
-            "sont calculés automatiquement : vérifiez-les sur le graphique avant tout ordre. Les seuils et poids sont "
-            "à valider par backtest.</p>", unsafe_allow_html=True)
+            "sont calculés automatiquement : vérifiez-les sur le graphique avant tout ordre.</p>", unsafe_allow_html=True)

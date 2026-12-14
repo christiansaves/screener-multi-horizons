@@ -31,14 +31,27 @@ STYLES = {
                    period="10y", liq=1e6, w=dict(fund=50, tech=20, rel=20, sent=10, flow=0), stop=3.0, rr=3.0),
 }
 REGIONS = {
-    "europe": ("Europe (Euro Stoxx 50, CAC 40, DAX, FTSE 100)", ["es50", "cac40", "dax", "ftse100"], ["etf_eu"], None),
+    # clé: (libellé, listes d'actions, listes d'ETF, suffixe des ETF à garder)
+    "europe": ("Europe (grandes capitalisations de 10 pays)", ["es50", "cac40", "dax", "ftse100", "smi", "mib", "ibex", "aex", "omx", "bel"], ["etf_eu"], None),
     "france": ("France (CAC 40)", ["cac40"], ["etf_eu"], ".PA"),
     "germany": ("Allemagne (DAX)", ["dax"], ["etf_eu"], ".DE"),
     "uk": ("Royaume-Uni (FTSE 100)", ["ftse100"], ["etf_eu"], ".L"),
+    "uk_mid": ("Royaume-Uni moyennes capitalisations (FTSE 250)", ["ftse250"], [], None),
+    "switzerland": ("Suisse (SMI)", ["smi"], [], None),
+    "italy": ("Italie (FTSE MIB)", ["mib"], ["etf_eu"], ".MI"),
+    "spain": ("Espagne (IBEX 35)", ["ibex"], [], None),
+    "netherlands": ("Pays-Bas (AEX)", ["aex"], ["etf_eu"], ".AS"),
+    "sweden": ("Suède (OMX Stockholm 30)", ["omx"], [], None),
+    "belgium": ("Belgique (BEL 20)", ["bel"], [], None),
     "usa": ("États-Unis (S&P 500)", ["sp500"], ["etf_us"], None),
+    "usa_small": ("États-Unis moyennes et petites capitalisations (S&P 400 et 600)", ["sp400", "sp600"], [], None),
     "canada": ("Canada (TSX 60)", ["tsx60"], ["etf_ca"], None),
-    "asia": ("Asie-Pacifique (ETF)", [], ["etf_asia"], None),
-    "world": ("Monde (S&P 500, Euro Stoxx 50 et ETF)", ["sp500", "es50"], ["etf_us", "etf_eu", "etf_asia"], None),
+    "japan": ("Japon (35 plus grandes capitalisations)", ["japan"], ["etf_asia"], ".T"),
+    "hongkong": ("Hong Kong et Chine (Hang Seng)", ["hsi"], ["etf_asia"], ".HK"),
+    "india": ("Inde (Nifty 50)", ["nifty"], [], None),
+    "australia": ("Australie (S&P/ASX 50)", ["asx"], [], None),
+    "asia": ("Asie-Pacifique (Japon, Hong Kong, Inde, Australie et ETF)", ["japan", "hsi", "nifty", "asx"], ["etf_asia"], None),
+    "world": ("Monde (S&P 500, Europe, Japon et ETF)", ["sp500", "es50", "japan"], ["etf_us", "etf_eu", "etf_asia"], None),
 }
 THEMES = {
     "all": "Tous les secteurs", "tech": "Technologie", "semi": "Semi-conducteurs", "ai": "IA et robotique (ETF)",
@@ -53,7 +66,7 @@ PILLARS = [("tech", "Technique"), ("flow", "Flux / volume"), ("sent", "Sentiment
 def currency_of(sym: str) -> str:
     for suf, cur in ((".PA", "EUR"), (".DE", "EUR"), (".AS", "EUR"), (".MI", "EUR"), (".MC", "EUR"),
                      (".BR", "EUR"), (".HE", "EUR"), (".L", "GBp"), (".SW", "CHF"), (".TO", "CAD"),
-                     (".T", "JPY"), (".HK", "HKD")):
+                     (".T", "JPY"), (".HK", "HKD"), (".ST", "SEK"), (".NS", "INR"), (".AX", "AUD")):
         if sym.endswith(suf):
             return cur
     return "USD"
@@ -62,7 +75,8 @@ def currency_of(sym: str) -> str:
 def exchange_of(sym: str) -> str:
     m = {".PA": "Euronext Paris", ".DE": "Xetra", ".AS": "Euronext Amsterdam", ".MI": "Borsa Italiana",
          ".MC": "BME Madrid", ".BR": "Euronext Bruxelles", ".HE": "Nasdaq Helsinki", ".L": "Londres (LSE)",
-         ".SW": "SIX Suisse", ".TO": "Toronto (TSX)", ".T": "Tokyo", ".HK": "Hong Kong"}
+         ".SW": "SIX Suisse", ".TO": "Toronto (TSX)", ".T": "Tokyo", ".HK": "Hong Kong", ".ST": "Nasdaq Stockholm",
+         ".NS": "NSE Inde", ".AX": "ASX Australie"}
     for suf, n in m.items():
         if sym.endswith(suf):
             return n
@@ -130,8 +144,9 @@ def resample(df: pd.DataFrame, rule: str) -> pd.DataFrame:
 def fx_rates() -> dict[str, float]:
     """Valeur en USD d'une unité de chaque devise (taux du jour Yahoo, repli approximatif)."""
     pairs = {"EUR": "EURUSD=X", "GBP": "GBPUSD=X", "CHF": "CHFUSD=X", "CAD": "CADUSD=X",
-             "JPY": "JPYUSD=X", "HKD": "HKDUSD=X"}
-    rates = {"USD": 1.0, "EUR": 1.08, "GBP": 1.27, "CHF": 1.13, "CAD": 0.72, "JPY": 0.0067, "HKD": 0.128}
+             "JPY": "JPYUSD=X", "HKD": "HKDUSD=X", "SEK": "SEKUSD=X", "INR": "INRUSD=X", "AUD": "AUDUSD=X"}
+    rates = {"USD": 1.0, "EUR": 1.08, "GBP": 1.27, "CHF": 1.13, "CAD": 0.72, "JPY": 0.0067, "HKD": 0.128,
+             "SEK": 0.095, "INR": 0.0117, "AUD": 0.65}
     try:
         d = yf.download(list(pairs.values()), period="5d", progress=False, group_by="ticker", auto_adjust=True)
         for cur, p in pairs.items():
@@ -495,7 +510,8 @@ def pct_rank(values: dict[str, float | None]) -> dict[str, float | None]:
 
 # ---------------------------------------------------------------- Pipeline complet
 def run(region, assets, theme, style, direction="long", weights=None, min_liq=None, lev=False,
-        progress=None, data=None, fetch_details=True, n_details=40, dl=None, fxf=None, infof=None, newsf=None):
+        progress=None, data=None, fetch_details=True, n_details=40, dl=None, fxf=None, infof=None, newsf=None,
+        custom=None):
     """Exécute un scan complet. `data` permet de réutiliser des bougies déjà en cache.
 
     Retourne (résultats triés, statistiques, bougies) ; les bougies servent aux graphiques.
@@ -504,7 +520,10 @@ def run(region, assets, theme, style, direction="long", weights=None, min_liq=No
     dl, fxf, infof, newsf = dl or download, fxf or fx_rates, infof or info_of, newsf or news_of
     weights = weights or p["w"]
     min_liq = p["liq"] if min_liq is None else min_liq
-    uni = universe(region, assets, theme, lev or style in ("scalping", "day"))
+    if custom:  # liste de suivi : instruments choisis par l'utilisateur, sans filtre de liquidité
+        uni, min_liq, n_details = list(custom), 0, len(custom)
+    else:
+        uni = universe(region, assets, theme, lev or style in ("scalping", "day"))
     if style == "invest":
         uni = [u for u in uni if u["kind"] not in ("lev", "inv")]
     if not uni:
