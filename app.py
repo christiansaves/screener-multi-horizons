@@ -113,20 +113,60 @@ def search(q):
     return [r for r in res if r.get("symbol") and r.get("quoteType") in ("EQUITY", "ETF")]
 
 
-# ---------------------------------------------------------------- État et choix
+# ---------------------------------------------------------------- Réglages recommandés
+# Trois profils de marché, mesurés sur les volumes réels (décembre 2026) :
+# - grandes capitalisations : la plupart des titres échangent plus de 20 M$ par jour ;
+# - petites et moyennes capitalisations US : liquides (médiane 50 M$/jour) mais peu suivies par la presse ;
+# - marchés étroits (FTSE 250, Belgique) : médiane de 3 à 11 M$/jour, le filtre standard en élimine la plupart.
+PROFILS = {
+    "large": dict(nom="grandes capitalisations",
+                  liq=dict(scalping=20e6, day=10e6, swing=1e6, invest=1e6), w=None),
+    "small": dict(nom="petites et moyennes capitalisations",
+                  liq=dict(scalping=10e6, day=5e6, swing=1e6, invest=5e5),
+                  w=dict(scalping=dict(tech=55, flow=35, sent=10, fund=0, rel=0),
+                         day=dict(tech=55, flow=35, sent=10, fund=0, rel=0),
+                         swing=dict(tech=40, flow=15, sent=10, fund=25, rel=10),
+                         invest=dict(fund=45, tech=20, rel=25, sent=5, flow=5))),
+    "thin": dict(nom="marché peu échangé",
+                 liq=dict(scalping=2e6, day=1e6, swing=2.5e5, invest=2.5e5), w=None),
+}
+MARCHE_PROFIL = {"usa_small": "small", "uk_mid": "thin", "belgium": "thin"}
+POURQUOI = {
+    "large": "Grandes sociétés très échangées : les réglages standard du style conviennent.",
+    "small": ("Petites et moyennes sociétés : peu de presse, donc le sentiment pèse moins (10 %) ; leurs hausses "
+              "durent souvent plus longtemps, donc la force relative compte davantage ; leurs fondamentaux sont "
+              "plus irréguliers, donc leur poids baisse un peu. Liquidité abaissée pour ne pas exclure les plus petites."),
+    "thin": ("Marché où les titres s'échangent peu (souvent 1 à 10 M$ par jour) : la liquidité minimale est fortement "
+             "abaissée, sinon presque aucun titre ne passe. Attention aux écarts entre prix d'achat et de vente : "
+             "préférez des ordres à cours limité."),
+}
+LIQ_OPTS = [1e5, 2.5e5, 5e5, 1e6, 2e6, 5e6, 1e7, 2e7, 5e7, 1e8]
+
+
+def recommande(style, region):
+    prof = MARCHE_PROFIL.get(region, "large")
+    P = PROFILS[prof]
+    w = (P["w"] or {}).get(style) or dict(E.STYLES[style]["w"])
+    return prof, dict(liq=P["liq"][style], w=w, lev=style in ("scalping", "day"), minG=0, trend=False, topn=24,
+                      dir="long")
+
+
+def appliquer():
+    """Applique les réglages recommandés pour le style et le marché choisis."""
+    prof, r = recommande(S.style, S.region)
+    S.k_liq, S.k_lev, S.k_minG, S.k_trend, S.k_topn, S.k_dir = r["liq"], r["lev"], r["minG"], r["trend"], r["topn"], r["dir"]
+    for k, _ in E.PILLARS:
+        S[f"w_{k}"] = r["w"].get(k, 0)
+    S.applied = (S.style, S.region)
+
+
 S = st.session_state
 S.setdefault("style", "swing")
-S.setdefault("weights", dict(E.STYLES["swing"]["w"]))
-for _k, _ in E.PILLARS:
-    S.setdefault(f"w_{_k}", S.weights[_k])
+S.setdefault("region", "europe")
+if "applied" not in S:
+    appliquer()
 if "watch" not in S:  # la liste de suivi vit dans l'adresse de la page (?suivi=AAPL,MC.PA)
     S.watch = [x for x in st.query_params.get("suivi", "").split(",") if x]
-
-
-def on_style():
-    S.weights = dict(E.STYLES[S.style]["w"])
-    for k, _ in E.PILLARS:
-        S[f"w_{k}"] = S.weights[k]
 
 
 def save_watch():
@@ -142,35 +182,68 @@ st.caption("Actions et ETF de 20 marchés, classés par score sur 100 selon votr
 
 c1, c2, c3 = st.columns([1.35, 1, 1], gap="large")
 with c1:
-    st.radio("**1. Votre style**", list(E.STYLES), key="style", on_change=on_style,
+    st.radio("**1. Votre style**", list(E.STYLES), key="style", on_change=appliquer,
              format_func=lambda k: f"{E.STYLES[k]['nom']} · {E.STYLES[k]['desc'].lower()}")
 with c2:
-    region = st.selectbox("**2. Le marché**", list(E.REGIONS), index=0, format_func=lambda k: E.REGIONS[k][0])
+    region = st.selectbox("**2. Le marché**", list(E.REGIONS), key="region", on_change=appliquer,
+                          format_func=lambda k: E.REGIONS[k][0])
 with c3:
     assets = st.radio("**3. Les actifs**", ["stock", "etf", "both"], index=2, horizontal=True,
                       format_func={"stock": "Actions", "etf": "ETF", "both": "Les deux"}.get)
     theme = st.selectbox("Secteur ou thème", list(E.THEMES), format_func=E.THEMES.get)
 
-with st.expander("Réglages avancés (facultatif)"):
+_prof, _rec = recommande(S.style, S.region)
+_modifie = (S.k_liq != _rec["liq"] or S.k_lev != _rec["lev"] or S.k_minG != _rec["minG"] or S.k_trend != _rec["trend"]
+            or S.k_dir != _rec["dir"] or any(S[f"w_{k}"] != _rec["w"].get(k, 0) for k, _ in E.PILLARS))
+_label = ("Réglages avancés · personnalisés" if _modifie else
+          f"Réglages avancés · recommandés pour {E.STYLES[S.style]['nom']}, {PROFILS[_prof]['nom']}")
+
+with st.expander(_label):
+    st.info(f"**Réglages recommandés pour {E.STYLES[S.style]['nom']} · {E.REGIONS[S.region][0]}.** "
+            f"{POURQUOI[_prof]} Ils s'appliquent automatiquement quand vous changez de style ou de marché.")
+    if _modifie:
+        st.button("Revenir aux réglages recommandés", on_click=appliquer)
     a1, a2, a3 = st.columns(3, gap="large")
     with a1:
-        direction = st.radio("Sens", ["long", "short"], horizontal=True,
+        direction = st.radio("Sens", ["long", "short"], horizontal=True, key="k_dir",
                              format_func={"long": "Long (hausse)", "short": "Short (baisse)"}.get)
-        liq_opts = [1e5, 5e5, 1e6, 5e6, 1e7, 2e7, 5e7, 1e8]
-        min_liq = st.select_slider("Liquidité minimale (échanges moyens par jour, en $)", liq_opts,
-                                   value=E.STYLES[S.style]["liq"], format_func=lambda v: fr(v / 1e6, 1) + " M$")
+        st.caption("**Long** cherche des titres prêts à monter (achat). **Short** cherche ceux prêts à baisser, pour "
+                   "vendre à découvert ou acheter un ETF inversé. Intérêt de changer : en marché baissier, le mode "
+                   "Short trouve des opportunités quand les achats n'en ont plus.")
+        min_liq = st.select_slider("Liquidité minimale (échanges moyens par jour)", LIQ_OPTS, key="k_liq",
+                                   format_func=lambda v: (fr(v / 1e6, 2 if v < 1e6 else 0) + " M$") if v >= 1e6 else f"{v / 1e3:.0f} k$")
+        st.caption(f"Écarte les titres trop peu échangés : prix d'achat et de vente éloignés, ordres difficiles à "
+                   f"passer, mouvements erratiques. Recommandé ici : **{fr(_rec['liq'] / 1e6, 2) if _rec['liq'] < 1e6 else fr(_rec['liq'] / 1e6, 0)} M$**. "
+                   "Plus haut = titres plus sûrs à trader mais moins de résultats ; plus bas = plus de petites "
+                   "sociétés, plus de risque. En scalping et day trading, gardez-la haute : vous entrez et sortez vite.")
     with a2:
-        min_score = st.slider("Score minimum affiché", 0, 90, 0, 5)
-        lev = st.checkbox("Inclure les ETF à levier et inversés", value=S.style in ("scalping", "day"))
-        trend_only = st.checkbox("Seulement les tendances bien alignées")
-        top_n = st.slider("Nombre de résultats affichés", 6, 60, 24, 6)
+        min_score = st.slider("Score minimum affiché", 0, 90, step=5, key="k_minG")
+        st.caption("Masque les signaux sous ce score. 0 = tout voir, classé du meilleur au moins bon ; 60 = seulement "
+                   "les bons signaux ; 75 = seulement les signaux forts. Utile pour aller droit à l'essentiel, au prix "
+                   "de journées sans aucun résultat.")
+        lev = st.checkbox("Inclure les ETF à levier et inversés", key="k_lev")
+        st.caption("Ces ETF amplifient les mouvements (2 ou 3 fois) mais perdent de la valeur avec le temps à cause "
+                   "de leur rééquilibrage quotidien. Cochez-les seulement en scalping ou day trading.")
+        trend_only = st.checkbox("Seulement les tendances bien alignées", key="k_trend")
+        st.caption("Ne garde que les titres dont la tendance courte et la tendance longue vont dans le même sens "
+                   "(au moins 5 critères sur 6). Moins de résultats mais plus fiables ; décochez pour voir aussi les "
+                   "rebonds et retournements, plus risqués mais parfois plus rentables.")
+        top_n = st.slider("Nombre de résultats affichés", 6, 60, step=6, key="k_topn")
     with a3:
         st.markdown("**Poids des piliers (%)**")
         w = {}
+        AIDE = {
+            "tech": "Tendance, momentum et configurations du graphique. C'est le timing : augmentez-le pour des entrées précises.",
+            "flow": "Volume inhabituel et argent qui entre ou sort. Très utile à court terme, peu utile à long terme.",
+            "sent": "Ton des dernières news. Augmentez-le autour des résultats ou d'événements ; baissez-le pour les sociétés peu suivies.",
+            "fund": "Valorisation, rentabilité, dette et croissance. Le cœur de l'investissement long terme ; inutile en intraday.",
+            "rel": "Titres qui montent plus que les autres depuis 3 à 12 mois. Les gagnants ont tendance à continuer : augmentez-le pour suivre le momentum.",
+        }
         for k, n in E.PILLARS:
-            w[k] = st.slider(n, 0, 100, step=5, key=f"w_{k}")
-        st.caption("Les poids sont ramenés à 100 automatiquement. Un pilier sans données est ignoré et la "
-                   "« confiance » de la fiche baisse d'autant.")
+            w[k] = st.slider(n, 0, 100, step=5, key=f"w_{k}", help=AIDE[k])
+            st.caption(AIDE[k])
+        st.caption("Les poids sont ramenés à 100 automatiquement. Un pilier sans données (par exemple pas de news) "
+                   "est ignoré et la « confiance » de la fiche baisse d'autant.")
     st.markdown("**Apparence**")
     ap1, ap2 = st.columns([1, 2])
     with ap1:
